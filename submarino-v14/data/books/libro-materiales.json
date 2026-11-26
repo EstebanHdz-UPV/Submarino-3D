@@ -1,0 +1,1321 @@
+﻿{
+    "titulo":  "Libro 2 · Manual de materiales por escenario y profundidad",
+    "paginas":  [
+                    {
+                        "consejos":  [
+                                         "Selecciona el material más económico y ligero que cumpla holgadamente con la profundidad de diseño requerida para la misión.",
+                                         "En cascos cilíndricos de pared esbelta, el pandeo elástico depende predominantemente del módulo de elasticidad (rigidez E) y del espesor, no solo del límite elástico. Un material de altísima resistencia a tracción puede colapsar antes por pandeo si su módulo elástico es moderado.",
+                                         "Para profundidades superiores a 4000 m (fosas abisales), las geometrías esféricas de aleación de titanio Ti-6Al-4V ofrecen la mejor relación peso/resistencia con mínimas concentraciones de tensión."
+                                     ],
+                        "titulo":  "Cómo elegir el material",
+                        "parrafos":  [
+                                         "Este manual te orienta en la selección técnica de materiales estructurales y componentes en función de la profundidad de misión y el escenario operativo. A mayor profundidad, mayor es la presión hidrostática externa; la presión determina el espesor mínimo de pared y la naturaleza del material del casco resistente.",
+                                         "Un casco más resistente suele presentar mayor masa propia y coste de fabricación. Un casco pesado reduce la reserva de flotabilidad, obligando a incorporar bloques de espuma sintáctica superior y tanques de lastre de mayor capacidad.",
+                                         "En el simulador, la presión de colapso se determina evaluando dos modos de falla mecánicos concurrentes: la fluencia del material (tensión de membrana de von Mises) y el pandeo elástico por inestabilidad de pared. La presión de colapso efectiva es el mínimo de ambos valores. La profundidad máxima de diseño se obtiene dividiendo la cota de colapso entre el factor de seguridad normativo de 1,5."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "A 200 m (cota del pecio del Titanic), la presión hidrostática alcanza 20,9 atmósferas absolutas (2,01 MPa).",
+                                         "A 6500 m (cota certificada del HOV Alvin), el agua ejerce más de 656 atmósferas (66,39 MPa), equivalente a soportar el peso de un automóvil sobre la uña de un dedo.",
+                                         "A 10 000 m de profundidad, la presión supera las 1016 atmósferas (102,87 MPa), requiriendo esferas hiperbáricas de titanio o acero especial."
+                                     ],
+                        "titulo":  "La presión según la profundidad",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Profundidad (m)",
+                                                       "Presión absoluta (atm)",
+                                                       "Presión manométrica (MPa)"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "10",
+                                                        "2.0",
+                                                        "0.10"
+                                                    ],
+                                                    [
+                                                        "30",
+                                                        "4.0",
+                                                        "0.30"
+                                                    ],
+                                                    [
+                                                        "50",
+                                                        "6.0",
+                                                        "0.50"
+                                                    ],
+                                                    [
+                                                        "100",
+                                                        "10.9",
+                                                        "1.01"
+                                                    ],
+                                                    [
+                                                        "200",
+                                                        "20.9",
+                                                        "2.01"
+                                                    ],
+                                                    [
+                                                        "300",
+                                                        "30.8",
+                                                        "3.02"
+                                                    ],
+                                                    [
+                                                        "500",
+                                                        "50.7",
+                                                        "5.04"
+                                                    ],
+                                                    [
+                                                        "1,000",
+                                                        "100.6",
+                                                        "10.09"
+                                                    ],
+                                                    [
+                                                        "2,000",
+                                                        "200.6",
+                                                        "20.22"
+                                                    ],
+                                                    [
+                                                        "4,000",
+                                                        "402.1",
+                                                        "40.64"
+                                                    ],
+                                                    [
+                                                        "6,500",
+                                                        "656.2",
+                                                        "66.39"
+                                                    ],
+                                                    [
+                                                        "8,000",
+                                                        "810.0",
+                                                        "81.97"
+                                                    ],
+                                                    [
+                                                        "10,000",
+                                                        "1,016.2",
+                                                        "102.87"
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "La presión hidrostática en el medio marino se rige por la ecuación diferencial dP = ρ(h)·g·dh, incrementándose a razón de aproximadamente 1 atmósfera cada 10 metros de columna de agua de mar.",
+                                         "A profundidades moderadas se utiliza la aproximación lineal P = P_atm + ρ_prom·g·h (con ρ_superficie = 1025 kg/m³ y g = 9,81 m/s²). Para inmersiones profundas (de 1000 a 10 000 m), el simulador integra el perfil oceanográfico de densidad validado (Britannica y Woods Hole Oceanographic Institution), contemplando la compresibilidad adiabática del agua y las bajas temperaturas del fondo.",
+                                         "La tabla siguiente muestra las presiones exactas calculadas por el motor del simulador desde la superficie marina hasta la Fosa de las Marianas (cota hadal de 10 000 m), incluyendo los puntos de referencia del pecio del Titanic (200 m) y la cota operativa del sumergible tripulado HOV Alvin (6500 m):"
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "Acero HY-80 (MIL-S-16216): Densidad oficial de 7746 kg/m³ y módulo de elasticidad E = 207,0 GPa. Gran tenacidad y resistencia a fatiga cíclica en submarinos militares y de investigación.",
+                                         "Titanio Ti-6Al-4V (Grado 5): Densidad de 4430 kg/m³, límite elástico de 880 MPa, módulo E = 113,8 GPa y coeficiente de Poisson ν = 0,342. Excelente relación resistencia/peso e inmunidad total a la corrosión marina.",
+                                         "Compuesto de fibra de carbono: Densidad sumamente reducida (1600 kg/m³) con alto límite elástico, pero muy sensible a defectos de manufactura, delaminación por compresión y fatiga cíclica.",
+                                         "Acrílico PMMA: Utilizado en visores y domos transparentes; trabaja excelentemente a compresión hidrostática pero es deformable.",
+                                         "Espuma sintáctica: Densidad de 500 kg/m³ para flotabilidad fija rígida incompresible."
+                                     ],
+                        "titulo":  "Materiales disponibles",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Material",
+                                                       "Densidad (kg/m³)",
+                                                       "Límite elástico (MPa)",
+                                                       "Módulo (GPa)",
+                                                       "Costo (USD/kg)",
+                                                       "Uso recomendado"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Aluminio 6061-T6",
+                                                        "2,700",
+                                                        "276",
+                                                        "68.9",
+                                                        "$4",
+                                                        "Poca profundidad, económico y fácil de trabajar"
+                                                    ],
+                                                    [
+                                                        "Aluminio 7075-T6",
+                                                        "2,810",
+                                                        "503",
+                                                        "71.7",
+                                                        "$8",
+                                                        "Profundidad media, buena relación resistencia/peso"
+                                                    ],
+                                                    [
+                                                        "Acero HY-80",
+                                                        "7,746",
+                                                        "552",
+                                                        "207.0",
+                                                        "$7",
+                                                        "Cascos resistentes; mayor masa que exige más flotabilidad"
+                                                    ],
+                                                    [
+                                                        "Titanio Ti-6Al-4V",
+                                                        "4,430",
+                                                        "880",
+                                                        "113.8",
+                                                        "$40",
+                                                        "Gran profundidad; muy costoso"
+                                                    ],
+                                                    [
+                                                        "Compuesto de fibra de carbono",
+                                                        "1,600",
+                                                        "550",
+                                                        "70.0",
+                                                        "$80",
+                                                        "Muy ligero; sensible a imperfecciones y delaminación"
+                                                    ],
+                                                    [
+                                                        "Acrílico PMMA",
+                                                        "1,180",
+                                                        "110",
+                                                        "3.0",
+                                                        "$6",
+                                                        "Visores y domos transparentes (compresión)"
+                                                    ],
+                                                    [
+                                                        "Espuma sintáctica",
+                                                        "500",
+                                                        "30",
+                                                        "1.5",
+                                                        "$30",
+                                                        "Flotabilidad fija según profundidad nominal"
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "Propiedades mecánicas y elásticas validadas en unidades del Sistema Internacional (SI) extraídas de fichas técnicas oficiales (normas militares MIL-S-16216, bases de datos ASM MatWeb y especificaciones de vehículos oceanográficos).",
+                                         "Los costos indicados reflejan los valores base por kilogramo de materia prima naval certificada:"
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "Observa cómo las esferas (Alvin, Trieste, Limiting Factor, Shinkai 6500) alcanzan profundidades drásticamente mayores que los cilindros de similar espesor gracias a su simetría geométrica.",
+                                         "En cilindros largos y delgados de aluminio, la falla predominante es siempre el pandeo elástico a cotas relativamente superficiales (100–150 m).",
+                                         "El Casco NAUTILUS (80 mm de pared) construido en titanio Ti-6Al-4V alcanza 11 299 m de colapso y 7532 m de diseño seguro, permitiendo explorar cualquier fosa oceánica con factor de seguridad riguroso."
+                                     ],
+                        "titulo":  "Cascos: colapso y profundidad de diseño",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Casco",
+                                                       "Material",
+                                                       "Masa (kg)",
+                                                       "Colapso (m)",
+                                                       "Diseño (m)",
+                                                       "Modo",
+                                                       "Costo del casco"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Casco cilíndrico corto (tipo DeepWorker)",
+                                                        "Aluminio 6061-T6",
+                                                        "733",
+                                                        "212",
+                                                        "141",
+                                                        "pandeo",
+                                                        "$8,794"
+                                                    ],
+                                                    [
+                                                        "Casco cilíndrico corto (tipo DeepWorker)",
+                                                        "Aluminio 7075-T6",
+                                                        "763",
+                                                        "221",
+                                                        "147",
+                                                        "pandeo",
+                                                        "$18,305"
+                                                    ],
+                                                    [
+                                                        "Casco cilíndrico corto (tipo DeepWorker)",
+                                                        "Acero HY-80",
+                                                        "2,103",
+                                                        "627",
+                                                        "418",
+                                                        "pandeo",
+                                                        "$44,153"
+                                                    ],
+                                                    [
+                                                        "Casco cilíndrico corto (tipo DeepWorker)",
+                                                        "Titanio Ti-6Al-4V",
+                                                        "1,202",
+                                                        "353",
+                                                        "235",
+                                                        "pandeo",
+                                                        "$144,294"
+                                                    ],
+                                                    [
+                                                        "Casco cilíndrico corto (tipo DeepWorker)",
+                                                        "Compuesto de fibra de carbono",
+                                                        "434",
+                                                        "212",
+                                                        "141",
+                                                        "pandeo",
+                                                        "$104,231"
+                                                    ],
+                                                    [
+                                                        "Casco cilíndrico largo (tipo Nautile)",
+                                                        "Aluminio 6061-T6",
+                                                        "1,670",
+                                                        "176",
+                                                        "117",
+                                                        "pandeo",
+                                                        "$20,039"
+                                                    ],
+                                                    [
+                                                        "Casco cilíndrico largo (tipo Nautile)",
+                                                        "Aluminio 7075-T6",
+                                                        "1,738",
+                                                        "183",
+                                                        "122",
+                                                        "pandeo",
+                                                        "$41,712"
+                                                    ],
+                                                    [
+                                                        "Casco cilíndrico largo (tipo Nautile)",
+                                                        "Acero HY-80",
+                                                        "4,791",
+                                                        "520",
+                                                        "347",
+                                                        "pandeo",
+                                                        "$100,609"
+                                                    ],
+                                                    [
+                                                        "Casco cilíndrico largo (tipo Nautile)",
+                                                        "Titanio Ti-6Al-4V",
+                                                        "2,740",
+                                                        "293",
+                                                        "195",
+                                                        "pandeo",
+                                                        "$328,795"
+                                                    ],
+                                                    [
+                                                        "Casco cilíndrico largo (tipo Nautile)",
+                                                        "Compuesto de fibra de carbono",
+                                                        "990",
+                                                        "176",
+                                                        "117",
+                                                        "pandeo",
+                                                        "$237,504"
+                                                    ],
+                                                    [
+                                                        "Esfera de titanio (tipo Alvin)",
+                                                        "Aluminio 6061-T6",
+                                                        "824",
+                                                        "1,820",
+                                                        "1,214",
+                                                        "fluencia",
+                                                        "$13,192"
+                                                    ],
+                                                    [
+                                                        "Esfera de titanio (tipo Alvin)",
+                                                        "Aluminio 7075-T6",
+                                                        "858",
+                                                        "2,407",
+                                                        "1,605",
+                                                        "pandeo",
+                                                        "$27,458"
+                                                    ],
+                                                    [
+                                                        "Esfera de titanio (tipo Alvin)",
+                                                        "Acero HY-80",
+                                                        "2,365",
+                                                        "3,625",
+                                                        "2,417",
+                                                        "fluencia",
+                                                        "$66,230"
+                                                    ],
+                                                    [
+                                                        "Esfera de titanio (tipo Alvin)",
+                                                        "Titanio Ti-6Al-4V",
+                                                        "1,353",
+                                                        "3,825",
+                                                        "2,550",
+                                                        "pandeo",
+                                                        "$216,441"
+                                                    ],
+                                                    [
+                                                        "Esfera de titanio (tipo Alvin)",
+                                                        "Compuesto de fibra de carbono",
+                                                        "489",
+                                                        "2,326",
+                                                        "1,550",
+                                                        "pandeo",
+                                                        "$156,346"
+                                                    ],
+                                                    [
+                                                        "Esfera gruesa de acero (tipo Trieste)",
+                                                        "Aluminio 6061-T6",
+                                                        "1,512",
+                                                        "3,325",
+                                                        "2,217",
+                                                        "fluencia",
+                                                        "$24,185"
+                                                    ],
+                                                    [
+                                                        "Esfera gruesa de acero (tipo Trieste)",
+                                                        "Aluminio 7075-T6",
+                                                        "1,573",
+                                                        "6,025",
+                                                        "4,017",
+                                                        "fluencia",
+                                                        "$50,340"
+                                                    ],
+                                                    [
+                                                        "Esfera gruesa de acero (tipo Trieste)",
+                                                        "Acero HY-80",
+                                                        "4,336",
+                                                        "6,604",
+                                                        "4,403",
+                                                        "fluencia",
+                                                        "$121,421"
+                                                    ],
+                                                    [
+                                                        "Esfera gruesa de acero (tipo Trieste)",
+                                                        "Titanio Ti-6Al-4V",
+                                                        "2,480",
+                                                        "10,449",
+                                                        "6,966",
+                                                        "fluencia",
+                                                        "$396,809"
+                                                    ],
+                                                    [
+                                                        "Esfera gruesa de acero (tipo Trieste)",
+                                                        "Compuesto de fibra de carbono",
+                                                        "896",
+                                                        "6,580",
+                                                        "4,387",
+                                                        "fluencia",
+                                                        "$286,634"
+                                                    ],
+                                                    [
+                                                        "Casco NAUTILUS (fibra de carbono + titanio)",
+                                                        "Compuesto de fibra de carbono",
+                                                        "1,737",
+                                                        "6,850",
+                                                        "4,567",
+                                                        "pandeo",
+                                                        "$555,896"
+                                                    ],
+                                                    [
+                                                        "Casco NAUTILUS (fibra de carbono + titanio)",
+                                                        "Titanio Ti-6Al-4V",
+                                                        "4,810",
+                                                        "11,299",
+                                                        "7,532",
+                                                        "pandeo",
+                                                        "$769,569"
+                                                    ],
+                                                    [
+                                                        "Casco NAUTILUS (fibra de carbono + titanio)",
+                                                        "Acero HY-80",
+                                                        "8,410",
+                                                        "7,195",
+                                                        "4,797",
+                                                        "fluencia",
+                                                        "$235,483"
+                                                    ],
+                                                    [
+                                                        "Casco NAUTILUS (fibra de carbono + titanio)",
+                                                        "Aluminio 7075-T6",
+                                                        "3,051",
+                                                        "6,565",
+                                                        "4,377",
+                                                        "fluencia",
+                                                        "$97,629"
+                                                    ],
+                                                    [
+                                                        "Casco NAUTILUS (fibra de carbono + titanio)",
+                                                        "Aluminio 6061-T6",
+                                                        "2,931",
+                                                        "3,625",
+                                                        "2,417",
+                                                        "fluencia",
+                                                        "$46,904"
+                                                    ],
+                                                    [
+                                                        "Casco largo reforzado (tipo Shinkai)",
+                                                        "Aluminio 6061-T6",
+                                                        "1,463",
+                                                        "153",
+                                                        "102",
+                                                        "pandeo",
+                                                        "$17,551"
+                                                    ],
+                                                    [
+                                                        "Casco largo reforzado (tipo Shinkai)",
+                                                        "Aluminio 7075-T6",
+                                                        "1,522",
+                                                        "159",
+                                                        "106",
+                                                        "pandeo",
+                                                        "$36,533"
+                                                    ],
+                                                    [
+                                                        "Casco largo reforzado (tipo Shinkai)",
+                                                        "Acero HY-80",
+                                                        "4,196",
+                                                        "452",
+                                                        "301",
+                                                        "pandeo",
+                                                        "$88,117"
+                                                    ],
+                                                    [
+                                                        "Casco largo reforzado (tipo Shinkai)",
+                                                        "Titanio Ti-6Al-4V",
+                                                        "2,400",
+                                                        "254",
+                                                        "169",
+                                                        "pandeo",
+                                                        "$287,971"
+                                                    ],
+                                                    [
+                                                        "Casco largo reforzado (tipo Shinkai)",
+                                                        "Compuesto de fibra de carbono",
+                                                        "867",
+                                                        "153",
+                                                        "102",
+                                                        "pandeo",
+                                                        "$208,015"
+                                                    ],
+                                                    [
+                                                        "Esfera grande de titanio (tipo Limiting Factor)",
+                                                        "Aluminio 6061-T6",
+                                                        "824",
+                                                        "1,820",
+                                                        "1,214",
+                                                        "fluencia",
+                                                        "$13,192"
+                                                    ],
+                                                    [
+                                                        "Esfera grande de titanio (tipo Limiting Factor)",
+                                                        "Aluminio 7075-T6",
+                                                        "858",
+                                                        "2,407",
+                                                        "1,605",
+                                                        "pandeo",
+                                                        "$27,458"
+                                                    ],
+                                                    [
+                                                        "Esfera grande de titanio (tipo Limiting Factor)",
+                                                        "Acero HY-80",
+                                                        "2,365",
+                                                        "3,625",
+                                                        "2,417",
+                                                        "fluencia",
+                                                        "$66,230"
+                                                    ],
+                                                    [
+                                                        "Esfera grande de titanio (tipo Limiting Factor)",
+                                                        "Titanio Ti-6Al-4V",
+                                                        "1,353",
+                                                        "3,825",
+                                                        "2,550",
+                                                        "pandeo",
+                                                        "$216,441"
+                                                    ],
+                                                    [
+                                                        "Esfera grande de titanio (tipo Limiting Factor)",
+                                                        "Compuesto de fibra de carbono",
+                                                        "489",
+                                                        "2,326",
+                                                        "1,550",
+                                                        "pandeo",
+                                                        "$156,346"
+                                                    ],
+                                                    [
+                                                        "Esfera compacta de acero (tipo Shinkai 6500)",
+                                                        "Aluminio 6061-T6",
+                                                        "1,834",
+                                                        "3,388",
+                                                        "2,258",
+                                                        "fluencia",
+                                                        "$29,348"
+                                                    ],
+                                                    [
+                                                        "Esfera compacta de acero (tipo Shinkai 6500)",
+                                                        "Aluminio 7075-T6",
+                                                        "1,909",
+                                                        "6,137",
+                                                        "4,091",
+                                                        "fluencia",
+                                                        "$61,087"
+                                                    ],
+                                                    [
+                                                        "Esfera compacta de acero (tipo Shinkai 6500)",
+                                                        "Acero HY-80",
+                                                        "5,262",
+                                                        "6,727",
+                                                        "4,485",
+                                                        "fluencia",
+                                                        "$147,343"
+                                                    ],
+                                                    [
+                                                        "Esfera compacta de acero (tipo Shinkai 6500)",
+                                                        "Titanio Ti-6Al-4V",
+                                                        "3,010",
+                                                        "10,644",
+                                                        "7,096",
+                                                        "fluencia",
+                                                        "$481,523"
+                                                    ],
+                                                    [
+                                                        "Esfera compacta de acero (tipo Shinkai 6500)",
+                                                        "Compuesto de fibra de carbono",
+                                                        "1,087",
+                                                        "6,703",
+                                                        "4,468",
+                                                        "fluencia",
+                                                        "$347,827"
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "Resultados exactos obtenidos mediante las funciones de análisis estructural (HullStress.js) y presión hidrostática (Pressure.js) para las 40 combinaciones de los 8 cascos con sus materiales homologados.",
+                                         "La columna \u0027Colapso\u0027 indica la cota donde la estructura implosiona. \u0027Diseño\u0027 representa la profundidad máxima de trabajo seguro (Colapso / 1,5). \u0027Modo\u0027 señala el mecanismo inicial de falla: \u0027fluencia\u0027 (el material cede plásticamente) o \u0027pandeo\u0027 (la pared se dobla y abomba repentinamente por inestabilidad geométrica):"
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "En el escenario de exploración del Titanic (200 m), recuerda encender los focos (tecla L) y verificar el altímetro de sonar para evitar encallar en el lecho rocoso.",
+                                         "Para misiones abisales de más de 4000 m, verifica que la espuma sintáctica y los domos estén homologados a dicha cota; una pieza secundaria débil limitará la profundidad de todo el submarino."
+                                     ],
+                        "titulo":  "Qué usar en cada escenario",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Escenario / Misión",
+                                                       "Cota",
+                                                       "Reto físico principal",
+                                                       "Cascos recomendados",
+                                                       "Domo frontal mínimo",
+                                                       "Propulsión mínima"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Flotabilidad en superficie (0–30 m)",
+                                                        "0–30 m",
+                                                        "Equilibrio estático, asiento y trimado; la presión hidrostática es mínima.",
+                                                        "Cilíndrico corto de Aluminio 6061-T6 (diseño 141 m,  794) · Esfera de Aluminio 6061-T6 (diseño 1214 m,  192)",
+                                                        "Domo acrílico 300 m",
+                                                        "Propulsor pequeño (800 N)"
+                                                    ],
+                                                    [
+                                                        "Pecio del Titanic y Piloto manual",
+                                                        "30–200 m",
+                                                        "Maniobrabilidad en proximidad del pecio (-200 m), corrientes, iluminación potente y despliegue del dron ROV.",
+                                                        "Cilíndrico corto de Acero HY-80 (diseño 418 m,  153) · Esfera de Titanio (diseño 2550 m,  441)",
+                                                        "Domo acrílico 300 m reforzado",
+                                                        "Propulsor medio de crucero (1500 N) + Consola interior"
+                                                    ],
+                                                    [
+                                                        "Inmersión estática y Arrecife",
+                                                        "20–100 m",
+                                                        "Regulación fina del tanque de lastre y neutralidad boyante sin avance propulsivo.",
+                                                        "Cilíndrico corto de Aluminio 7075-T6 (diseño 147 m,  305) · Esfera compacta de Aluminio (diseño 1214 m)",
+                                                        "Domo acrílico 300 m",
+                                                        "Propulsor pequeño o mediano"
+                                                    ],
+                                                    [
+                                                        "Maniobra y gobierno en canales",
+                                                        "50–300 m",
+                                                        "Velocidad de respuesta del timón, par hidrodinámico de aletas y diámetro de giro reducido.",
+                                                        "Cilíndrico corto o reforzado de Acero HY-80 · Cilíndrico largo de Aluminio 7075-T6",
+                                                        "Domo acrílico 300 m",
+                                                        "Propulsor grande vectorial + Aletas grandes"
+                                                    ],
+                                                    [
+                                                        "Corriente marina transversal",
+                                                        "100–500 m",
+                                                        "Mantener posición contra flujo de agua de 0,8 m/s; vencer arrastre longitudinal y transversal.",
+                                                        "Esfera de Titanio (diseño 2550 m) · Cilíndrico de Acero HY-80 (diseño 418 m)",
+                                                        "Domo acrílico 1000 m",
+                                                        "Propulsor grande (3000 N) + Propulsor auxiliar"
+                                                    ],
+                                                    [
+                                                        "Profundidad de diseño / Mesopelágico",
+                                                        "200–1000 m",
+                                                        "Oscuridad total, resistencia al aplastamiento continuo y aislamiento de baterías frente al frío.",
+                                                        "Esfera de Titanio (tipo Alvin, diseño 2550 m) · Esfera grande Limiting Factor de Titanio",
+                                                        "Domo acrílico 1000 m compacto",
+                                                        "Propulsor medio o grande"
+                                                    ],
+                                                    [
+                                                        "Autonomía prolongada (2 h)",
+                                                        "200–2000 m",
+                                                        "Régimen de bajo consumo, alta densidad energética en baterías y propulsión eficiente.",
+                                                        "Esfera de Titanio Ti-6Al-4V (diseño 2550 m) · Casco NAUTILUS de Carbono (diseño 4567 m)",
+                                                        "Domo acrílico 1000 m o 4000 m",
+                                                        "Propulsor medio de crucero + Batería litio 20 kWh"
+                                                    ],
+                                                    [
+                                                        "Fosa abisal y hadal (Alvin / Mariana)",
+                                                        "4000–11000 m",
+                                                        "Presión extrema hasta 1000 atm; colapso por fluencia y pandeo; espesores de pared masivos.",
+                                                        "Esfera gruesa de acero tipo Trieste en Titanio (diseño 6966 m) · Casco NAUTILUS Titanio (diseño 7532 m) · Esfera Shinkai 6500 Titanio (diseño 7096 m)",
+                                                        "Domo acrílico 4000 m o mirilla abisal",
+                                                        "Propulsor grande vectorial (prof. 4000 m) + Espuma 4000 m"
+                                                    ],
+                                                    [
+                                                        "Ensayo de emergencia (Zafarrancho)",
+                                                        "50–4000 m",
+                                                        "Soplado de tanques con aire comprimido (tecla B) y desprendimiento electromagnético de lastre fijo (tecla G).",
+                                                        "Cualquier casco con margen boyante positivo tras eyección de plomo",
+                                                        "Domo certificado para la cota",
+                                                        "Lastre variable + Pesos de plomo soltables"
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "Guía de configuración recomendada para cada uno de los escenarios de prueba y misiones del simulador. Cada entorno impone demandas particulares de flotabilidad, estabilidad dinámica, empuje hidrodinámico o resistencia estructural.",
+                                         "Para superar cada ensayo con éxito según la rúbrica oficial, asegúrate de que todos los componentes instalados (casco, domo, propulsor, torre, portillas y espuma) superen la profundidad máxima con un margen de seguridad superior a 1,5:"
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "Aunque instales una esfera de titanio capaz de resistir 7000 m, si colocas un domo acrílico de 300 m o portillas de 500 m, el sumergible colapsará si desciende por debajo de 450 m o 750 m respectivamente.",
+                                         "Consulta siempre el campo \u0027Pieza limitante\u0027 en el panel de estadísticas en vivo del ensamblador antes de autorizar la inmersión."
+                                     ],
+                        "titulo":  "Visores y piezas sumergidas",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Componente",
+                                                       "Tipo de sistema",
+                                                       "Prof. diseño (m)",
+                                                       "Masa (kg)",
+                                                       "Costo"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Domo acrílico 300 m",
+                                                        "cabina",
+                                                        "300",
+                                                        "35.0",
+                                                        "$3,000"
+                                                    ],
+                                                    [
+                                                        "Domo acrílico 300 m reforzado",
+                                                        "cabina",
+                                                        "300",
+                                                        "40.6",
+                                                        "$3,480"
+                                                    ],
+                                                    [
+                                                        "Domo acrílico 300 m reforzado de alta presión",
+                                                        "cabina",
+                                                        "300",
+                                                        "40.6",
+                                                        "$3,480"
+                                                    ],
+                                                    [
+                                                        "Portillas compactas",
+                                                        "portillas",
+                                                        "300",
+                                                        "31.0",
+                                                        "$4,200"
+                                                    ],
+                                                    [
+                                                        "Torre de acceso alta",
+                                                        "torre",
+                                                        "300",
+                                                        "120.0",
+                                                        "$5,500"
+                                                    ],
+                                                    [
+                                                        "Torre de acceso alta reforzada",
+                                                        "torre",
+                                                        "300",
+                                                        "139.2",
+                                                        "$6,380"
+                                                    ],
+                                                    [
+                                                        "Torre de acceso alta reforzada de rescate",
+                                                        "torre",
+                                                        "300",
+                                                        "128.1",
+                                                        "$5,870"
+                                                    ],
+                                                    [
+                                                        "Torre de acceso alta reforzada de rescate de navegación",
+                                                        "torre",
+                                                        "300",
+                                                        "138.3",
+                                                        "$6,339"
+                                                    ],
+                                                    [
+                                                        "Periscopio compacto",
+                                                        "periscopio",
+                                                        "500",
+                                                        "27.0",
+                                                        "$6,500"
+                                                    ],
+                                                    [
+                                                        "Portillas circulares reforzadas",
+                                                        "portillas",
+                                                        "500",
+                                                        "42.0",
+                                                        "$5,600"
+                                                    ],
+                                                    [
+                                                        "Propulsor pequeño",
+                                                        "propulsion",
+                                                        "500",
+                                                        "45.0",
+                                                        "$6,000"
+                                                    ],
+                                                    [
+                                                        "Propulsor pequeño de maniobra",
+                                                        "propulsion",
+                                                        "500",
+                                                        "52.2",
+                                                        "$6,960"
+                                                    ],
+                                                    [
+                                                        "Propulsor pequeño de maniobra silencioso",
+                                                        "propulsion",
+                                                        "500",
+                                                        "52.2",
+                                                        "$6,960"
+                                                    ],
+                                                    [
+                                                        "Torre de acceso baja de observación compacta perfil bajo",
+                                                        "torre",
+                                                        "600",
+                                                        "72.6",
+                                                        "$3,629"
+                                                    ],
+                                                    [
+                                                        "Torre de acceso baja de observación compacta",
+                                                        "torre",
+                                                        "600",
+                                                        "72.6",
+                                                        "$3,629"
+                                                    ],
+                                                    [
+                                                        "Torre de acceso baja",
+                                                        "torre",
+                                                        "600",
+                                                        "80.0",
+                                                        "$4,000"
+                                                    ],
+                                                    [
+                                                        "Torre de acceso baja de observación",
+                                                        "torre",
+                                                        "600",
+                                                        "86.4",
+                                                        "$4,320"
+                                                    ],
+                                                    [
+                                                        "Escotilla compacta",
+                                                        "escotilla",
+                                                        "700",
+                                                        "43.0",
+                                                        "$5,600"
+                                                    ],
+                                                    [
+                                                        "Portillas panorámicas",
+                                                        "portillas",
+                                                        "700",
+                                                        "58.0",
+                                                        "$8,200"
+                                                    ],
+                                                    [
+                                                        "Periscopio óptico retráctil",
+                                                        "periscopio",
+                                                        "800",
+                                                        "34.0",
+                                                        "$7,800"
+                                                    ],
+                                                    [
+                                                        "Consola compacta",
+                                                        "controles",
+                                                        "900",
+                                                        "14.0",
+                                                        "$3,600"
+                                                    ],
+                                                    [
+                                                        "Escotilla de cierre manual",
+                                                        "escotilla",
+                                                        "900",
+                                                        "51.0",
+                                                        "$6,200"
+                                                    ],
+                                                    [
+                                                        "Domo acrílico 1000 m compacto",
+                                                        "cabina",
+                                                        "1,000",
+                                                        "75.6",
+                                                        "$7,560"
+                                                    ],
+                                                    [
+                                                        "Domo acrílico 1000 m",
+                                                        "cabina",
+                                                        "1,000",
+                                                        "90.0",
+                                                        "$9,000"
+                                                    ],
+                                                    [
+                                                        "Domo acrílico 1000 m compacto de observación",
+                                                        "cabina",
+                                                        "1,000",
+                                                        "81.6",
+                                                        "$8,165"
+                                                    ],
+                                                    [
+                                                        "Panel analógico clásico",
+                                                        "controles",
+                                                        "1,000",
+                                                        "20.0",
+                                                        "$4,500"
+                                                    ],
+                                                    [
+                                                        "Espuma sintáctica 1000 m de alta flotación",
+                                                        "flotabilidad",
+                                                        "1,000",
+                                                        "216.0",
+                                                        "$5,400"
+                                                    ],
+                                                    [
+                                                        "Espuma sintáctica 1000 m",
+                                                        "flotabilidad",
+                                                        "1,000",
+                                                        "200.0",
+                                                        "$5,000"
+                                                    ],
+                                                    [
+                                                        "Espuma sintáctica 1000 m de alta flotación reforzada",
+                                                        "flotabilidad",
+                                                        "1,000",
+                                                        "181.4",
+                                                        "$4,536"
+                                                    ],
+                                                    [
+                                                        "Espuma sintáctica 1000 m de alta flotación reforzada modular",
+                                                        "flotabilidad",
+                                                        "1,000",
+                                                        "181.4",
+                                                        "$4,536"
+                                                    ],
+                                                    [
+                                                        "Periscopio de gran alcance",
+                                                        "periscopio",
+                                                        "1,000",
+                                                        "42.0",
+                                                        "$9,200"
+                                                    ],
+                                                    [
+                                                        "Timón ergonómico",
+                                                        "controles",
+                                                        "1,200",
+                                                        "18.0",
+                                                        "$4,200"
+                                                    ],
+                                                    [
+                                                        "Timón y panel de navegación",
+                                                        "controles",
+                                                        "1,200",
+                                                        "18.0",
+                                                        "$4,200"
+                                                    ],
+                                                    [
+                                                        "Escotilla hermética articulada",
+                                                        "escotilla",
+                                                        "1,200",
+                                                        "56.0",
+                                                        "$6,900"
+                                                    ],
+                                                    [
+                                                        "Periscopio de doble óptica",
+                                                        "periscopio",
+                                                        "1,200",
+                                                        "48.0",
+                                                        "$11,200"
+                                                    ],
+                                                    [
+                                                        "Portillas con marco de titanio",
+                                                        "portillas",
+                                                        "1,200",
+                                                        "49.0",
+                                                        "$9,700"
+                                                    ],
+                                                    [
+                                                        "Panel digital integrado",
+                                                        "controles",
+                                                        "1,400",
+                                                        "22.0",
+                                                        "$6,800"
+                                                    ],
+                                                    [
+                                                        "Periscopio electroóptico",
+                                                        "periscopio",
+                                                        "1,500",
+                                                        "39.0",
+                                                        "$13,500"
+                                                    ],
+                                                    [
+                                                        "Panel doble de navegación",
+                                                        "controles",
+                                                        "1,600",
+                                                        "24.0",
+                                                        "$5,900"
+                                                    ],
+                                                    [
+                                                        "Portillas de doble cristal",
+                                                        "portillas",
+                                                        "1,600",
+                                                        "55.0",
+                                                        "$10,500"
+                                                    ],
+                                                    [
+                                                        "Consola científica",
+                                                        "controles",
+                                                        "1,800",
+                                                        "26.0",
+                                                        "$8,100"
+                                                    ],
+                                                    [
+                                                        "Escotilla reforzada",
+                                                        "escotilla",
+                                                        "1,800",
+                                                        "68.0",
+                                                        "$8,900"
+                                                    ],
+                                                    [
+                                                        "Periscopio panorámico",
+                                                        "periscopio",
+                                                        "1,800",
+                                                        "46.0",
+                                                        "$15,400"
+                                                    ],
+                                                    [
+                                                        "Escotilla de cierre asistido",
+                                                        "escotilla",
+                                                        "2,000",
+                                                        "79.0",
+                                                        "$14,600"
+                                                    ],
+                                                    [
+                                                        "Portillas de observación científica",
+                                                        "portillas",
+                                                        "2,000",
+                                                        "61.0",
+                                                        "$12,800"
+                                                    ],
+                                                    [
+                                                        "Propulsor medio de crucero",
+                                                        "propulsion",
+                                                        "2,000",
+                                                        "75.6",
+                                                        "$11,760"
+                                                    ],
+                                                    [
+                                                        "Propulsor medio",
+                                                        "propulsion",
+                                                        "2,000",
+                                                        "90.0",
+                                                        "$14,000"
+                                                    ],
+                                                    [
+                                                        "Propulsor medio de crucero de alto rendimiento",
+                                                        "propulsion",
+                                                        "2,000",
+                                                        "81.6",
+                                                        "$12,701"
+                                                    ],
+                                                    [
+                                                        "Controles reforzados",
+                                                        "controles",
+                                                        "2,200",
+                                                        "28.0",
+                                                        "$7,400"
+                                                    ],
+                                                    [
+                                                        "Escotilla de doble cierre",
+                                                        "escotilla",
+                                                        "2,200",
+                                                        "74.0",
+                                                        "$10,800"
+                                                    ],
+                                                    [
+                                                        "Periscopio reforzado",
+                                                        "periscopio",
+                                                        "2,200",
+                                                        "52.0",
+                                                        "$12,800"
+                                                    ],
+                                                    [
+                                                        "Escotilla de titanio",
+                                                        "escotilla",
+                                                        "2,400",
+                                                        "62.0",
+                                                        "$11,900"
+                                                    ],
+                                                    [
+                                                        "Periscopio científico",
+                                                        "periscopio",
+                                                        "2,500",
+                                                        "44.0",
+                                                        "$16,700"
+                                                    ],
+                                                    [
+                                                        "Portillas para gran profundidad",
+                                                        "portillas",
+                                                        "2,500",
+                                                        "72.0",
+                                                        "$14,200"
+                                                    ],
+                                                    [
+                                                        "Portillas blindadas",
+                                                        "portillas",
+                                                        "3,200",
+                                                        "84.0",
+                                                        "$16,900"
+                                                    ],
+                                                    [
+                                                        "Escotilla de alta presión",
+                                                        "escotilla",
+                                                        "3,500",
+                                                        "91.0",
+                                                        "$18,500"
+                                                    ],
+                                                    [
+                                                        "Domo acrílico 4000 m",
+                                                        "cabina",
+                                                        "4,000",
+                                                        "260.0",
+                                                        "$30,000"
+                                                    ],
+                                                    [
+                                                        "Domo acrílico 4000 m panorámico",
+                                                        "cabina",
+                                                        "4,000",
+                                                        "239.2",
+                                                        "$27,600"
+                                                    ],
+                                                    [
+                                                        "Espuma sintáctica 4000 m compacta",
+                                                        "flotabilidad",
+                                                        "4,000",
+                                                        "301.6",
+                                                        "$17,400"
+                                                    ],
+                                                    [
+                                                        "Espuma sintáctica 4000 m",
+                                                        "flotabilidad",
+                                                        "4,000",
+                                                        "260.0",
+                                                        "$15,000"
+                                                    ],
+                                                    [
+                                                        "Espuma sintáctica 4000 m compacta de larga duración de gran profundidad",
+                                                        "flotabilidad",
+                                                        "4,000",
+                                                        "299.7",
+                                                        "$17,289"
+                                                    ],
+                                                    [
+                                                        "Espuma sintáctica 4000 m compacta de larga duración",
+                                                        "flotabilidad",
+                                                        "4,000",
+                                                        "277.5",
+                                                        "$16,008"
+                                                    ],
+                                                    [
+                                                        "Propulsor grande vectorial",
+                                                        "propulsion",
+                                                        "4,000",
+                                                        "156.4",
+                                                        "$29,440"
+                                                    ],
+                                                    [
+                                                        "Propulsor grande",
+                                                        "propulsion",
+                                                        "4,000",
+                                                        "170.0",
+                                                        "$32,000"
+                                                    ],
+                                                    [
+                                                        "Mini NAUTILUS ROV (dron con cuna)",
+                                                        "robot",
+                                                        "4,000",
+                                                        "48.0",
+                                                        "$72,000"
+                                                    ],
+                                                    [
+                                                        "AUV autónomo tipo torpedo",
+                                                        "robot",
+                                                        "4,000",
+                                                        "38.0",
+                                                        "$52,000"
+                                                    ],
+                                                    [
+                                                        "Brazo manipulador de 5 funciones",
+                                                        "robot",
+                                                        "4,000",
+                                                        "42.0",
+                                                        "$48,000"
+                                                    ],
+                                                    [
+                                                        "Doble brazo con garras",
+                                                        "robot",
+                                                        "4,000",
+                                                        "78.0",
+                                                        "$86,000"
+                                                    ],
+                                                    [
+                                                        "Muestreador de carrusel",
+                                                        "robot",
+                                                        "4,000",
+                                                        "30.0",
+                                                        "$23,000"
+                                                    ],
+                                                    [
+                                                        "Roseta CTD con botellas Niskin",
+                                                        "robot",
+                                                        "4,000",
+                                                        "26.0",
+                                                        "$21,000"
+                                                    ],
+                                                    [
+                                                        "Perforadora de núcleos",
+                                                        "robot",
+                                                        "4,000",
+                                                        "64.0",
+                                                        "$57,000"
+                                                    ],
+                                                    [
+                                                        "Cámara 4K con giro e inclinación",
+                                                        "robot",
+                                                        "4,000",
+                                                        "14.0",
+                                                        "$18,000"
+                                                    ],
+                                                    [
+                                                        "Aletas pequeñas",
+                                                        "aletas",
+                                                        "6,000",
+                                                        "30.0",
+                                                        "$1,800"
+                                                    ],
+                                                    [
+                                                        "Aletas grandes plegables de alta precisión de maniobra",
+                                                        "aletas",
+                                                        "6,000",
+                                                        "69.2",
+                                                        "$3,919"
+                                                    ],
+                                                    [
+                                                        "Aletas pequeñas estabilizadoras de profundidad",
+                                                        "aletas",
+                                                        "6,000",
+                                                        "27.2",
+                                                        "$1,633"
+                                                    ],
+                                                    [
+                                                        "Aletas grandes plegables de alta precisión",
+                                                        "aletas",
+                                                        "6,000",
+                                                        "64.0",
+                                                        "$3,628"
+                                                    ],
+                                                    [
+                                                        "Aletas pequeñas estabilizadoras de profundidad hidrodinámicas",
+                                                        "aletas",
+                                                        "6,000",
+                                                        "27.2",
+                                                        "$1,633"
+                                                    ],
+                                                    [
+                                                        "Aletas pequeñas estabilizadoras",
+                                                        "aletas",
+                                                        "6,000",
+                                                        "32.4",
+                                                        "$1,944"
+                                                    ],
+                                                    [
+                                                        "Aletas grandes plegables",
+                                                        "aletas",
+                                                        "6,000",
+                                                        "69.6",
+                                                        "$3,944"
+                                                    ],
+                                                    [
+                                                        "Aletas grandes",
+                                                        "aletas",
+                                                        "6,000",
+                                                        "60.0",
+                                                        "$3,400"
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre pequeño compacto de respuesta rápida",
+                                                        "lastre",
+                                                        "6,000",
+                                                        "69.6",
+                                                        "$2,900"
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre mediano de precisión de gran capacidad",
+                                                        "lastre",
+                                                        "6,000",
+                                                        "99.8",
+                                                        "$3,810"
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre pequeño compacto",
+                                                        "lastre",
+                                                        "6,000",
+                                                        "69.6",
+                                                        "$2,900"
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre grande modular",
+                                                        "lastre",
+                                                        "6,000",
+                                                        "193.2",
+                                                        "$6,900"
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre mediano",
+                                                        "lastre",
+                                                        "6,000",
+                                                        "110.0",
+                                                        "$4,200"
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre pequeño",
+                                                        "lastre",
+                                                        "6,000",
+                                                        "60.0",
+                                                        "$2,500"
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre mediano de precisión",
+                                                        "lastre",
+                                                        "6,000",
+                                                        "92.4",
+                                                        "$3,528"
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre grande",
+                                                        "lastre",
+                                                        "6,000",
+                                                        "210.0",
+                                                        "$7,500"
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "El acrílico óptico (PMMA) y el cuarzo son materiales indispensables para la visión humana directa en el océano profundo. El polimetilmetacrilato posee una extraordinaria tenacidad a compresión y absorbe energía sin astillarse catastróficamente como el vidrio común, aunque su peso volumétrico aumenta con el espesor.",
+                                         "Cada componente exterior acoplado al casco (cabinas, portillas, escotillas, mástiles de periscopio, propulsores, flotadores y herramientas robóticas) cuenta con una profundidad de diseño certificada de fábrica. En el simulador, el colapso de un componente ocurre cuando la presión de la prueba supera su límite por el factor de seguridad (Prof_colapso = Prof_diseño × 1,5).",
+                                         "La pieza con la menor cota de diseño en tu configuración se denomina \u0027Pieza limitante del diseño\u0027 y define el límite de seguridad de toda la nave:"
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "Al explorar cañones escarpados o maniobrar en torno al pecio del Titanic, mantén la velocidad de aproximación por debajo de 1 nudo (0,5 m/s) para evitar averías catastróficas.",
+                                         "En aguas muy frías, planifica la reserva energética considerando un margen del 20% para el retorno seguro a la superficie.",
+                                         "Si experimentas daño severo por choque en el propulsor o bombas de lastre, expulsa de inmediato los pesos de emergencia (tecla G) para emerger inmediatamente."
+                                     ],
+                        "titulo":  "Temperatura, energía y colisiones",
+                        "parrafos":  [
+                                         "El entorno marino real presenta gradientes de temperatura y salinidad que alteran tanto el rendimiento electroquímico del submarino como su flotabilidad e integridad física.",
+                                         "Comportamiento térmico de las baterías: El agua oceánica desciende desde ~20 °C en superficie hasta cerca de 1,5 °C en las llanuras abisales. Esta caída térmica ralentiza la difusión de iones en los electrolitos de las baterías, mermando su capacidad útil disponible. Las químicas de plomo-ácido pierden aproximadamente un 0,8 % de energía por cada °C por debajo de 20 °C (reducción de hasta un 15 % en el fondo abisal). Las baterías de ion-litio son más estables frente al frío, perdiendo solo ~0,4 % por °C.",
+                                         "Variación de densidad del agua: La flotabilidad no es estática. A medida que el submarino desciende, la densidad del agua de mar se incrementa (de 1025 kg/m³ en superficie a 1069,6 kg/m³ a 10 000 m) debido al peso de la columna hidrostática. Por consiguiente, el empuje de Arquímedes B = ρ(h)·g·V aumenta con la profundidad, haciendo que el sumergible tienda a flotar más conforme baja si no se compensa inundando lastre.",
+                                         "Física de colisión con el fondo (ContactoFondo.js): El simulador calcula en tiempo real la interacción del casco y 19 puntos periféricos contra la topografía tridimensional del lecho marino. Si la nave contacta el fondo a baja velocidad (\u003c 0,5 m/s), el casco reposa suavemente con fricción. Si impacta a velocidad moderada (0,5 a 1,0 m/s), la cámara experimenta sacudidas visuales. Sin embargo, un impacto violento a velocidades iguales o superiores a 1,0 m/s provoca avería mecánica aleatoria en los componentes:",
+                                         "• Reducción del 50 % en el empuje del propulsor principal por distorsión de tobera.\\n• Pérdida del 60 % de área efectiva en las aletas de maniobra por daño en servomotores.\\n• Caída del 65 % en el alcance de detección del sonar por descalibración acústica.\\n• Reducción de la potencia lumínica de los focos al 35 % y parpadeo intermitente de la luz de cabina durante 5 segundos.\\n• Pérdida del 50 % en la tasa de bombeo del tanque de lastre por obstrucción de válvulas."
+                                     ]
+                    }
+                ]
+}

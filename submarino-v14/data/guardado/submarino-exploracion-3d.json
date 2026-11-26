@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "proyecto_id": "submarino-exploracion-3d",
+  "nombre": "autoguardado",
+  "piezas": {
+    "casco": {
+      "partId": "casco-cilindro-corto",
+      "materialId": "titanio-6al4v"
+    },
+    "propulsion": {
+      "partId": "prop-medio",
+      "materialId": "acero-hy80"
+    },
+    "lastre": {
+      "partId": "lastre-grande",
+      "materialId": "acero-hy80"
+    },
+    "cabina": {
+      "partId": "domo-4000",
+      "materialId": "acrilico-pmma"
+    },
+    "aletas": {
+      "partId": "aletas-grandes",
+      "materialId": "aluminio-7075"
+    },
+    "torre": {
+      "partId": "torre-baja",
+      "materialId": "acero-hy80"
+    },
+    "bateria": {
+      "partId": "bat-litio-20",
+      "materialId": null
+    },
+    "lastreFijo": {
+      "partId": "peso-2000",
+      "materialId": null,
+      "posRel": {
+        "x": 0,
+        "y": -1,
+        "z": 0,
+        "zona": "interior"
+      }
+    },
+    "flotabilidad": {
+      "partId": "espuma-4000",
+      "materialId": "espuma-sintactica"
+    },
+    "focos": {
+      "partId": "led-300",
+      "materialId": null
+    },
+    "sonar": {
+      "partId": "sonar-alto",
+      "materialId": null
+    },
+    "propulsion_aux": {
+      "partId": "prop-medio",
+      "materialId": "acero-hy80"
+    },
+    "lastre_aux": {
+      "partId": "lastre-grande",
+      "materialId": "acero-hy80"
+    },
+    "bateria_aux": {
+      "partId": "bat-litio-10",
+      "materialId": null
+    },
+    "controles": {
+      "partId": "controles-reforzado",
+      "materialId": null
+    },
+    "periscopio": {
+      "partId": "periscopio-cientifico",
+      "materialId": null
+    },
+    "portillas": {
+      "partId": "portillas-blindadas",
+      "materialId": null
+    },
+    "portillas_estribor": {
+      "partId": "portillas-blindadas",
+      "materialId": null
+    },
+    "escotilla": {
+      "partId": "escotilla-profunda",
+      "materialId": null
+    },
+    "robot": {
+      "partId": "mini-nautilus-rov",
+      "materialId": null,
+      "posRel": {
+        "x": 0,
+        "y": 1.3,
+        "z": -0.15,
+        "zona": "exterior"
+      }
+    }
+  },
+  "ajustes": {
+    "proyecto_id": "submarino-exploracion-3d",
+    "tipoAgua": "mar",
+    "gravedad": 9.81,
+    "clima": "tranquilo",
+    "mostrarMalla": false,
+    "mostrarDatos": true,
+    "modoSimplificado": false
+  },
+  "estado": {
+    "escenarioId": "inmersion",
+    "cond": {}
+  },
+  "origen": "sendBeacon",
+  "ts": "2026-11-22T18:16:08.497Z"
+}

@@ -1,0 +1,1060 @@
+/* ==========================================================================
+   NAUTILUS · barra lateral + pantalla de inicio (diseño de Figma)
+   Todas las clases llevan el prefijo "nx-" para no chocar con los estilos del simulador.
+   ========================================================================== */
+
+.nx-home,
+.nx-sidebar {
+  --nx-navy: #081c2b;
+  --nx-navy2: #0c293c;
+  --nx-ink: #112737;
+  --nx-muted: #657783;
+  --nx-cyan: #0e9ec0;
+  --nx-line: #dfe8ed;
+  --nx-bg: #f4f8fa;
+}
+.nx-sidebar {
+  height: 100%;
+  min-height: 0;
+  background: var(--nx-navy);
+  color: #c7d5dc;
+  padding: 27px 18px 20px;
+  display: flex;
+  flex-direction: column;
+}
+.nx-brand {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  text-decoration: none;
+  color: white;
+  padding: 0 8px 42px;
+}
+.nx-brand-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #0e95b4;
+  font-size: 25px;
+}
+.nx-brand b {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 1.7px;
+}
+.nx-brand small {
+  display: block;
+  color: #7893a2;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-top: 3px;
+}
+.nx-nav-label,
+.nx-eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  font-weight: 800;
+  color: #0e9ec0;
+}
+.nx-nav-label {
+  color: #597483;
+  padding: 0 13px 12px;
+}
+.nx-sidebar nav {
+  display: grid;
+  gap: 5px;
+}
+.nx-sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 45px;
+  padding: 0 13px;
+  border-radius: 9px;
+  color: #9bb0bc;
+  text-decoration: none;
+  font-size: 13px;
+}
+.nx-sidebar nav a:hover,
+.nx-sidebar nav a.nx-active {
+  color: #fff;
+  background: linear-gradient(90deg, #0e7995, #0c667e);
+}
+.nx-sidebar nav a.nx-active {
+  box-shadow: inset 3px 0 #43c9e7;
+}
+.nx-sidebar-foot {
+  margin-top: auto;
+  border-top: 1px solid #ffffff18;
+  padding: 18px 10px 0;
+  color: #7893a2;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.nx-online,
+.nx-tag i,
+.nx-float-card i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2cb486;
+  margin-right: 7px;
+}
+.nx-top {
+  max-width: 1440px;
+  margin: auto;
+  padding: 36px clamp(25px, 4vw, 62px) 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nx-top h1 {
+  font-size: 29px;
+  margin: 7px 0;
+}
+.nx-top p,
+.nx-section-title p {
+  margin: 0;
+  color: var(--nx-muted);
+  font-size: 13px;
+}
+.nx-pill {
+  padding: 12px 17px;
+  border: 1px solid #cbdce3;
+  background: white;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #294252;
+  font-size: 12px;
+  font-weight: 700;
+}
+.nx-hero {
+  min-height: 490px;
+  display: grid;
+  grid-template-columns: 0.86fr 1.14fr;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+  background: radial-gradient(circle at 85% 20%, #18495e 0, #0c2a3d 33%, #081e2d 68%);
+}
+.nx-hero-copy {
+  padding: 55px 15px 55px clamp(35px, 6vw, 90px);
+  z-index: 2;
+}
+.nx-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid #6ddaf040;
+  border-radius: 20px;
+  color: #a9cfda;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+.nx-tag i {
+  background: #44d7ef;
+  box-shadow: 0 0 0 4px #44d7ef20;
+}
+.nx-hero h2 {
+  font-size: clamp(42px, 4.2vw, 62px);
+  line-height: 1.05;
+  letter-spacing: -2.5px;
+  margin: 25px 0;
+}
+.nx-hero h2 em {
+  color: #4bc3df;
+  font-style: normal;
+}
+.nx-hero-copy > p {
+  max-width: 500px;
+  color: #a9bdc8;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 27px;
+}
+.nx-actions {
+  display: flex;
+  gap: 11px;
+  flex-wrap: wrap;
+}
+.nx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+.nx-btn.nx-primary {
+  background: #0e9ec0;
+  color: white;
+  box-shadow: 0 7px 18px #0e9ec033;
+}
+.nx-btn.nx-secondary {
+  color: #dce8ec;
+  background: #ffffff0f;
+  border: 1px solid #ffffff30;
+}
+.nx-trust {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+  color: #91aebb;
+  font-size: 10px;
+}
+.nx-trust span:first-letter {
+  color: #31b98e;
+}
+.nx-visual {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  background-image:
+    linear-gradient(#5db4c014 1px, transparent 1px),
+    linear-gradient(90deg, #5db4c014 1px, transparent 1px);
+  background-size: 55px 55px;
+}
+.nx-visual svg {
+  width: 95%;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 25px 30px #0005);
+}
+.nx-ring {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 1px solid #57c4db20;
+  border-radius: 50%;
+}
+.nx-ring.nx-r2 {
+  width: 500px;
+  height: 500px;
+}
+.nx-depth {
+  position: absolute;
+  right: 18px;
+  color: #7095a6;
+  font: 10px monospace;
+}
+.nx-d1 {
+  top: 27%;
+}
+.nx-d2 {
+  top: 61%;
+}
+.nx-float-card {
+  position: absolute;
+  z-index: 3;
+  right: 7%;
+  bottom: 12%;
+  padding: 15px 18px;
+  background: #0c2b40ef;
+  border: 1px solid #6ddaf033;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px #0003;
+}
+.nx-float-card small {
+  display: block;
+  color: #8caab8;
+  font-size: 8px;
+  letter-spacing: 1.2px;
+  margin-bottom: 8px;
+}
+.nx-float-card b {
+  font-size: 11px;
+}
+.nx-overview {
+  max-width: 1440px;
+  margin: auto;
+  padding: 45px clamp(25px, 4vw, 62px) 55px;
+}
+.nx-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 23px;
+}
+.nx-section-title h2 {
+  font-size: 25px;
+  margin: 8px 0;
+}
+.nx-counter {
+  font-size: 11px;
+  color: #59717f;
+  background: #e8f2f5;
+  padding: 8px 12px;
+  border-radius: 20px;
+}
+.nx-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.nx-card {
+  position: relative;
+  padding: 23px 22px 20px;
+  background: white;
+  border: 1px solid var(--nx-line);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--nx-ink);
+  box-shadow: 0 3px 12px #112b3a09;
+  transition: 0.2s;
+}
+.nx-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px #112b3a12;
+}
+.nx-number {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  color: #b1c1c9;
+  font-size: 11px;
+}
+.nx-ico {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 10px;
+  font-size: 21px;
+  margin-bottom: 17px;
+}
+.nx-cyan {
+  background: #e7f7fa;
+  color: #0e9ec0;
+}
+.nx-blue {
+  background: #edf1ff;
+  color: #6577c5;
+}
+.nx-green {
+  background: #e6f7f1;
+  color: #20a977;
+}
+.nx-card h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+.nx-card p {
+  min-height: 54px;
+  color: var(--nx-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+.nx-card > b {
+  font-size: 11px;
+  color: #087e9a;
+}
+.nx-card > b span {
+  font-size: 16px;
+  margin-left: 5px;
+}
+.nx-footer {
+  padding: 20px clamp(25px, 4vw, 62px);
+  border-top: 1px solid var(--nx-line);
+  color: #82939c;
+  font-size: 9px;
+  letter-spacing: 1px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nx-footer span {
+  letter-spacing: 0;
+  text-transform: none;
+}
+@media (max-width: 950px) {
+  .nx-hero {
+    grid-template-columns: 1fr;
+  }
+  .nx-hero-copy {
+    padding-right: 35px;
+  }
+  .nx-visual {
+    min-height: 330px;
+  }
+  .nx-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 680px) {
+  .nx-top {
+    padding: 25px 20px;
+    align-items: flex-start;
+    gap: 12px;
+    flex-direction: column;
+  }
+  .nx-hero-copy {
+    padding: 38px 22px;
+  }
+  .nx-hero h2 {
+    font-size: 44px;
+  }
+  .nx-visual {
+    min-height: 260px;
+  }
+  .nx-overview {
+    padding: 32px 20px;
+  }
+  .nx-cards {
+    grid-template-columns: 1fr;
+  }
+  .nx-card p {
+    min-height: 0;
+  }
+  .nx-footer {
+    padding: 18px 20px;
+    flex-direction: column;
+  }
+}
+
+/* ==========================================================================
+   Estructura general: barra lateral | (barra superior + contenido)
+   ========================================================================== */
+#app {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  height: 100%;
+}
+#contenido {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Barra lateral */
+.nx-sidebar nav {
+  overflow-y: auto;
+  min-height: 0;
+  padding-bottom: 8px;
+}
+.nx-sidebar nav a svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nx-sidebar .nx-nav-label {
+  padding-top: 16px;
+}
+.nx-sidebar .nx-nav-label:first-of-type {
+  padding-top: 0;
+}
+.nx-sidebar nav a.active {
+  box-shadow: inset 3px 0 #43c9e7;
+}
+.nx-sidebar nav a:focus-visible,
+.nx-brand:focus-visible {
+  outline: 2px solid #43c9e7;
+  outline-offset: 2px;
+}
+
+/* Barra superior de las pantallas del simulador y de aprendizaje */
+#barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 62px;
+  padding: 10px 22px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--borde);
+}
+#barra h1 {
+  margin: 2px 0 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+#barra .nx-eyebrow {
+  display: block;
+}
+#app[data-ruta="inicio"] #barra {
+  display: none;
+}
+#app[data-ruta="inicio"] #contenido {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* La pantalla de inicio ocupa todo el panel (sin relleno) y usa el tema claro del diseño */
+#app[data-ruta="inicio"] #panel {
+  padding: 0;
+  background: var(--nx-bg);
+  color: var(--nx-ink);
+}
+.nx-home {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--nx-bg);
+  color: var(--nx-ink);
+}
+.nx-home > .nx-top,
+.nx-home > .nx-overview {
+  width: 100%;
+}
+.nx-home > .nx-footer {
+  margin-top: auto;
+}
+.nx-home h1,
+.nx-home h2,
+.nx-home h3 {
+  margin-bottom: 0;
+}
+.nx-home .nx-top h1 {
+  font-size: 29px;
+  margin: 7px 0;
+}
+.nx-home .nx-hero h2 {
+  font-size: clamp(42px, 4.2vw, 62px);
+  margin: 25px 0;
+}
+.nx-home .nx-section-title h2 {
+  font-size: 25px;
+  margin: 8px 0;
+}
+.nx-home .nx-card h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+.nx-home a:focus-visible,
+.nx-home button:focus-visible {
+  outline: 2px solid #0e9ec0;
+  outline-offset: 3px;
+}
+.nx-btn {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.nx-btn.nx-secondary {
+  border: 1px solid #ffffff30;
+}
+.nx-quick {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.nx-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 11px;
+  color: #8fd3e4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.nx-card {
+  cursor: pointer;
+}
+
+/* Pantallas "de escena" (ensamblaje, pruebas…): el panel izquierdo conserva su ancho */
+@media (max-width: 950px) {
+  #app {
+    grid-template-columns: 206px minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  #app {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .nx-sidebar {
+    padding: 18px 8px 14px;
+  }
+  .nx-brand {
+    padding: 0 0 22px;
+    justify-content: center;
+  }
+  .nx-brand > span:last-child,
+  .nx-nav-label,
+  .nx-sidebar-foot,
+  .nx-sidebar nav a span {
+    display: none;
+  }
+  .nx-sidebar nav a {
+    justify-content: center;
+    padding: 0;
+  }
+  #barra {
+    padding: 8px 14px;
+  }
+  #barra h1 {
+    font-size: 17px;
+  }
+}
+
+/* Controles de espacio de trabajo: sidebar plegable y modo inmersivo para el piloto. */
+.nx-header-actions { display:flex; align-items:center; justify-content:flex-end; gap:10px; min-width:0; }
+.nx-view-btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:36px;
+  padding:7px 11px; border:1px solid var(--borde); border-radius:8px;
+  background:var(--panel-2); color:var(--texto); font:inherit; font-size:12px; font-weight:650; cursor:pointer;
+  white-space:nowrap;
+}
+.nx-view-btn:hover, .nx-view-btn:focus-visible { border-color:#43c9e7; outline:none; }
+.nx-view-btn[aria-pressed="true"] { background:#0c5268; color:#fff; border-color:#43c9e7; }
+#app.sidebar-oculto { grid-template-columns:0 minmax(0,1fr); }
+#app.sidebar-oculto > .nx-sidebar { display:none; }
+#app.modo-pantalla-completa { width:100vw; height:100vh; grid-template-columns:minmax(0,1fr); }
+#app.modo-pantalla-completa > .nx-sidebar { display:none; }
+#app.modo-pantalla-completa #contenido { grid-template-rows:minmax(0,1fr); }
+#app.modo-pantalla-completa #barra { display:none; }
+#app.modo-pantalla-completa #main.con-escena { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); }
+#app.modo-pantalla-completa #stage { display:block; grid-column:1; grid-row:1; }
+#app.modo-pantalla-completa #panel { display:none; }
+#app.modo-pantalla-completa.piloto-manual #panel {
+  display:block; position:absolute; z-index:8; left:16px; bottom:16px; width:min(390px,calc(100% - 32px));
+  max-height:calc(100% - 32px); overflow:auto; padding:0; border:0; background:transparent;
+}
+#app.modo-pantalla-completa.piloto-manual #panel > .laboratorio-pruebas { max-width:none; padding:0; background:transparent; }
+#app.modo-pantalla-completa.piloto-manual #panel > .laboratorio-pruebas > h2 { display:none; }
+#app.modo-pantalla-completa.piloto-manual .piloto-manual-panel {
+  padding:14px; background:rgba(5,18,32,.92); color:#e8f6ff; border:1px solid rgba(122,190,225,.5);
+  border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,.35); backdrop-filter:blur(9px);
+}
+#app.modo-pantalla-completa.piloto-manual .piloto-manual-panel .tenue { color:#b7cbd8; }
+#app.modo-pantalla-completa.piloto-manual .piloto-manual-panel .acciones { display:flex; flex-wrap:wrap; gap:7px; }
+@media (max-width:760px) {
+  .nx-header-actions { gap:5px; }
+  .nx-view-btn { padding:7px 8px; font-size:11px; }
+  .nx-view-btn span { display:none; }
+  #app.sidebar-oculto { grid-template-columns:minmax(0,1fr); }
+}
+
+/* Corrección de expansión real del espacio de trabajo al plegar el menú.
+   El contenedor y sus hijos deben poder encogerse y ocupar todo el ancho disponible. */
+#app {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+#contenido,
+#main,
+#stage {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+#app.sidebar-oculto {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
+#app.sidebar-oculto > #contenido {
+  grid-column: 1;
+  width: 100%;
+  min-width: 0;
+}
+#app.sidebar-oculto #main.con-escena {
+  grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
+}
+#app.sidebar-oculto #stage {
+  min-width: 0;
+  width: 100%;
+}
+#app.modo-pantalla-completa {
+  width: 100%;
+  max-width: none;
+}
+#app.modo-pantalla-completa #contenido,
+#app.modo-pantalla-completa #main,
+#app.modo-pantalla-completa #stage {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  #app.sidebar-oculto #main.con-escena {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(240px, 1fr) minmax(280px, 45%);
+  }
+}
+
+
+/* FIX UX: prioridad del modo inmersivo cuando el menú está plegado. */
+#app.modo-pantalla-completa {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+}
+#app.modo-pantalla-completa #contenido {
+  display: grid;
+  grid-column: 1;
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+#app.modo-pantalla-completa #main.con-escena,
+#app.sidebar-oculto.modo-pantalla-completa #main.con-escena {
+  display: grid;
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+#app.modo-pantalla-completa #stage,
+#app.sidebar-oculto.modo-pantalla-completa #stage {
+  display: block;
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+#app.modo-pantalla-completa #panel { display: none; }
+#app.modo-pantalla-completa.piloto-manual #panel {
+  display: block;
+  position: absolute;
+  z-index: 8;
+  left: clamp(10px, 1.2vw, 20px);
+  bottom: clamp(10px, 1.2vw, 20px);
+  width: min(390px, calc(100% - 20px));
+  max-height: calc(100% - 20px);
+  overflow: auto;
+}
+#app.modo-pantalla-completa #render,
+#app.modo-pantalla-completa #hud {
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 760px) {
+  #app.modo-pantalla-completa.piloto-manual #panel {
+    width: min(340px, calc(100% - 20px));
+    max-height: min(52vh, 440px);
+  }
+}
+
+/* NAUTILUS UX: controles flotantes, foco visible y estados accesibles. */
+#btn-hud {
+  position: absolute; z-index: 7; top: 12px; left: 12px;
+  min-height: 38px; padding: 8px 12px; border: 1px solid rgba(112,190,220,.55);
+  border-radius: 9px; color: #e8f7ff; background: rgba(5,20,36,.82);
+  font: 600 12px system-ui,sans-serif; cursor: pointer; backdrop-filter: blur(8px);
+  box-shadow: 0 5px 18px rgba(0,0,0,.2); transition: background .18s,border-color .18s;
+}
+#btn-hud:hover, #btn-hud:focus-visible { background: #0b5268; border-color: #55d5f2; outline: 2px solid transparent; }
+#btn-hud[aria-pressed="false"] { color: #a9c0cc; }
+#hud.hud-oculto { visibility: hidden; }
+#render:focus-visible { outline: 2px solid #43c9e7; outline-offset: -3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #43c9e7; outline-offset: 2px;
+}
+button:disabled { cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+@media (max-width: 900px) {
+  #app { grid-template-columns: minmax(0, 1fr); }
+  #sidebar { display: none; }
+  #app:not(.sidebar-oculto) #sidebar { display: flex; position: fixed; z-index: 40; inset: 0 auto 0 0; width: min(280px, 86vw); height: 100dvh; box-shadow: 16px 0 40px #0008; }
+  #app:not(.sidebar-oculto)::after { content: ""; }
+  #barra { flex-wrap: wrap; padding: 9px 12px; }
+  .nx-header-actions { margin-left: auto; }
+  #main.con-escena { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(260px, 1fr) minmax(220px, 42%); }
+  #main.con-escena #panel { order: 2; overflow: auto; }
+  #main.con-escena #stage { order: 1; }
+}
+@media (max-width: 560px) {
+  #barra h1 { font-size: 16px; }
+  #btn-sidebar, #btn-fullscreen { min-width: 38px; padding-inline: 9px; }
+  #main.con-escena { grid-template-rows: minmax(230px, 56vh) minmax(220px, 1fr); }
+  #control-status { left: 8px; bottom: 8px; min-width: 0; max-width: calc(100% - 16px); font-size: 11px; }
+  #ayuda { right: 8px; top: 8px; max-width: min(260px, calc(100% - 16px)); }
+  #btn-hud { top: 8px; left: 8px; min-height: 34px; padding: 6px 9px; }
+}
+/* El modo inmersivo prevalece siempre sobre el estado anterior del menú. */
+#app.sidebar-oculto.modo-pantalla-completa,
+#app.modo-pantalla-completa.sidebar-oculto { grid-template-columns: minmax(0,1fr) !important; }
+#app.sidebar-oculto.modo-pantalla-completa #contenido,
+#app.sidebar-oculto.modo-pantalla-completa #main,
+#app.sidebar-oculto.modo-pantalla-completa #stage { width:100%; min-width:0; min-height:0; }
+
+/* NAUTILUS v14 · modo inmersivo recuperable y adaptable */
+.controles-inmersivos[hidden] { display:none !important; }
+.controles-inmersivos {
+  position:absolute; inset:12px 12px auto 12px; z-index:20;
+  display:flex; justify-content:space-between; align-items:center; gap:8px;
+  pointer-events:none;
+}
+.controles-inmersivos .nx-view-btn { pointer-events:auto; min-height:40px; background:rgba(4,19,34,.88); color:#e8f7ff; border-color:rgba(112,190,220,.55); box-shadow:0 5px 20px #0005; backdrop-filter:blur(8px); }
+.controles-inmersivos .nx-view-btn:hover,
+.controles-inmersivos .nx-view-btn:focus-visible { border-color:#55d5f2; background:#0b5268; }
+#app.modo-pantalla-completa.menu-inmersivo-abierto > #sidebar {
+  display:flex !important; position:fixed; z-index:30; inset:0 auto 0 0;
+  width:min(290px,86vw); height:100dvh; max-height:100dvh;
+  overflow:auto; box-shadow:16px 0 44px #0009;
+  animation:nx-menu-in .18s ease-out;
+}
+#app.modo-pantalla-completa.menu-inmersivo-abierto::after {
+  content:""; position:fixed; z-index:25; inset:0; background:rgba(0,8,16,.42);
+}
+#app.modo-pantalla-completa.menu-inmersivo-abierto > #sidebar { z-index:30; }
+#app.modo-pantalla-completa.menu-inmersivo-abierto #contenido { position:relative; z-index:1; }
+@keyframes nx-menu-in { from { transform:translateX(-12px); opacity:.75; } to { transform:translateX(0); opacity:1; } }
+
+/* La escena debe poder encogerse sin conservar el ancho mínimo de un panel anterior. */
+#app, #contenido, #main, #stage { min-width:0; min-height:0; }
+#stage { overflow:hidden; contain:layout paint; }
+#render, #hud { max-width:none; max-height:none; }
+#app.modo-pantalla-completa,
+#app.modo-pantalla-completa #contenido,
+#app.modo-pantalla-completa #main,
+#app.modo-pantalla-completa #stage { min-width:0; min-height:0; }
+#app.modo-pantalla-completa #stage { overflow:hidden; }
+
+/* Estados coherentes para controles, enlaces y elementos interactivos. */
+.nx-view-btn { transition:background-color .16s ease,border-color .16s ease,transform .16s ease; }
+.nx-view-btn:active { transform:translateY(1px); }
+.nx-view-btn:focus-visible,
+.nx-sidebar nav a:focus-visible,
+.nx-brand:focus-visible { outline:2px solid #55d5f2; outline-offset:3px; }
+.nx-sidebar nav a[aria-current="page"] { color:#fff; background:linear-gradient(90deg,#0e7995,#0c667e); box-shadow:inset 3px 0 #43c9e7; }
+
+@media (max-width:760px) {
+  .controles-inmersivos { inset:8px 8px auto; }
+  .controles-inmersivos .nx-view-btn { min-width:40px; padding:8px 10px; }
+  .controles-inmersivos .nx-view-btn span { display:inline; }
+  #app.modo-pantalla-completa.menu-inmersivo-abierto > #sidebar { width:min(280px,88vw); }
+}
+@media (max-width:420px) {
+  .controles-inmersivos .nx-view-btn { font-size:11px; }
+  #btn-salir-inmersivo span { max-width:130px; overflow:hidden; text-overflow:ellipsis; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #app.modo-pantalla-completa.menu-inmersivo-abierto > #sidebar { animation:none; }
+  .nx-view-btn { transition:none; }
+}
+
+.nx-close-immersive { display:none; width:100%; justify-content:flex-start; margin:0 0 12px; background:#0c293c; color:#e8f7ff; }
+#app.modo-pantalla-completa.menu-inmersivo-abierto .nx-close-immersive { display:inline-flex; }
+
+
+/* NAUTILUS v14 · ajustes de pilotaje */
+#btn-ajustes-piloto {
+  position:absolute; z-index:7; top:12px; left:132px; min-height:38px;
+  padding:8px 12px; border:1px solid rgba(112,190,220,.55); border-radius:9px;
+  color:#e8f7ff; background:rgba(5,20,36,.84); font:600 12px system-ui,sans-serif;
+  cursor:pointer; backdrop-filter:blur(8px);
+}
+#btn-ajustes-piloto:hover, #btn-ajustes-piloto:focus-visible { border-color:#55d5f2; background:#0b5268; }
+#ajustes-piloto {
+  position:absolute; z-index:8; top:56px; left:132px; width:min(260px,calc(100% - 150px));
+  display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px 12px;
+  padding:12px; border:1px solid rgba(112,190,220,.55); border-radius:10px;
+  color:#e8f7ff; background:rgba(5,20,36,.94); box-shadow:0 8px 24px #0005;
+  font:12px system-ui,sans-serif; backdrop-filter:blur(8px);
+}
+#ajustes-piloto[hidden] { display:none !important; }
+#ajustes-piloto input { grid-column:1 / -1; width:100%; accent-color:#43c9e7; }
+#ajustes-piloto output { color:#8fe3ff; font-weight:700; font-variant-numeric:tabular-nums; }
+@media (max-width:560px) {
+  #btn-ajustes-piloto { top:48px; left:8px; min-height:34px; padding:6px 9px; }
+  #ajustes-piloto { top:88px; left:8px; width:min(260px,calc(100% - 16px)); }
+}
+
+/* Instrumentos del HUD dentro del panel de pilotaje. */
+#ajustes-piloto { max-height:min(70%, 460px); overflow:auto; width:min(330px,calc(100% - 150px)); }
+#hud-instrumentos { grid-column:1 / -1; margin:6px 0 0; padding:8px 10px; border:1px solid rgba(112,190,220,.35); border-radius:8px; display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; }
+#hud-instrumentos legend { padding:0 4px; color:#8fe3ff; font-weight:700; }
+#hud-instrumentos label { display:flex; align-items:center; gap:6px; min-height:28px; font-size:12px; color:#e8f7ff; }
+#hud-instrumentos input { grid-column:auto; width:auto; accent-color:#43c9e7; }
+@media (max-width:560px) { #hud-instrumentos { grid-template-columns:1fr; } }
+
+/* Teclas de pilotaje personalizables. */
+#ajustes-teclas { grid-column:1 / -1; margin:6px 0 0; padding:8px 10px; border:1px solid rgba(112,190,220,.35); border-radius:8px; display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+#ajustes-teclas legend { padding:0 4px; color:#8fe3ff; font-weight:700; }
+#ajustes-teclas button { min-height:34px; padding:4px 8px; border:1px solid rgba(112,190,220,.45); border-radius:7px; color:#e8f7ff; background:rgba(11,82,104,.45); font:600 11px system-ui,sans-serif; cursor:pointer; text-align:left; }
+#ajustes-teclas button:hover, #ajustes-teclas button:focus-visible { border-color:#55d5f2; background:#0b5268; }
+#ajustes-teclas button[data-capturando="true"] { border-color:#ffd24d; background:#5a4300; }
+#teclas-restablecer { grid-column:1 / -1; text-align:center !important; }
+#teclas-mensaje { grid-column:1 / -1; margin:0; font-size:11px; color:#a9c0cc; }
+@media (max-width:560px) { #ajustes-teclas { grid-template-columns:1fr; } }
+
+/* Pausa de la simulación. */
+#btn-pausa { position:absolute; z-index:7; top:12px; left:245px; min-height:38px; padding:8px 12px; border:1px solid rgba(112,190,220,.55); border-radius:9px; color:#e8f7ff; background:rgba(5,20,36,.84); font:600 12px system-ui,sans-serif; cursor:pointer; backdrop-filter:blur(8px); }
+#btn-pausa:hover, #btn-pausa:focus-visible { border-color:#55d5f2; background:#0b5268; }
+#btn-pausa[aria-pressed="true"] { border-color:#ffd24d; color:#ffd24d; }
+#btn-pausa[hidden], #aviso-pausa[hidden] { display:none !important; }
+#aviso-pausa { display:flex; align-items:center; gap:12px; padding:10px 14px; max-width:calc(100% - 16px); border:2px solid #ffd24d; border-radius:10px; color:#fff; background:rgba(60,40,0,.92); font:700 13px system-ui,sans-serif; }
+#aviso-pausa button { min-height:34px; padding:4px 12px; border:1px solid #ffd24d; border-radius:8px; color:#fff; background:#7a5800; font:700 12px system-ui,sans-serif; cursor:pointer; }
+#aviso-pausa button:hover, #aviso-pausa button:focus-visible { background:#9a7000; }
+@media (max-width:560px) { #btn-pausa { top:8px; left:112px; min-height:34px; padding:6px 9px; } #aviso-pausa { flex-wrap:wrap; justify-content:center; font-size:12px; } }
+
+/* Asistente de pilotaje. */
+#ajustes-asistente { grid-column:1 / -1; margin:6px 0 0; padding:8px 10px; border:1px solid rgba(112,190,220,.35); border-radius:8px; display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+#ajustes-asistente legend { padding:0 4px; color:#8fe3ff; font-weight:700; }
+#ajustes-asistente button { min-height:34px; padding:4px 8px; border:1px solid rgba(112,190,220,.45); border-radius:7px; color:#e8f7ff; background:rgba(11,82,104,.45); font:600 11px system-ui,sans-serif; cursor:pointer; }
+#ajustes-asistente button:hover:not(:disabled), #ajustes-asistente button:focus-visible { border-color:#55d5f2; background:#0b5268; }
+#ajustes-asistente button[aria-pressed="true"] { border-color:#6cf0a8; background:#0d5a3a; }
+#ajustes-asistente button:disabled { opacity:.5; }
+#ajustes-asistente p { grid-column:1 / -1; margin:0; font-size:11px; color:#a9c0cc; }
+#estado-asistente { padding:6px 12px; border:1px solid #6cf0a8; border-radius:8px; color:#d6ffe9; background:rgba(5,40,28,.9); font:700 12px system-ui,sans-serif; max-width:calc(100% - 16px); text-align:center; }
+#estado-asistente[hidden] { display:none !important; }
+@media (max-width:560px) { #ajustes-asistente { grid-template-columns:1fr; } }
+
+/* Deshacer / rehacer del ensamblaje. */
+.acciones-historial { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:6px 0; }
+.acciones-historial button:disabled { opacity:.5; cursor:not-allowed; }
+
+/* Guía de ensamblaje: progreso, lista de verificación y ficha. */
+.barra-progreso { height:10px; border-radius:6px; background:rgba(160,190,230,.25); overflow:hidden; margin:6px 0; }
+.barra-progreso-relleno { height:100%; background:#43c9e7; transition:width .25s; }
+.lista-verificacion { list-style:none; margin:6px 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:2px 10px; }
+.lista-verificacion .enlace-slot { all:unset; cursor:pointer; padding:3px 0; font-size:12px; }
+.lista-verificacion .enlace-slot:focus-visible { outline:2px solid #43c9e7; outline-offset:2px; }
+.lista-verificacion li.ok .enlace-slot { color:#6cf0a8; } .lista-verificacion li.falta .enlace-slot { color:#ffb020; }
+.ficha-componente summary { cursor:pointer; font-weight:700; }
+.ficha-datos { display:grid; grid-template-columns:auto 1fr; gap:2px 12px; margin:6px 0 0; font-size:12px; }
+.ficha-datos dt { color:#8fa8c8; } .ficha-datos dd { margin:0; font-variant-numeric:tabular-nums; }
+@media (prefers-reduced-motion:reduce) { .barra-progreso-relleno { transition:none; } }
+
+/* Historial de expediciones. */
+.tabla-scroll { overflow-x:auto; margin:8px 0; }
+.tabla-expediciones { width:100%; border-collapse:collapse; font-size:12px; }
+.tabla-expediciones th, .tabla-expediciones td { padding:6px 8px; text-align:left; border-bottom:1px solid rgba(160,190,230,.2); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.tabla-expediciones th { color:#8fa8c8; font-weight:700; }
+.solo-lectores { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* Bitácora de aprendizaje. */
+.filtros-bitacora { display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px 14px; }
+.campo-filtro { display:grid; gap:2px; }
+#bit-nota { width:100%; box-sizing:border-box; margin:6px 0; padding:8px; border-radius:8px; border:1px solid rgba(112,190,220,.45); background:rgba(5,20,36,.6); color:inherit; font:inherit; resize:vertical; }
+.bitacora-lista { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.bitacora-entrada { padding:8px 10px; border-left:3px solid #43c9e7; background:rgba(160,190,230,.08); border-radius:0 8px 8px 0; }
+.bitacora-cab { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; margin-bottom:2px; }
+.etiqueta-fase { font-size:11px; font-weight:700; padding:1px 8px; border:1px solid rgba(112,190,220,.55); border-radius:999px; color:#8fe3ff; }
+.estado-ok { color:#6cf0a8; font-size:12px; font-weight:700; } .estado-mal { color:#ffb020; font-size:12px; font-weight:700; } .estado-neutro { color:#a9c0cc; font-size:12px; }
+.bitacora-entrada p { margin:2px 0 0; }
+
+/* Mensaje de fallo de arranque (p. ej. sin WebGL) y aviso de contexto perdido. */
+#cargando.error { display:grid; place-items:center; padding:16px; }
+.cg-error { text-align:left; max-width:520px; padding:20px 22px; border:1px solid #ffb020; border-radius:12px; background:rgba(5,20,36,.94); color:#e8f7ff; font:14px/1.5 system-ui,sans-serif; }
+.cg-error h2 { margin:0 0 6px; font-size:18px; color:#ffd24d; }
+.cg-error ul { padding-left:20px; margin:8px 0 12px; }
+.cg-error button, #aviso-gpu button { min-height:38px; padding:6px 14px; border:1px solid #55d5f2; border-radius:8px; color:#fff; background:#0b5268; font:600 13px system-ui,sans-serif; cursor:pointer; }
+.cg-error details { margin-top:12px; font-size:12px; color:#a9c0cc; } .cg-error code { display:block; margin-top:4px; white-space:pre-wrap; word-break:break-word; }
+
+/* Zona de estado inferior: aviso de pausa (abajo) e indicador del asistente (encima), nunca superpuestos. */
+#zona-estado { position:absolute; z-index:9; left:50%; bottom:20px; transform:translateX(-50%); display:flex; flex-direction:column-reverse; align-items:center; gap:8px; max-width:calc(100% - 16px); pointer-events:none; }
+#zona-estado > * { pointer-events:auto; }
+#zona-estado:empty { display:none; }
+
+/* Pantallas pequeñas: la barra superior (y el indicador de pasos) deben encogerse en lugar de ensanchar la página. */
+/* (etapa 14: antes solo ≤900 px; en 1024 px la cabecera pedía 783 px y desbordaba 3 px la pantalla de ensamblaje) */
+#contenido, #barra, .nx-header-actions { min-width:0; max-width:100%; }
+#pasos { min-width:0; max-width:100%; overflow-x:auto; scrollbar-width:thin; }
+#pasos .paso { flex:0 0 auto; }
+
+/* NAUTILUS v14 · etapa 12: en pantalla completa la barra inmersiva (Menú / Salir) ocupa la franja
+   superior; los controles esenciales del piloto bajan debajo de ella para no quedar tapados. */
+#app.modo-pantalla-completa #btn-hud,
+#app.modo-pantalla-completa #btn-ajustes-piloto,
+#app.modo-pantalla-completa #btn-pausa { top:60px; }
+#app.modo-pantalla-completa #ajustes-piloto { top:104px; max-height:min(64%, 460px); }
+@media (max-width:560px) {
+  #app.modo-pantalla-completa #btn-hud,
+  #app.modo-pantalla-completa #btn-pausa { top:56px; }
+  #app.modo-pantalla-completa #btn-ajustes-piloto { top:96px; }
+  #app.modo-pantalla-completa #ajustes-piloto { top:136px; }
+}
+
+/* etapa 12: cajón del menú en pantallas pequeñas: botón de cierre propio y fondo atenuado que se puede tocar. */
+@media (max-width: 900px) {
+  #app:not(.sidebar-oculto):not(.modo-pantalla-completa) .nx-close-immersive { display:inline-flex; }
+  #app:not(.sidebar-oculto):not(.modo-pantalla-completa)::after { position:fixed; z-index:35; inset:0; background:rgba(0,8,16,.45); }
+}
+
+/* etapa 13: selector de cámara en el panel de pilotaje */
+#ajustes-camara { grid-column:1 / -1; margin:6px 0 0; padding:8px 10px; border:1px solid rgba(112,190,220,.35); border-radius:8px; }
+#ajustes-camara .fila-camara { display:flex; flex-wrap:wrap; gap:6px; }
+#ajustes-camara button { flex:1 1 auto; min-height:34px; padding:4px 10px; border:1px solid rgba(112,190,220,.55); border-radius:8px; color:#e8f7ff; background:#0c293c; font:600 12px system-ui,sans-serif; cursor:pointer; }
+#ajustes-camara button:hover:not(:disabled) { border-color:#55d5f2; background:#0b5268; }
+#ajustes-camara button[aria-pressed="true"] { background:#0e7995; border-color:#55d5f2; color:#fff; box-shadow:inset 0 -3px #43c9e7; }
+#ajustes-camara button:disabled { opacity:.5; }
+
+/* etapa 14: texto de la vista previa de colocación (el estado no depende solo del color: lleva ✔ ⚠ ✖) */
+#guia-colocacion {
+  position:absolute; z-index:6; bottom:12px; left:12px; right:12px; margin:0 auto; width:max-content;
+  max-width:min(560px, calc(100% - 24px)); padding:8px 14px; border-radius:10px; pointer-events:none;
+  font:600 13px/1.35 system-ui,sans-serif; color:#fff; background:rgba(5,20,36,.92); border:2px solid rgba(112,190,220,.7); text-align:center;
+}
+#guia-colocacion[hidden] { display:none !important; }
+#guia-colocacion[data-estado="ok"] { border-color:#33d977; }
+#guia-colocacion[data-estado="aviso"] { border-color:#ffb81f; }
+#guia-colocacion[data-estado="error"] { border-color:#ff5a4d; }
+/* etapa 14: en anchos medios el indicador de pasos muestra solo la etiqueta del paso activo (las demás quedan en el título) */
+@media (max-width:1180px) { #pasos .paso:not(.activo) > span:not(.paso-num) { display:none; } }
+
+/* etapa 15: misiones de exploración */
+#ajustes-misiones { grid-column:1 / -1; margin:6px 0 0; padding:8px 10px; border:1px solid rgba(255,207,90,.45); border-radius:8px; }
+#ajustes-misiones legend { padding:0 4px; color:#ffcf5a; font-weight:700; }
+#ajustes-misiones .lista-misiones { display:grid; gap:6px; }
+#ajustes-misiones .mision { display:grid; gap:2px; }
+#ajustes-misiones button { min-height:34px; padding:4px 10px; border:1px solid rgba(255,207,90,.55); border-radius:7px; color:#fff6dc; background:rgba(90,64,8,.45); font:600 12px system-ui,sans-serif; text-align:left; cursor:pointer; }
+#ajustes-misiones button:hover:not(:disabled) { background:rgba(140,100,12,.6); }
+#ajustes-misiones button[aria-pressed="true"] { background:#a8780d; border-color:#ffcf5a; box-shadow:inset 0 -3px #ffcf5a; }
+#ajustes-misiones button:disabled { opacity:.55; cursor:not-allowed; }
+#ajustes-misiones small { color:#cdbf9a; font:11px/1.3 system-ui,sans-serif; }
+#ajustes-misiones p { margin:6px 0 0; font:12px/1.4 system-ui,sans-serif; color:#e6dcc0; }
+#estado-mision { position:absolute; z-index:5; top:56px; left:12px; width:min(380px, calc(100% - 232px)); pointer-events:none; padding:6px 12px; border:1px solid #ffcf5a; border-radius:8px; color:#fff3cf; background:rgba(60,42,4,.92); font:700 12px/1.35 system-ui,sans-serif; text-align:left; white-space:pre-line; box-sizing:border-box; }
+#estado-mision[hidden] { display:none !important; }
+#estado-mision[data-estado="completada"] { border-color:#6cf0a8; background:rgba(5,40,28,.94); color:#d6ffe9; }
+#estado-mision[data-estado="fallida"] { border-color:#ff7a6a; background:rgba(70,12,10,.94); color:#ffe0dc; }
+
+/* Etapa 15: el seguimiento de misión y la zona de profundidad ya no tapan los botones del piloto. */
+#stage #zona-prof { left:330px; transform:none; text-align:left; }
+#app.modo-pantalla-completa #stage #zona-prof { top:60px; }
+#app.modo-pantalla-completa #estado-mision { top:104px; }
+
+/* Etapa 15b: escena estrecha (p. ej. 1024 px con el menú abierto): se compacta según el ancho de la ESCENA, no de la ventana. */
+#stage { container-type:inline-size; container-name:escena; }
+@container escena (max-width:560px) {
+  #btn-hud { top:8px; left:8px; min-height:34px; padding:6px 9px; }
+  #btn-ajustes-piloto { top:48px; left:8px; min-height:34px; padding:6px 9px; }
+  #btn-pausa { top:8px; left:112px; min-height:34px; padding:6px 9px; }
+  #stage #zona-prof { left:8px; top:88px; }
+  #estado-mision { top:128px; width:max(140px, calc(100% - 232px)); }
+  #stage #btn-focos { top:auto; bottom:156px; right:8px; }
+  #stage #btn-sonido { top:auto; bottom:198px; right:8px; }
+  #control-status { left:8px; bottom:8px; max-width:calc(100% - 16px); }
+}
+/* Etapa 15c: móvil apaisado (escena muy baja): el seguimiento de misión va entre el panel y los botones de la derecha. */
+@media (max-height:480px) {
+  #stage #estado-mision { top:52px; left:370px; width:min(280px, calc(100% - 370px - 190px)); }
+  #stage #btn-focos { right:180px; }
+}

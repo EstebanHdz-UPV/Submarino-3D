@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "proyecto_id": "submarino-exploracion-3d",
+  "nombre": "autoguardado",
+  "piezas": {
+    "casco": {
+      "partId": "casco-cilindro-corto",
+      "materialId": "acero-hy80"
+    },
+    "propulsion": {
+      "partId": "prop-medio",
+      "materialId": "acero-hy80"
+    },
+    "lastre": {
+      "partId": "lastre-grande",
+      "materialId": "acero-hy80"
+    },
+    "cabina": {
+      "partId": "domo-300",
+      "materialId": "acrilico-pmma"
+    },
+    "aletas": {
+      "partId": "aletas-pequenas",
+      "materialId": "aluminio-7075"
+    },
+    "torre": {
+      "partId": "torre-alta-v4-v6",
+      "materialId": "acero-hy80",
+      "posRel": {
+        "x": -1.3649710892275755,
+        "y": 1.1433494417368104,
+        "z": 1.0481226806749773,
+        "zona": "exterior"
+      }
+    },
+    "bateria": {
+      "partId": "bat-litio-10-v7",
+      "materialId": null
+    },
+    "lastreFijo": {
+      "partId": "peso-2000",
+      "materialId": null,
+      "posRel": {
+        "x": -0.18876741943108188,
+        "y": -0.6394232250167783,
+        "z": -0.576,
+        "zona": "interior"
+      }
+    },
+    "focos": {
+      "partId": "led-100",
+      "materialId": null
+    },
+    "sonar": {
+      "partId": "sonar-basico",
+      "materialId": null
+    },
+    "controles": {
+      "partId": "controles-navegacion",
+      "materialId": null
+    }
+  },
+  "ajustes": {
+    "proyecto_id": "submarino-exploracion-3d",
+    "tipoAgua": "mar",
+    "gravedad": 9.81,
+    "clima": "tranquilo",
+    "mostrarMalla": false,
+    "mostrarDatos": true,
+    "modoSimplificado": false
+  },
+  "estado": {
+    "escenarioId": "libre",
+    "cond": {
+      "inmersion": {
+        "profundidadM": 20,
+        "velocidadNudos": 0,
+        "temperaturaC": 15,
+        "corrienteMs": 0
+      },
+      "libre": {
+        "profundidadM": 30,
+        "velocidadNudos": 3,
+        "temperaturaC": 12,
+        "corrienteMs": 0
+      }
+    }
+  },
+  "origen": "sendBeacon",
+  "ts": "2026-11-13T21:05:56.354Z"
+}

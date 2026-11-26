@@ -1,0 +1,1550 @@
+﻿{
+    "titulo":  "Libro 1 · Manual de piezas y ensamblaje",
+    "paginas":  [
+                    {
+                        "consejos":  [
+                                         "Utiliza la vista de corte transparente (tecla X) en el ensamblador para revisar la disposición de las piezas internas.",
+                                         "Equilibra siempre el centro de gravedad (CG) por debajo del centro de flotación (CB) para evitar que el submarino zozobre."
+                                     ],
+                        "titulo":  "Cómo usar este libro",
+                        "parrafos":  [
+                                         "Este es el Manual Oficial de Piezas y Ensamblaje del simulador naval. Aquí encuentras la descripción detallada, especificaciones técnicas de fábrica y pautas de montaje para los 16 sistemas y 128 componentes de la flota.",
+                                         "Todos los valores corresponden exactamente a los datos de simulación física en tiempo real (data/parts.json y data/assembly-rules.json). Para conocer el comportamiento de los materiales ante la presión hidrostática y las profundidades de colapso, consulta el Libro 2.",
+                                         "Puedes construir y probar tu sumergible incluso si faltan componentes: el motor físico no bloquea la simulación, sino que calcula de forma realista las consecuencias directas de cada ausencia (inundación por cabina abierta, pérdida de empuje, inestabilidad o falta de maniobra)."
+                                     ]
+                    },
+                    {
+                        "pasos":  [
+                                      "1. Casco principal: Selecciona la geometría (cilindro o esfera) y material según la profundidad operativa y el espacio interior requerido.",
+                                      "2. Tanque de lastre primario y auxiliar: Móntalos sobre la sección superior para controlar la inmersión sin comprometer el trimado.",
+                                      "3. Módulo de propulsión de popa y propulsor auxiliar: Proporcionan el vector de empuje principal y maniobrabilidad lateral.",
+                                      "4. Cabina de control (domo proel): Cierra el casco estanco en la proa para evitar inundaciones catastróficas.",
+                                      "5. Aletas y timones de popa: Permiten el control hidrodinámico de guiñada y cabeceo durante la navegación con velocidad.",
+                                      "6. Consola interior de navegación y timón: Instala el puente de mando para supervisar los instrumentos en cabina de 1ª persona.",
+                                      "7. Banco de baterías principal y auxiliar: Ubícalas en el fondo interior para bajar el centro de gravedad (CG) y estabilizar la nave.",
+                                      "8. Pesos de compensación (lastre fijo de plomo): Ajusta la masa en quilla para lograr flotabilidad neutra con el lastre al 10–50%.",
+                                      "9. Espuma sintáctica (flotabilidad fija): Si el casco es de acero grueso o titanio pesado, añade flotabilidad positiva en la parte superior.",
+                                      "10. Portillas laterales y escotilla de acceso: Monta ventanillas protegidas en babor/estribor y escotilla estanca superior.",
+                                      "11. Mástiles y observación: Instala torre de acceso en superficie y periscopio óptico/optrónico retráctil.",
+                                      "12. Sensores, iluminación y robótica: Añade focos LED, sonar de barrido/batimétrico y herramientas robóticas o el dron Mini NAUTILUS ROV.",
+                                      "13. Validación final: Inspecciona las estadísticas en vivo: estabilidad BG \u003e 0, trimado \u003c 5°, flotabilidad neta positiva y margen de seguridad."
+                                  ],
+                        "titulo":  "Orden de armado y puntos de montaje",
+                        "consejos":  [
+                                         "Las piezas marcadas como obligatorias (casco, propulsor, lastre, domo, aletas, batería) son indispensables para superar las pruebas estándar.",
+                                         "Los slots auxiliares (propulsión auxiliar, lastre auxiliar, batería auxiliar) incrementan la redundancia y el rendimiento en misiones prolongadas."
+                                     ],
+                        "parrafos":  [
+                                         "El simulador cuenta con 20 puntos de montaje (slots) divididos en componentes estructurales, propulsión, control de inmersión, habitabilidad, instrumentación y robótica. Sigue esta secuencia recomendada para garantizar un ensamblaje funcional y equilibrado:"
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "Para aguas someras (0–100 m) utiliza cascos cilíndricos de aleación de aluminio ligeros y de bajo costo.",
+                                         "Para exploración mesopelágica y pecios como el Titanic (200–1000 m), el acero HY-80 o aleaciones reforzadas ofrecen excelente rigidez.",
+                                         "Para inmersiones abisales o fosas oceánicas (más de 4000 m), opta por esferas de titanio Ti-6Al-4V de pared gruesa o esferas de alta resistencia."
+                                     ],
+                        "titulo":  "Casco principal",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Variante",
+                                                       "Forma",
+                                                       "Radio (m)",
+                                                       "Largo (m)",
+                                                       "Pared (mm)",
+                                                       "Volumen (m³)"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Casco cilíndrico corto (tipo DeepWorker)",
+                                                        "cilindro",
+                                                        "0.60",
+                                                        "3.00",
+                                                        "20.0",
+                                                        "3.39"
+                                                    ],
+                                                    [
+                                                        "Casco cilíndrico largo (tipo Nautile)",
+                                                        "cilindro",
+                                                        "0.75",
+                                                        "4.50",
+                                                        "25.0",
+                                                        "7.95"
+                                                    ],
+                                                    [
+                                                        "Esfera de titanio (tipo Alvin)",
+                                                        "esfera",
+                                                        "0.90",
+                                                        "1.80",
+                                                        "30.0",
+                                                        "3.05"
+                                                    ],
+                                                    [
+                                                        "Esfera gruesa de acero (tipo Trieste)",
+                                                        "esfera",
+                                                        "0.90",
+                                                        "1.80",
+                                                        "55.0",
+                                                        "3.05"
+                                                    ],
+                                                    [
+                                                        "Casco NAUTILUS (fibra de carbono + titanio)",
+                                                        "cilindro",
+                                                        "0.60",
+                                                        "3.00",
+                                                        "80.0",
+                                                        "3.39"
+                                                    ],
+                                                    [
+                                                        "Casco largo reforzado (tipo Shinkai)",
+                                                        "cilindro",
+                                                        "0.71",
+                                                        "4.61",
+                                                        "23.0",
+                                                        "7.20"
+                                                    ],
+                                                    [
+                                                        "Esfera grande de titanio (tipo Limiting Factor)",
+                                                        "esfera",
+                                                        "0.90",
+                                                        "1.80",
+                                                        "30.0",
+                                                        "3.05"
+                                                    ],
+                                                    [
+                                                        "Esfera compacta de acero (tipo Shinkai 6500)",
+                                                        "esfera",
+                                                        "0.95",
+                                                        "1.91",
+                                                        "59.4",
+                                                        "3.64"
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "El casco resistente es el núcleo estructural del sumergible. Su forma geométrica, espesor de pared y volumen desplazado determinan la resistencia al aplastamiento hidrostático, el espacio disponible para tripulación y la flotabilidad total.",
+                                         "Las formas esféricas ofrecen la máxima resistencia simétrica a la presión con menor concentración de esfuerzos (ideales para fosas abisales), mientras que los cascos cilíndricos maximizan el espacio habitable y presentan menor arrastre hidrodinámico longitudinal."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "El simulador admite instalar un propulsor principal en popa y un propulsor auxiliar secundario para maniobras laterales o redundancia.",
+                                         "En misiones de larga autonomía, selecciona propulsores de crucero de alta eficiencia energética para preservar la carga de las baterías."
+                                     ],
+                        "titulo":  "Módulo de propulsión",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Variante",
+                                                       "Empuje (N)",
+                                                       "Potencia (kW)",
+                                                       "Eficiencia",
+                                                       "Masa (kg)",
+                                                       "Prof. diseño (m)",
+                                                       "Costo"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Propulsor pequeño",
+                                                        "800",
+                                                        "2.50",
+                                                        "0.50",
+                                                        "45.0",
+                                                        "500",
+                                                        "$6,000"
+                                                    ],
+                                                    [
+                                                        "Propulsor medio",
+                                                        "1,500",
+                                                        "5.00",
+                                                        "0.55",
+                                                        "90.0",
+                                                        "2,000",
+                                                        "$14,000"
+                                                    ],
+                                                    [
+                                                        "Propulsor grande",
+                                                        "3,000",
+                                                        "11.00",
+                                                        "0.60",
+                                                        "170.0",
+                                                        "4,000",
+                                                        "$32,000"
+                                                    ],
+                                                    [
+                                                        "Propulsor pequeño de maniobra",
+                                                        "928",
+                                                        "2.90",
+                                                        "0.50",
+                                                        "52.2",
+                                                        "500",
+                                                        "$6,960"
+                                                    ],
+                                                    [
+                                                        "Propulsor medio de crucero",
+                                                        "1,260",
+                                                        "4.20",
+                                                        "0.55",
+                                                        "75.6",
+                                                        "2,000",
+                                                        "$11,760"
+                                                    ],
+                                                    [
+                                                        "Propulsor grande vectorial",
+                                                        "2,760",
+                                                        "10.12",
+                                                        "0.60",
+                                                        "156.4",
+                                                        "4,000",
+                                                        "$29,440"
+                                                    ],
+                                                    [
+                                                        "Propulsor pequeño de maniobra silencioso",
+                                                        "928",
+                                                        "2.90",
+                                                        "0.50",
+                                                        "52.2",
+                                                        "500",
+                                                        "$6,960"
+                                                    ],
+                                                    [
+                                                        "Propulsor medio de crucero de alto rendimiento",
+                                                        "1,361",
+                                                        "4.54",
+                                                        "0.55",
+                                                        "81.6",
+                                                        "2,000",
+                                                        "$12,701"
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "Montado en la popa del submarino o en montajes vectoriales auxiliares, genera el empuje axial necesario para navegar, vencer corrientes marinas y maniobrar.",
+                                         "A mayor empuje nominal, el vehículo alcanza mayor velocidad de avance; no obstante, el consumo energético se incrementa exponencialmente con el régimen de potencia."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "Para sumergirse se oprime la tecla E (llenar lastre); para ascender se utiliza la tecla Q (vaciar lastre).",
+                                         "En situaciones de emergencia, la tecla B activa el soplado rápido de lastre por aire a alta presión, vaciando el tanque a máxima tasa."
+                                     ],
+                        "titulo":  "Tanque de lastre",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Variante",
+                                                       "Volumen (m³)",
+                                                       "Flotabilidad que controla (kg)",
+                                                       "Masa seca (kg)",
+                                                       "Bomba (m³/s)",
+                                                       "Consumo bomba (W)",
+                                                       "Costo"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Tanque de lastre pequeño",
+                                                        "0.300",
+                                                        "308",
+                                                        "60.0",
+                                                        "0.0100",
+                                                        "150.0",
+                                                        "$2,500"
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre mediano",
+                                                        "0.600",
+                                                        "615",
+                                                        "110.0",
+                                                        "0.0150",
+                                                        "220.0",
+                                                        "$4,200"
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre grande",
+                                                        "1.200",
+                                                        "1,230",
+                                                        "210.0",
+                                                        "0.0200",
+                                                        "350.0",
+                                                        "$7,500"
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre pequeño compacto",
+                                                        "0.348",
+                                                        "357",
+                                                        "69.6",
+                                                        "0.0116",
+                                                        "174.0",
+                                                        "$2,900"
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre mediano de precisión",
+                                                        "0.504",
+                                                        "517",
+                                                        "92.4",
+                                                        "0.0126",
+                                                        "184.8",
+                                                        "$3,528"
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre grande modular",
+                                                        "1.104",
+                                                        "1,132",
+                                                        "193.2",
+                                                        "0.0184",
+                                                        "322.0",
+                                                        "$6,900"
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre pequeño compacto de respuesta rápida",
+                                                        "0.348",
+                                                        "357",
+                                                        "69.6",
+                                                        "0.0116",
+                                                        "174.0",
+                                                        "$2,900"
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre mediano de precisión de gran capacidad",
+                                                        "0.544",
+                                                        "558",
+                                                        "99.8",
+                                                        "0.0136",
+                                                        "199.6",
+                                                        "$3,810"
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "El sistema de lastre variable regula la flotabilidad mediante bombas hidrostáticas que admiten agua marina para descender o la expulsan para ascender a superficie.",
+                                         "El volumen del tanque define el rango total de masa de agua que el piloto puede controlar dinámicamente. Al inundarse al 100%, incrementa la masa total del sumergible; al vaciarse, restituye flotabilidad neta positiva."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "La profundidad de diseño del domo no debe ser inferior a la profundidad máxima planificada para la misión; es una pieza crítica frente al colapso.",
+                                         "Al cambiar a la cámara frontal de proa (tecla V), el piloto ingresa a la cabina interior interactiva con vista hacia el gran ventanal."
+                                     ],
+                        "titulo":  "Cabina de control (domo)",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Variante",
+                                                       "Prof. diseño (m)",
+                                                       "Masa (kg)",
+                                                       "Costo"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Domo acrílico 300 m",
+                                                        "300",
+                                                        "35.0",
+                                                        "$3,000"
+                                                    ],
+                                                    [
+                                                        "Domo acrílico 1000 m",
+                                                        "1,000",
+                                                        "90.0",
+                                                        "$9,000"
+                                                    ],
+                                                    [
+                                                        "Domo acrílico 4000 m",
+                                                        "4,000",
+                                                        "260.0",
+                                                        "$30,000"
+                                                    ],
+                                                    [
+                                                        "Domo acrílico 300 m reforzado",
+                                                        "300",
+                                                        "40.6",
+                                                        "$3,480"
+                                                    ],
+                                                    [
+                                                        "Domo acrílico 1000 m compacto",
+                                                        "1,000",
+                                                        "75.6",
+                                                        "$7,560"
+                                                    ],
+                                                    [
+                                                        "Domo acrílico 4000 m panorámico",
+                                                        "4,000",
+                                                        "239.2",
+                                                        "$27,600"
+                                                    ],
+                                                    [
+                                                        "Domo acrílico 300 m reforzado de alta presión",
+                                                        "300",
+                                                        "40.6",
+                                                        "$3,480"
+                                                    ],
+                                                    [
+                                                        "Domo acrílico 1000 m compacto de observación",
+                                                        "1,000",
+                                                        "81.6",
+                                                        "$8,165"
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "El domo frontal de acrílico óptico (PMMA) o cuarzo reforzado sella herméticamente la proa del submarino y proporciona visibilidad hacia el exterior.",
+                                         "Si el sumergible se sumerge sin domo frontal, el casco abierto se inunda progresivamente admitiendo hasta el 50% de su volumen interior en agua, provocando un hundimiento inmediato por exceso de peso."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "Sin aletas instaladas, el submarino es incapaz de mantener el rumbo o corregir desvíos inducidos por corrientes marinas.",
+                                         "En diseños largos tipo torpedo o submarino de inspección, las aletas de gran porte estabilizan el cabeceo durante desplazamientos rápidos."
+                                     ],
+                        "titulo":  "Aletas",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Variante",
+                                                       "Área (m²)",
+                                                       "Masa (kg)",
+                                                       "Consumo servo (W)",
+                                                       "Costo"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Aletas pequeñas",
+                                                        "0.400",
+                                                        "30.0",
+                                                        "30.0",
+                                                        "$1,800"
+                                                    ],
+                                                    [
+                                                        "Aletas grandes",
+                                                        "0.900",
+                                                        "60.0",
+                                                        "45.0",
+                                                        "$3,400"
+                                                    ],
+                                                    [
+                                                        "Aletas pequeñas estabilizadoras",
+                                                        "0.432",
+                                                        "32.4",
+                                                        "32.4",
+                                                        "$1,944"
+                                                    ],
+                                                    [
+                                                        "Aletas grandes plegables",
+                                                        "1.044",
+                                                        "69.6",
+                                                        "52.2",
+                                                        "$3,944"
+                                                    ],
+                                                    [
+                                                        "Aletas pequeñas estabilizadoras de profundidad",
+                                                        "0.363",
+                                                        "27.2",
+                                                        "27.2",
+                                                        "$1,633"
+                                                    ],
+                                                    [
+                                                        "Aletas grandes plegables de alta precisión",
+                                                        "0.961",
+                                                        "64.0",
+                                                        "48.0",
+                                                        "$3,628"
+                                                    ],
+                                                    [
+                                                        "Aletas pequeñas estabilizadoras de profundidad hidrodinámicas",
+                                                        "0.363",
+                                                        "27.2",
+                                                        "27.2",
+                                                        "$1,633"
+                                                    ],
+                                                    [
+                                                        "Aletas grandes plegables de alta precisión de maniobra",
+                                                        "1.037",
+                                                        "69.2",
+                                                        "51.9",
+                                                        "$3,919"
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "Las aletas y superficies sustentadoras de popa generan el par hidrodinámico necesario para que el timón pueda rotar la nave en los ejes de guiñada y cabeceo.",
+                                         "Requieren velocidad de avance respecto al fluido para ser efectivas. A mayor área transversal, menor es el radio de giro y más ágil es la respuesta de maniobra."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "En vehículos compactos o de exploración ultra-profunda, prescindir de la torre reduce la masa y el arrastre hidrodinámico total.",
+                                         "Si instalas torre, compensa su elevación con lastre fijo de plomo en la quilla para evitar elevar excesivamente el centro de gravedad."
+                                     ],
+                        "titulo":  "Torre de acceso",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Variante",
+                                                       "Prof. diseño (m)",
+                                                       "Masa (kg)",
+                                                       "Arrastre CdA (m²)",
+                                                       "Costo"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Torre de acceso baja",
+                                                        "600",
+                                                        "80.0",
+                                                        "0.1200",
+                                                        "$4,000"
+                                                    ],
+                                                    [
+                                                        "Torre de acceso alta",
+                                                        "300",
+                                                        "120.0",
+                                                        "0.2000",
+                                                        "$5,500"
+                                                    ],
+                                                    [
+                                                        "Torre de acceso baja de observación",
+                                                        "600",
+                                                        "86.4",
+                                                        "0.1296",
+                                                        "$4,320"
+                                                    ],
+                                                    [
+                                                        "Torre de acceso alta reforzada",
+                                                        "300",
+                                                        "139.2",
+                                                        "0.2320",
+                                                        "$6,380"
+                                                    ],
+                                                    [
+                                                        "Torre de acceso baja de observación compacta",
+                                                        "600",
+                                                        "72.6",
+                                                        "0.1089",
+                                                        "$3,629"
+                                                    ],
+                                                    [
+                                                        "Torre de acceso alta reforzada de rescate",
+                                                        "300",
+                                                        "128.1",
+                                                        "0.2134",
+                                                        "$5,870"
+                                                    ],
+                                                    [
+                                                        "Torre de acceso baja de observación compacta perfil bajo",
+                                                        "600",
+                                                        "72.6",
+                                                        "0.1089",
+                                                        "$3,629"
+                                                    ],
+                                                    [
+                                                        "Torre de acceso alta reforzada de rescate de navegación",
+                                                        "300",
+                                                        "138.3",
+                                                        "0.2305",
+                                                        "$6,339"
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "Estructura elevada sobre el lomo del casco que facilita el embarque y desembarque seguro de tripulación en superficie marina sin inundar el interior por el oleaje.",
+                                         "Añade resistencia al avance (CdA) e incrementa la masa superior; los modelos reforzados de rescate y navegación están certificados para profundidades medias."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "Las baterías de plomo-ácido son muy pesadas pero constituyen un excelente lastre bajo para bajar el centro de gravedad (CG).",
+                                         "El agua fría reduce la capacidad disponible: el plomo-ácido pierde ~0.8% por °C bajo 20 °C, mientras que el ion-litio pierde ~0.4% por °C.",
+                                         "Puedes instalar una batería principal y una batería auxiliar secundaria para duplicar la autonomía de misión."
+                                     ],
+                        "titulo":  "Batería",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Variante",
+                                                       "Capacidad (kWh)",
+                                                       "Masa (kg)",
+                                                       "Energía esp. (Wh/kg)",
+                                                       "Costo"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Batería plomo-ácido 10 kWh",
+                                                        "10.0",
+                                                        "330.0",
+                                                        "30.3",
+                                                        "$3,500"
+                                                    ],
+                                                    [
+                                                        "Batería plomo-ácido 20 kWh",
+                                                        "20.0",
+                                                        "660.0",
+                                                        "30.3",
+                                                        "$7,000"
+                                                    ],
+                                                    [
+                                                        "Batería ion-litio 10 kWh",
+                                                        "10.0",
+                                                        "85.0",
+                                                        "117.6",
+                                                        "$12,000"
+                                                    ],
+                                                    [
+                                                        "Batería ion-litio 20 kWh",
+                                                        "20.0",
+                                                        "170.0",
+                                                        "117.6",
+                                                        "$24,000"
+                                                    ],
+                                                    [
+                                                        "Batería plomo-ácido 10 kWh modular",
+                                                        "8.4",
+                                                        "277.2",
+                                                        "30.3",
+                                                        "$2,940"
+                                                    ],
+                                                    [
+                                                        "Batería plomo-ácido 20 kWh de larga duración",
+                                                        "18.4",
+                                                        "607.2",
+                                                        "30.3",
+                                                        "$6,440"
+                                                    ],
+                                                    [
+                                                        "Batería ion-litio 10 kWh compacta",
+                                                        "10.0",
+                                                        "85.0",
+                                                        "117.6",
+                                                        "$12,000"
+                                                    ],
+                                                    [
+                                                        "Batería ion-litio 20 kWh de alta densidad",
+                                                        "21.6",
+                                                        "183.6",
+                                                        "117.6",
+                                                        "$25,920"
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "Suministra la energía eléctrica necesaria para propulsores, bombas de lastre, servomotores de timón, computadoras de a bordo, focos, sonar y herramientas robóticas.",
+                                         "Las tecnologías de ion-litio ofrecen más de 3 veces la densidad energética del plomo-ácido con menor peso, aunque con mayor costo de fabricación. El simulador contempla la degradación térmica por frío abisal."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "Si tu sumergible queda excesivamente positivo y no logra sumergirse aun con lastre lleno, añade pesos de compensación.",
+                                         "En maniobra de emergencia (tecla G), soltar los pesos genera una flotabilidad positiva masiva que impulsa un rápido ascenso a la superficie."
+                                     ],
+                        "titulo":  "Pesos de compensación",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Variante",
+                                                       "Masa (kg)",
+                                                       "Costo",
+                                                       "Emergencia"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Pesos de plomo 500 kg",
+                                                        "500.0",
+                                                        "$800",
+                                                        "Sí (eyectable)"
+                                                    ],
+                                                    [
+                                                        "Pesos de plomo 1000 kg",
+                                                        "1,000.0",
+                                                        "$1,600",
+                                                        "Sí (eyectable)"
+                                                    ],
+                                                    [
+                                                        "Pesos de plomo 2000 kg",
+                                                        "2,000.0",
+                                                        "$3,200",
+                                                        "Sí (eyectable)"
+                                                    ],
+                                                    [
+                                                        "Pesos de plomo 500 kg compacto",
+                                                        "580.0",
+                                                        "$928",
+                                                        "Sí (eyectable)"
+                                                    ],
+                                                    [
+                                                        "Pesos de plomo 1000 kg de equilibrio",
+                                                        "840.0",
+                                                        "$1,344",
+                                                        "Sí (eyectable)"
+                                                    ],
+                                                    [
+                                                        "Pesos de plomo 2000 kg modular",
+                                                        "1,840.0",
+                                                        "$2,944",
+                                                        "Sí (eyectable)"
+                                                    ],
+                                                    [
+                                                        "Pesos de plomo 500 kg compacto de ajuste fino",
+                                                        "580.0",
+                                                        "$928",
+                                                        "Sí (eyectable)"
+                                                    ],
+                                                    [
+                                                        "Pesos de plomo 1000 kg de equilibrio de emergencia",
+                                                        "907.2",
+                                                        "$1,452",
+                                                        "Sí (eyectable)"
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "Bloques de plomo de alta densidad ubicados en el fondo interior o quilla exterior del submarino. Su propósito es anclar el centro de gravedad (CG) abajo y equilibrar la flotabilidad neta positiva del casco.",
+                                         "Todos los pesos de compensación son eyectables en caso de emergencia mediante liberación electromagnética o mecánica (tecla G en piloto manual)."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "Coloca siempre la espuma sintáctica en la sección superior del casco para alejar el centro de flotación (CB) hacia arriba respecto al CG.",
+                                         "Verifica que la profundidad de diseño de la espuma (1000 m o 4000 m) coincida con la cota de inmersión para evitar aplastamiento celular."
+                                     ],
+                        "titulo":  "Flotabilidad fija (espuma sintáctica)",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Variante",
+                                                       "Volumen (m³)",
+                                                       "Masa (kg)",
+                                                       "Flotabilidad neta (kg)",
+                                                       "Prof. diseño (m)",
+                                                       "Costo"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Espuma sintáctica 1000 m",
+                                                        "0.400",
+                                                        "200.0",
+                                                        "210",
+                                                        "1,000",
+                                                        "$5,000"
+                                                    ],
+                                                    [
+                                                        "Espuma sintáctica 4000 m",
+                                                        "0.400",
+                                                        "260.0",
+                                                        "150",
+                                                        "4,000",
+                                                        "$15,000"
+                                                    ],
+                                                    [
+                                                        "Espuma sintáctica 1000 m de alta flotación",
+                                                        "0.432",
+                                                        "216.0",
+                                                        "227",
+                                                        "1,000",
+                                                        "$5,400"
+                                                    ],
+                                                    [
+                                                        "Espuma sintáctica 4000 m compacta",
+                                                        "0.464",
+                                                        "301.6",
+                                                        "174",
+                                                        "4,000",
+                                                        "$17,400"
+                                                    ],
+                                                    [
+                                                        "Espuma sintáctica 1000 m de alta flotación reforzada",
+                                                        "0.363",
+                                                        "181.4",
+                                                        "191",
+                                                        "1,000",
+                                                        "$4,536"
+                                                    ],
+                                                    [
+                                                        "Espuma sintáctica 4000 m compacta de larga duración",
+                                                        "0.427",
+                                                        "277.5",
+                                                        "160",
+                                                        "4,000",
+                                                        "$16,008"
+                                                    ],
+                                                    [
+                                                        "Espuma sintáctica 1000 m de alta flotación reforzada modular",
+                                                        "0.363",
+                                                        "181.4",
+                                                        "191",
+                                                        "1,000",
+                                                        "$4,536"
+                                                    ],
+                                                    [
+                                                        "Espuma sintáctica 4000 m compacta de larga duración de gran profundidad",
+                                                        "0.461",
+                                                        "299.7",
+                                                        "173",
+                                                        "4,000",
+                                                        "$17,289"
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "Compuesto rígido formado por microesferas huecas de vidrio embebidas en resina epóxica. Aporta flotabilidad positiva sin deformarse ni absorber agua bajo presiones extremas de cientos de atmósferas.",
+                                         "Resulta esencial para compensar el excesivo peso muerto de cascos de titanio de pared gruesa, esferas de acero o baterías masivas."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "En el pilotaje manual puedes encender y apagar los focos y las tiras de cabina presionando la tecla L para gestionar el consumo de batería.",
+                                         "En caso de colisión violenta contra el fondo (velocidad ≥ 1.0 m/s), los focos parpadearán durante 5 segundos como advertencia de daño eléctrico."
+                                     ],
+                        "titulo":  "Focos",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Variante",
+                                                       "Consumo (W)",
+                                                       "Alcance del haz (m)",
+                                                       "Masa (kg)",
+                                                       "Costo"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Focos LED 100 W",
+                                                        "100.0",
+                                                        "10.0",
+                                                        "4.0",
+                                                        "$500"
+                                                    ],
+                                                    [
+                                                        "Focos LED 300 W",
+                                                        "300.0",
+                                                        "25.0",
+                                                        "8.0",
+                                                        "$1,500"
+                                                    ],
+                                                    [
+                                                        "Focos LED 100 W de espectro amplio",
+                                                        "108.0",
+                                                        "10.8",
+                                                        "4.3",
+                                                        "$540"
+                                                    ],
+                                                    [
+                                                        "Focos LED 300 W compactos",
+                                                        "348.0",
+                                                        "29.0",
+                                                        "9.3",
+                                                        "$1,740"
+                                                    ],
+                                                    [
+                                                        "Focos LED 100 W de espectro amplio de bajo consumo",
+                                                        "90.7",
+                                                        "9.1",
+                                                        "3.6",
+                                                        "$454"
+                                                    ],
+                                                    [
+                                                        "Focos LED 300 W compactos de exploración",
+                                                        "320.2",
+                                                        "26.7",
+                                                        "8.5",
+                                                        "$1,601"
+                                                    ],
+                                                    [
+                                                        "Focos LED 100 W de espectro amplio de bajo consumo LED dual",
+                                                        "90.7",
+                                                        "9.1",
+                                                        "3.6",
+                                                        "$454"
+                                                    ],
+                                                    [
+                                                        "Focos LED 300 W compactos de exploración de largo alcance",
+                                                        "345.8",
+                                                        "28.8",
+                                                        "9.2",
+                                                        "$1,729"
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "Sistemas de iluminación subacuática LED de alta penetración espectral. La luz solar disminuye rápidamente en los primeros 100 m de profundidad marina y desaparece por completo hacia los 200 m (zona afótica).",
+                                         "Los proyectores permiten divisar obstáculos, explorar el relieve del lecho marino y examinar estructuras como el pecio del Titanic."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "Sin sonar operativo, el HUD no desplegará la cota batimétrica al fondo ni alertará sobre proximidad de colisión contra pilares rocosos.",
+                                         "Los modelos multihaz y de alta resolución amplían la apertura angular de detección para sortear obstáculos en cañones submarinos."
+                                     ],
+                        "titulo":  "Sonar",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Variante",
+                                                       "Alcance acústico (m)",
+                                                       "Consumo (W)",
+                                                       "Masa (kg)",
+                                                       "Costo"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Sonar básico",
+                                                        "100.0",
+                                                        "30.0",
+                                                        "8.0",
+                                                        "$4,000"
+                                                    ],
+                                                    [
+                                                        "Sonar de largo alcance",
+                                                        "300.0",
+                                                        "80.0",
+                                                        "20.0",
+                                                        "$12,000"
+                                                    ],
+                                                    [
+                                                        "Sonar básico compacto",
+                                                        "108.0",
+                                                        "32.4",
+                                                        "8.6",
+                                                        "$4,320"
+                                                    ],
+                                                    [
+                                                        "Sonar de largo alcance de largo alcance",
+                                                        "348.0",
+                                                        "92.8",
+                                                        "23.2",
+                                                        "$13,920"
+                                                    ],
+                                                    [
+                                                        "Sonar básico compacto multihaz",
+                                                        "90.7",
+                                                        "27.2",
+                                                        "7.3",
+                                                        "$3,629"
+                                                    ],
+                                                    [
+                                                        "Sonar de largo alcance de largo alcance de navegación",
+                                                        "320.2",
+                                                        "85.4",
+                                                        "21.3",
+                                                        "$12,806"
+                                                    ],
+                                                    [
+                                                        "Sonar básico compacto multihaz de barrido amplio",
+                                                        "90.7",
+                                                        "27.2",
+                                                        "7.3",
+                                                        "$3,629"
+                                                    ],
+                                                    [
+                                                        "Sonar de largo alcance de largo alcance de navegación de alta resolución",
+                                                        "345.8",
+                                                        "92.2",
+                                                        "23.1",
+                                                        "$13,831"
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "Instrumento acústico activo y pasivo que emite pulsos mecánicos de alta frecuencia para medir la distancia al lecho marino, detectar arrecifes y localizar pecios sumergidos.",
+                                         "Proyecta los ecos en el indicador circular del HUD de navegación, señalando además la marcación y proximidad de puntos de interés submarinos."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "Instalar una consola interior añade realismo interactivo y desbloquea mandos directos en el HUD al navegar desde cabina.",
+                                         "Los módulos digitales y científicos incorporan redundancia de telemetría y soportan mayores presiones de prueba."
+                                     ],
+                        "titulo":  "Timón y navegación interior",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Variante",
+                                                       "Masa (kg)",
+                                                       "Prof. diseño (m)",
+                                                       "Costo",
+                                                       "Descripción y equipamiento"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Timón y panel de navegación",
+                                                        "18.0",
+                                                        "1,200",
+                                                        "$4,200",
+                                                        "Conjunto interior con rueda de dirección, panel de navegación, palancas y relojes de profundidad y presión."
+                                                    ],
+                                                    [
+                                                        "Timón ergonómico",
+                                                        "18.0",
+                                                        "1,200",
+                                                        "$4,200",
+                                                        "Timón de dirección, mandos y panel de instrumentos con lecturas de profundidad y presión."
+                                                    ],
+                                                    [
+                                                        "Consola compacta",
+                                                        "14.0",
+                                                        "900",
+                                                        "$3,600",
+                                                        "Timón de dirección, mandos y panel de instrumentos con lecturas de profundidad y presión."
+                                                    ],
+                                                    [
+                                                        "Panel doble de navegación",
+                                                        "24.0",
+                                                        "1,600",
+                                                        "$5,900",
+                                                        "Timón de dirección, mandos y panel de instrumentos con lecturas de profundidad y presión."
+                                                    ],
+                                                    [
+                                                        "Panel analógico clásico",
+                                                        "20.0",
+                                                        "1,000",
+                                                        "$4,500",
+                                                        "Timón de dirección, mandos y panel de instrumentos con lecturas de profundidad y presión."
+                                                    ],
+                                                    [
+                                                        "Panel digital integrado",
+                                                        "22.0",
+                                                        "1,400",
+                                                        "$6,800",
+                                                        "Timón de dirección, mandos y panel de instrumentos con lecturas de profundidad y presión."
+                                                    ],
+                                                    [
+                                                        "Controles reforzados",
+                                                        "28.0",
+                                                        "2,200",
+                                                        "$7,400",
+                                                        "Timón de dirección, mandos y panel de instrumentos con lecturas de profundidad y presión."
+                                                    ],
+                                                    [
+                                                        "Consola científica",
+                                                        "26.0",
+                                                        "1,800",
+                                                        "$8,100",
+                                                        "Timón de dirección, mandos y panel de instrumentos con lecturas de profundidad y presión."
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "Conjunto de puente de mando instalado en el interior de la cabina. Reúne la rueda de timón, las palancas maestras de propulsión y los cuadrantes de profundidad y presión manométrica.",
+                                         "Al ubicarse dentro del casco, está visible tanto en la vista exterior con corte transparente (tecla X) como en el modo de cabina en primera persona (tecla F). Con los controles instalados, la cabina despliega además un panel de mando táctil en pantalla."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "El mástil retráctil minimiza el arrastre hidrodinámico cuando el submarino se sumerge a gran profundidad.",
+                                         "Es un componente complementario de gran valor en misiones que requieren enlace visual o satelital cerca de la superficie."
+                                     ],
+                        "titulo":  "Periscopio y mástiles optrónicos",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Variante",
+                                                       "Masa (kg)",
+                                                       "Prof. diseño (m)",
+                                                       "Costo",
+                                                       "Tecnología óptica"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Periscopio óptico retráctil",
+                                                        "34.0",
+                                                        "800",
+                                                        "$7,800",
+                                                        "Tubo vertical metálico con cabezal óptico y sistema de observación orientable."
+                                                    ],
+                                                    [
+                                                        "Periscopio compacto",
+                                                        "27.0",
+                                                        "500",
+                                                        "$6,500",
+                                                        "Tubo vertical, cabezal óptico y conjunto de observación."
+                                                    ],
+                                                    [
+                                                        "Periscopio de gran alcance",
+                                                        "42.0",
+                                                        "1,000",
+                                                        "$9,200",
+                                                        "Tubo vertical, cabezal óptico y conjunto de observación."
+                                                    ],
+                                                    [
+                                                        "Periscopio de doble óptica",
+                                                        "48.0",
+                                                        "1,200",
+                                                        "$11,200",
+                                                        "Tubo vertical, cabezal óptico y conjunto de observación."
+                                                    ],
+                                                    [
+                                                        "Periscopio electroóptico",
+                                                        "39.0",
+                                                        "1,500",
+                                                        "$13,500",
+                                                        "Tubo vertical, cabezal óptico y conjunto de observación."
+                                                    ],
+                                                    [
+                                                        "Periscopio reforzado",
+                                                        "52.0",
+                                                        "2,200",
+                                                        "$12,800",
+                                                        "Tubo vertical, cabezal óptico y conjunto de observación."
+                                                    ],
+                                                    [
+                                                        "Periscopio panorámico",
+                                                        "46.0",
+                                                        "1,800",
+                                                        "$15,400",
+                                                        "Tubo vertical, cabezal óptico y conjunto de observación."
+                                                    ],
+                                                    [
+                                                        "Periscopio científico",
+                                                        "44.0",
+                                                        "2,500",
+                                                        "$16,700",
+                                                        "Tubo vertical, cabezal óptico y conjunto de observación."
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "Mástil telescópico montado en la parte superior del casco. Permite observar el horizonte en superficie mientras el submarino permanece en cota de inmersión periscópica.",
+                                         "Las variantes van desde tubos ópticos mecánicos monoculares hasta avanzados mástiles electroópticos digitales con visión térmica y barrido panorámico de 360°."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "Al mirar a los costados desde la cabina en primera persona, las portillas iluminan lateralmente el lecho marino.",
+                                         "En misiones profundas, selecciona portillas con marco de titanio o cristal doble blindado para asegurar un factor de seguridad holgado."
+                                     ],
+                        "titulo":  "Portillas y ventanas de observación",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Variante",
+                                                       "Masa (kg)",
+                                                       "Prof. diseño (m)",
+                                                       "Costo",
+                                                       "Configuración de cristales"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Portillas circulares reforzadas",
+                                                        "42.0",
+                                                        "500",
+                                                        "$5,600",
+                                                        "Dos ventanas circulares con marcos metálicos y cristales gruesos reforzados."
+                                                    ],
+                                                    [
+                                                        "Portillas compactas",
+                                                        "31.0",
+                                                        "300",
+                                                        "$4,200",
+                                                        "Ventanas circulares con marco metálico y cristal reforzado."
+                                                    ],
+                                                    [
+                                                        "Portillas panorámicas",
+                                                        "58.0",
+                                                        "700",
+                                                        "$8,200",
+                                                        "Ventanas circulares con marco metálico y cristal reforzado."
+                                                    ],
+                                                    [
+                                                        "Portillas con marco de titanio",
+                                                        "49.0",
+                                                        "1,200",
+                                                        "$9,700",
+                                                        "Ventanas circulares con marco metálico y cristal reforzado."
+                                                    ],
+                                                    [
+                                                        "Portillas de doble cristal",
+                                                        "55.0",
+                                                        "1,600",
+                                                        "$10,500",
+                                                        "Ventanas circulares con marco metálico y cristal reforzado."
+                                                    ],
+                                                    [
+                                                        "Portillas para gran profundidad",
+                                                        "72.0",
+                                                        "2,500",
+                                                        "$14,200",
+                                                        "Ventanas circulares con marco metálico y cristal reforzado."
+                                                    ],
+                                                    [
+                                                        "Portillas de observación científica",
+                                                        "61.0",
+                                                        "2,000",
+                                                        "$12,800",
+                                                        "Ventanas circulares con marco metálico y cristal reforzado."
+                                                    ],
+                                                    [
+                                                        "Portillas blindadas",
+                                                        "84.0",
+                                                        "3,200",
+                                                        "$16,900",
+                                                        "Ventanas circulares con marco metálico y cristal reforzado."
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "Juegos de ventanillas reforzadas instaladas en las bandas de babor (izquierda) y estribor (derecha) del casco. Permiten la observación lateral del entorno marino, la fauna pelágica y las paredes de los cañones.",
+                                         "Fabricadas con marcos de acero forjado o titanio y cristales cónicos de metacrilato laminado o cuarzo óptico de compresión, resisten presiones de hasta 3200 m."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "Las escotillas de titanio y de alta presión garantizan estanqueidad absoluta por encima de 3500 m.",
+                                         "Asegúrate de que la escotilla esté cerrada antes de iniciar una prueba de inmersión estática."
+                                     ],
+                        "titulo":  "Escotilla hermética y accesos",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Variante",
+                                                       "Masa (kg)",
+                                                       "Prof. diseño (m)",
+                                                       "Costo",
+                                                       "Mecanismo de sellado"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Escotilla hermética articulada",
+                                                        "56.0",
+                                                        "1,200",
+                                                        "$6,900",
+                                                        "Puerta estanca con bisagras y cierre mecánico; haz clic sobre la tapa para abrirla o cerrarla."
+                                                    ],
+                                                    [
+                                                        "Escotilla compacta",
+                                                        "43.0",
+                                                        "700",
+                                                        "$5,600",
+                                                        "Puerta hermética articulada con bisagras y cierre; clic para animar su apertura."
+                                                    ],
+                                                    [
+                                                        "Escotilla reforzada",
+                                                        "68.0",
+                                                        "1,800",
+                                                        "$8,900",
+                                                        "Puerta hermética articulada con bisagras y cierre; clic para animar su apertura."
+                                                    ],
+                                                    [
+                                                        "Escotilla de titanio",
+                                                        "62.0",
+                                                        "2,400",
+                                                        "$11,900",
+                                                        "Puerta hermética articulada con bisagras y cierre; clic para animar su apertura."
+                                                    ],
+                                                    [
+                                                        "Escotilla de doble cierre",
+                                                        "74.0",
+                                                        "2,200",
+                                                        "$10,800",
+                                                        "Puerta hermética articulada con bisagras y cierre; clic para animar su apertura."
+                                                    ],
+                                                    [
+                                                        "Escotilla de cierre manual",
+                                                        "51.0",
+                                                        "900",
+                                                        "$6,200",
+                                                        "Puerta hermética articulada con bisagras y cierre; clic para animar su apertura."
+                                                    ],
+                                                    [
+                                                        "Escotilla de cierre asistido",
+                                                        "79.0",
+                                                        "2,000",
+                                                        "$14,600",
+                                                        "Puerta hermética articulada con bisagras y cierre; clic para animar su apertura."
+                                                    ],
+                                                    [
+                                                        "Escotilla de alta presión",
+                                                        "91.0",
+                                                        "3,500",
+                                                        "$18,500",
+                                                        "Puerta hermética articulada con bisagras y cierre; clic para animar su apertura."
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "Puerta estanca de acceso superior o esclusa con bisagra reforzada, junta elástica de neopreno y mecanismo de cierre por volante concéntrico o cerrojos hidráulicos asistidos.",
+                                         "En la vista 3D interactiva del simulador, hacer clic sobre la tapa de la escotilla acciona la animación de apertura y cierre para inspeccionar el interior del vehículo."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "Cerca de restos o del Titanic, presiona la tecla T para soltar el dron ROV y navegar con él mediante su cable umbilical de 160 m.",
+                                         "Mientras el ROV está fuera, el submarino nodriza queda en espera; presiona nuevamente T para acoplarlo a su cuna.",
+                                         "Control del dron ROV: W/S avance, A/D giro, Z/C lateral, Q/E vertical, Mayús turbo, L luces y flechas para orientar la cámara."
+                                     ],
+                        "titulo":  "Robótica submarina y dron ROV",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Variante",
+                                                       "Consumo (W)",
+                                                       "Masa (kg)",
+                                                       "Prof. diseño (m)",
+                                                       "Costo",
+                                                       "Capacidades operativas"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Brazo manipulador de 5 funciones",
+                                                        "350.0",
+                                                        "42.0",
+                                                        "4,000",
+                                                        "$48,000",
+                                                        "Brazo hidráulico con base giratoria, hombro, codo, muñeca rotatoria y pinza para recoger muestras."
+                                                    ],
+                                                    [
+                                                        "Doble brazo con garras",
+                                                        "620.0",
+                                                        "78.0",
+                                                        "4,000",
+                                                        "$86,000",
+                                                        "Dos brazos coordinados para sujetar y manipular objetos grandes del fondo."
+                                                    ],
+                                                    [
+                                                        "Mini NAUTILUS ROV (dron con cuna)",
+                                                        "380.0",
+                                                        "48.0",
+                                                        "4,000",
+                                                        "$72,000",
+                                                        "Dron submarino teledirigido (ROV) en miniatura que viaja en una cuna sobre el lomo del submarino. Cerca del Titanic se suelta con T y regresa solo con R. Debe ir arriba: abajo no puede despegar ni acoplarse."
+                                                    ],
+                                                    [
+                                                        "AUV autónomo tipo torpedo",
+                                                        "200.0",
+                                                        "38.0",
+                                                        "4,000",
+                                                        "$52,000",
+                                                        "Vehículo autónomo que cartografía el fondo con su sonar y vuelve solo a su cuna."
+                                                    ],
+                                                    [
+                                                        "Muestreador de carrusel",
+                                                        "160.0",
+                                                        "30.0",
+                                                        "4,000",
+                                                        "$23,000",
+                                                        "Ocho tubos de muestreo en un carrusel giratorio y manguera de succión para sedimentos."
+                                                    ],
+                                                    [
+                                                        "Cámara 4K con giro e inclinación",
+                                                        "120.0",
+                                                        "14.0",
+                                                        "4,000",
+                                                        "$18,000",
+                                                        "Cabezal de cámara con lente de cristal de zafiro, dos LED y movimiento de giro e inclinación."
+                                                    ],
+                                                    [
+                                                        "Perforadora de núcleos",
+                                                        "900.0",
+                                                        "64.0",
+                                                        "4,000",
+                                                        "$57,000",
+                                                        "Perforadora con barrena helicoidal para extraer núcleos de roca y sedimento."
+                                                    ],
+                                                    [
+                                                        "Roseta CTD con botellas Niskin",
+                                                        "60.0",
+                                                        "26.0",
+                                                        "4,000",
+                                                        "$21,000",
+                                                        "Mide conductividad, temperatura y profundidad, y toma agua con seis botellas Niskin."
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "Módulo de herramientas exteriores para intervención en el fondo: brazos manipuladores articulados, garras de recolección de muestras biológicas y geológicas, perforadoras de testigos rocosos y rosetas oceanográficas CTD.",
+                                         "Incluye de forma destacada el Mini NAUTILUS ROV: un vehículo robótico filoguiado alojado en su cuna de popa que puede desplegarse en inmersión para explorar zonas estrechas o penetrar en el pecio del Titanic."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "Coloca las piezas más densas (baterías y pesos de compensación) en el suelo interior del casco para bajar el CG.",
+                                         "Coloca los tanques de lastre y los bloques de espuma sintáctica en la parte alta para subir el CB.",
+                                         "Si la proa se hunde, desplaza la batería hacia la popa o aligera el domo frontal."
+                                     ],
+                        "titulo":  "Equilibrio y estabilidad",
+                        "parrafos":  [
+                                         "Un submarino sumergido está sometido a dos fuerzas fundamentales: el Peso (W = m·g) aplicado en el Centro de Gravedad (CG), y el Empuje de Arquímedes (B = ρ·g·V) aplicado en el Centro de Flotación (CB).",
+                                         "Para que la nave sea intrínsecamente estable en balanceo (roll) y cabeceo (pitch), el Centro de Flotación (CB) DEBE situarse verticalmente por encima del Centro de Gravedad (CG). La separación vertical entre ambos se denomina altura metacéntrica BG (BG = z_CB − z_CG).",
+                                         "Si BG \u003e 0, cualquier perturbación genera un par restaurador que endereza la nave. Si BG ≤ 0, el submarino es inestable y zozobrará (se volteará boca abajo).",
+                                         "El trimado longitudinal es la inclinación respecto a la horizontal. Se produce si el CG y el CB no coinciden en el eje longitudinal (proa-popa). Un trimado aceptable en navegación debe ser menor a 5 grados."
+                                     ]
+                    },
+                    {
+                        "consejos":  [
+                                         "La única pieza cuya ausencia impide por completo iniciar la simulación es el Casco principal.",
+                                         "Probar submarinos incompletos es una excelente práctica pedagógica para comprender el rol de cada sistema físico."
+                                     ],
+                        "titulo":  "Piezas faltantes y consecuencias",
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Punto de montaje",
+                                                       "Requisito",
+                                                       "Consecuencia física si falta"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Casco principal",
+                                                        "Sí (Obligatorio)",
+                                                        "Sin casco no hay submarino: la prueba no se puede ejecutar."
+                                                    ],
+                                                    [
+                                                        "Módulo de propulsión",
+                                                        "Sí (Obligatorio)",
+                                                        "Sin propulsor no hay empuje: el submarino solo deriva con las corrientes."
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre",
+                                                        "Sí (Obligatorio)",
+                                                        "Sin tanque de lastre no hay control de profundidad."
+                                                    ],
+                                                    [
+                                                        "Cabina de control (domo)",
+                                                        "Sí (Obligatorio)",
+                                                        "Sin domo el casco queda abierto: se inunda y la masa aumenta."
+                                                    ],
+                                                    [
+                                                        "Aletas",
+                                                        "Sí (Obligatorio)",
+                                                        "Sin aletas no se puede girar a baja velocidad ni a alta."
+                                                    ],
+                                                    [
+                                                        "Torre de acceso",
+                                                        "No (Opcional)",
+                                                        "Sin torre no hay acceso en superficie (no afecta la física)."
+                                                    ],
+                                                    [
+                                                        "Batería",
+                                                        "Sí (Obligatorio)",
+                                                        "Sin batería no hay energía: ni propulsión, ni bombas, ni instrumentos."
+                                                    ],
+                                                    [
+                                                        "Pesos de compensación",
+                                                        "No (Opcional)",
+                                                        "Sin pesos de compensación el submarino suele quedar muy flotante."
+                                                    ],
+                                                    [
+                                                        "Flotabilidad fija",
+                                                        "No (Opcional)",
+                                                        "Sin espuma sintáctica no hay flotabilidad fija adicional."
+                                                    ],
+                                                    [
+                                                        "Focos",
+                                                        "No (Opcional)",
+                                                        "Sin focos no se ilumina el fondo oscuro."
+                                                    ],
+                                                    [
+                                                        "Sonar",
+                                                        "No (Opcional)",
+                                                        "Sin sonar el HUD no muestra la distancia al fondo."
+                                                    ],
+                                                    [
+                                                        "Propulsor auxiliar",
+                                                        "No (Opcional)",
+                                                        "Propulsor auxiliar opcional para maniobras y redundancia."
+                                                    ],
+                                                    [
+                                                        "Tanque de lastre auxiliar",
+                                                        "No (Opcional)",
+                                                        "Tanque auxiliar opcional para aumentar el control de flotabilidad."
+                                                    ],
+                                                    [
+                                                        "Batería auxiliar",
+                                                        "No (Opcional)",
+                                                        "Batería auxiliar opcional para ampliar la autonomía."
+                                                    ],
+                                                    [
+                                                        "Timón y panel de navegación",
+                                                        "No (Opcional)",
+                                                        "Sin controles interiores no se dispone de instrumentación local de navegación."
+                                                    ],
+                                                    [
+                                                        "Periscopio",
+                                                        "No (Opcional)",
+                                                        "El periscopio permite observación desde la cabina."
+                                                    ],
+                                                    [
+                                                        "Portillas de babor (izquierda)",
+                                                        "No (Opcional)",
+                                                        "Las portillas permiten observación lateral protegida."
+                                                    ],
+                                                    [
+                                                        "Portillas de estribor (derecha)",
+                                                        "No (Opcional)",
+                                                        "Las portillas permiten observación lateral protegida."
+                                                    ],
+                                                    [
+                                                        "Escotilla hermética",
+                                                        "No (Opcional)",
+                                                        "La escotilla proporciona acceso estanco al casco."
+                                                    ],
+                                                    [
+                                                        "Robot / herramienta",
+                                                        "No (Opcional)",
+                                                        "Un robot permite tomar muestras y explorar sin arriesgar el submarino."
+                                                    ]
+                                                ]
+                                  },
+                        "parrafos":  [
+                                         "El simulador naval no te impide probar un diseño incompleto: evalúa fielmente la física resultante. La tabla siguiente resume las consecuencias mecánicas y de navegación para cada uno de los 20 puntos de montaje si decides prescindir de ellos:"
+                                     ]
+                    },
+                    {
+                        "pasos":  [
+                                      "W / Flecha Arriba: Aumentar empuje hacia adelante (potencia de hélice).",
+                                      "S / Flecha Abajo: Reducir empuje o dar marcha atrás.",
+                                      "Barra Espaciadora: Detener motor de propulsión de inmediato (empuje cero).",
+                                      "A / Flecha Izquierda · D / Flecha Derecha: Timón a babor / estribor (requiere velocidad de avance).",
+                                      "Z · C: Desplazamiento lateral (impulsores de maniobra transversal).",
+                                      "E: Llenar tanque de lastre con agua de mar (aumenta peso, sumerge la nave).",
+                                      "Q: Vaciar tanque de lastre bombeando agua al exterior (asciende a superficie).",
+                                      "B: Soplado rápido de emergencia del lastre por aire comprimido.",
+                                      "G: Soltar pesos de compensación de plomo (ascenso rápido por flotabilidad positiva).",
+                                      "V: Alternar cámaras: exterior de seguimiento, cámara libre orbital y cabina de proa en 1ª persona.",
+                                      "X: Alternar vista de corte de casco transparente / casco sólido (tanto en ensamble como en navegación).",
+                                      "F: Modo caminar en 1ª persona por el interior de la cabina (arrastra el ratón para mirar; WASD para mover al piloto).",
+                                      "L: Encender / apagar focos LED exteriores, luz interior de cabina y tiras del techo.",
+                                      "T: Desplegar / recuperar el dron Mini NAUTILUS ROV con cable umbilical en inmediaciones del pecio.",
+                                      "K: Cambiar clima dinámico: despejado, nublado, atardecer, niebla, lluvia y tormenta con oleaje de Gerstner.",
+                                      "R: Reiniciar posición y estado físico del sumergible · H: Alternar ayuda de controles en pantalla."
+                                  ],
+                        "titulo":  "Guía de pilotaje y controles",
+                        "consejos":  [
+                                         "Cuidado con el lecho marino: impactos contra el suelo a velocidades mayores a 1.0 m/s causan daños estructurales severos en componentes.",
+                                         "Si la batería se agota, los propulsores e instrumentos se apagan; recurre a soltar pesos (G) para salir a flote."
+                                     ],
+                        "parrafos":  [
+                                         "En el escenario de Piloto manual y durante los ensayos de simulación, dispones de mandos de teclado completos para gobernar el sumergible y alternar modos visuales:"
+                                     ]
+                    },
+                    {
+                        "tabla":  {
+                                      "columnas":  [
+                                                       "Término",
+                                                       "Significado y contexto naval"
+                                                   ],
+                                      "filas":  [
+                                                    [
+                                                        "Flotabilidad neutra",
+                                                        "Condición en la que el peso total del submarino es exactamente igual al empuje del agua desalojada (W = B), manteniéndose a cota constante sin impulsarse."
+                                                    ],
+                                                    [
+                                                        "Trimado",
+                                                        "Ángulo de inclinación longitudinal de proa a popa originado por desbalance de masas respecto al centro de empuje."
+                                                    ],
+                                                    [
+                                                        "Altura metacéntrica (BG)",
+                                                        "Distancia vertical entre el centro de flotación y el de gravedad (z_CB − z_CG). Define la estabilidad estática submarina."
+                                                    ],
+                                                    [
+                                                        "Pandeo elástico",
+                                                        "Deformación repentina por inestabilidad de una pared delgada sometida a compresión externa (calculado por fórmula de von Mises en cilindros)."
+                                                    ],
+                                                    [
+                                                        "Fluencia",
+                                                        "Deformación permanente del material cuando la tensión de membrana supera el límite elástico (σ_y)."
+                                                    ],
+                                                    [
+                                                        "Factor de seguridad",
+                                                        "Relación entre la presión de colapso y la presión de trabajo (el simulador exige un factor estándar de 1.5)."
+                                                    ],
+                                                    [
+                                                        "Masa añadida",
+                                                        "Volumen de agua circundante que el casco arrastra al acelerar; incrementa la inercia efectiva en un 10% en avance y 90% en lateral/vertical."
+                                                    ],
+                                                    [
+                                                        "Zona afótica",
+                                                        "Estrato oceánico por debajo de los 200 m de profundidad donde la radiación solar no penetra, requiriendo focos artificiales."
+                                                    ],
+                                                    [
+                                                        "Dron ROV filoguiado",
+                                                        "Vehículo operado remotamente conectado al submarino por un cable umbilical para inspección cercana y maniobras finas."
+                                                    ],
+                                                    [
+                                                        "Daño por colisión",
+                                                        "Avería mecánica inducida por impacto violento contra el fondo que penaliza el empuje, las aletas, el sonar o las bombas de lastre."
+                                                    ]
+                                                ]
+                                  },
+                        "titulo":  "Glosario"
+                    }
+                ]
+}
