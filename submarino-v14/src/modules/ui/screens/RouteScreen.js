@@ -1,5 +1,8 @@
 // Ruta STEAM: cinco fases (Matemáticas, Ciencias, Ingeniería, Tecnología, Artes) con avance guardado (antes ruta-steam.html).
 import { esc, num } from './steam.js';
+import { evidenciasPilotaje } from '../../trials/CicloSteam.js';
+import { CONCEPTOS, cargarConceptos } from '../../learning/PuenteSteam.js';
+import { resumenProgresoExploracion } from './SettingsScreen.js';
 
 const FASES = [['M', 'Matemáticas', 'Compuerta de cálculo'], ['S', 'Ciencias', 'Laboratorio de Arquímedes'], ['E', 'Ingeniería', 'Ensamblaje'], ['T', 'Tecnología', 'Programación por bloques'], ['A', 'Artes', 'Biomimética y entrega']];
 
@@ -42,9 +45,17 @@ export function RouteScreen(app) {
     guardar();
   }
 
+  /** Lo que el pilotaje ya demuestra, sin puntos: predicciones de presión (M·S) y exploración. */
+  function pintarEvidencias() {
+    const el = $('#st-evidencias'); if (!el) return;
+    let entradas = []; try { entradas = app.leerBitacora?.() ?? []; } catch { entradas = []; }
+    const pr = resumenProgresoExploracion(), ev = evidenciasPilotaje(entradas, { misiones: pr.misiones, descubrimientos: pr.descubrimientos, totalDescubrimientos: pr.total });
+    el.innerHTML = `<h2>Evidencias del pilotaje</h2><p><b>M · S</b> — Predicciones de presión: <b>${ev.predicciones}</b>${ev.predicciones ? ` (${ev.prediccionesAcertadas} con diferencia ≤ 15 %)` : ''}. Estimar, medir y explicar la diferencia es lo que practica la fase M con P = ρ·g·h.</p><p><b>Aprende mientras ensamblas</b> — Conceptos explorados: <b>${Object.keys(cargarConceptos((() => { try { return localStorage; } catch { return null; } })()).vistos).length}/${Object.keys(CONCEPTOS).length}</b> (Libro 3 y ensamblaje).</p><p><b>Exploración</b> — Misiones cumplidas: <b>${ev.misiones}/${ev.totalMisiones}</b> · Descubrimientos: <b>${ev.descubrimientos}/${ev.totalDescubrimientos}</b>.</p><p class="tenue">${ev.predicciones ? 'Sigue practicando: predice antes de cada misión.' : 'Prueba en el <a href="#/pruebas">pilotaje manual</a>: acepta una misión y predice la presión antes de bajar.'}</p>`;
+  }
   function pintar() {
     const n = p.desbloqueada || 'M';
     $('#st-estado').innerHTML = `Completadas: <b>${p.completadas.length}/5</b> · Objetos colocados: <b>${p.eventos.objetos_colocados || 0}</b><div class="st-bar"><span style="width:${p.completadas.length * 20}%"></span></div>`;
+    pintarEvidencias();
     $('#st-fases').innerHTML = FASES.map(([id, nombre, sub], i) => {
       const abierta = i <= FASES.findIndex((x) => x[0] === n) || p.completadas.includes(id), hecha = p.completadas.includes(id);
       return `<article class="st-fase ${abierta ? '' : 'st-bloqueada'}"><small>${hecha ? '✓ COMPLETADA' : abierta ? 'DESBLOQUEADA' : '🔒 BLOQUEADA'}</small><h2>Fase ${id} · ${nombre}</h2><b>${sub}</b><p><button type="button" class="btn primario" data-id="${id}" ${abierta ? '' : 'disabled'}>${hecha ? 'Revisar' : 'Abrir fase'}</button></p></article>`;
@@ -195,7 +206,7 @@ export function RouteScreen(app) {
   return {
     async mount() {
       app.mostrarEscena(false);
-      app.panel.innerHTML = `<div class="st-pagina"><p class="st-intro">Completa las cinco fases en orden. Cada fase desbloquea la siguiente y conserva tu avance. Más teoría en la <a href="#/biblioteca">Biblioteca STEAM</a>.</p><div id="st-estado" class="tenue">Cargando avance…</div><div id="st-fases" class="st-phases"></div><section id="st-detalle" class="st-card st-panel">Selecciona una fase desbloqueada.</section></div>`;
+      app.panel.innerHTML = `<div class="st-pagina"><p class="st-intro">Completa las cinco fases en orden. Cada fase desbloquea la siguiente y conserva tu avance. Más teoría en la <a href="#/biblioteca">Biblioteca STEAM</a>.</p><div id="st-estado" class="tenue">Cargando avance…</div><div id="st-fases" class="st-phases"></div><section id="st-evidencias" class="st-card" aria-live="polite"></section><section id="st-detalle" class="st-card st-panel">Selecciona una fase desbloqueada.</section></div>`;
       root = app.panel;
       await cargar();
     },

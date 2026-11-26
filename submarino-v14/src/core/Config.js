@@ -30,9 +30,10 @@ export function requireKeys(obj, keys, label) {
 export async function loadAll() {
   const manifest = await loadJSON('manifest.json');
   const d = manifest.data;
-  const [physics, materials, parts, rules, scenarios, i18n, libroPiezas, libroMateriales] = await Promise.all([
+  const [physics, materials, parts, rules, scenarios, i18n, libroPiezas, libroMateriales, libroCiencia] = await Promise.all([
     loadJSON(d.physics), loadJSON(d.materials), loadJSON(d.parts), loadJSON(d.assemblyRules),
-    loadJSON(d.scenarios), loadJSON(d.i18n), loadJSON(d.bookParts), loadJSON(d.bookMaterials)
+    loadJSON(d.scenarios), loadJSON(d.i18n), loadJSON(d.bookParts), loadJSON(d.bookMaterials),
+    d.bookScience ? loadJSON(d.bookScience).catch(() => null) : Promise.resolve(null) // Libro 3 es opcional: si falta, la app sigue con 2 libros
   ]);
   requireKeys(physics, ['gravedad', 'presionAtmosfericaPa', 'agua', 'perfilMar', 'factorSeguridad', 'modelo'], 'physics.json');
   requireKeys(physics.modelo, ['tasaInundacionKgS', 'fraccionMinimaHelice', 'exponentePotenciaEmpuje', 'potenciaLateralRel', 'empujeLateralRel', 'razonAmortiguamientoOlas', 'fraccionMinimaVolumen', 'factorRestauracionSuperficie', 'gmMinimoM', 'amortiguamientoGuinadaLineal', 'densidadReferenciaKgM3', 'omegaMaxRadS', 'alertaProfundidadFrac'], 'physics.json › modelo');
@@ -49,5 +50,5 @@ export async function loadAll() {
   }
   // F3: la rúbrica oficial define pesos y niveles de la evaluación. Si falta, la app sigue con los valores por defecto.
   const rubrica = d.rubrics ? await loadJSON(d.rubrics).catch(() => null) : null;
-  return { manifest, rubrica, physics, materials: materials.materiales, parts: parts.piezas, partTypes: parts.tipos, rules, scenarios: scenarios.escenarios, i18n, books: { piezas: libroPiezas, materiales: libroMateriales } };
+  return { manifest, rubrica, physics, materials: materials.materiales, parts: parts.piezas, partTypes: parts.tipos, rules, scenarios: scenarios.escenarios, i18n, books: { piezas: libroPiezas, materiales: libroMateriales, ...(libroCiencia ? { ciencia: libroCiencia } : {}) } };
 }

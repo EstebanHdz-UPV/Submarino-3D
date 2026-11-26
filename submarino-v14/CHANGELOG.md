@@ -1,6 +1,34 @@
 # Registro de cambios NAUTILUS
 
 
+## v14 — Decimonovena etapa: STEAM en ensamblaje, libros, pruebas y resultados
+
+- **STEAM integrado en todo el recorrido (ensamblaje → libros → pruebas → resultados):**
+  - **Ensamblaje — «Aprende mientras ensamblas»:** según la pieza seleccionada aparece el concepto que la explica (fórmula, pregunta para pensar, enlaces a Libro 3 y al capítulo de esa pieza en el Libro 1) y «Qué dicen los números de tu diseño»: flotabilidad neta, BG, factor de seguridad y autonomía explicados con las cifras REALES del diseño, con ✓/⚠.
+  - **Libro 3 · Ciencia y matemáticas del submarino (nuevo, opcional):** 10 capítulos (método predecir-probar-explicar, presión, Arquímedes, estabilidad, resistencia y márgenes, arrastre y energía, sonido/luz/sensores, datos y error, ingeniería iterativa, arte y comunicación) con etiqueta de dimensión M·S·T·E·A, pregunta para pensar y botones «Pruébalo en el simulador». Pestaña nueva en Libros; si el archivo falta, la app sigue con 2 libros.
+  - **Enlaces directos entre pantallas:** `app.abrirLibro(libro, pagina)` abre el capítulo exacto desde el ensamblaje, las pruebas y los resultados (`BookViewer.irATitulo`).
+  - **Pruebas — «04 · Predice antes de probar» (opcional):** conceptos a repasar según la prueba, «¿aprobará?» y, si hay profundidad, la presión absoluta esperada (referencia calculada con la física del simulador).
+  - **Resultados — «Qué dice este resultado (STEAM)»:** compara tu predicción con lo medido y explica cada criterio del dictamen (✓/✗) con su concepto, las cifras de la prueba y una idea de mejora; botón «Entender el concepto».
+  - **Evidencia:** conceptos explorados (`nautilus.conceptos`), predicción de presión en bitácora (fase M) y evento `matematicas_intento` (origen «prueba»); la Ruta STEAM los suma en «Evidencias del pilotaje». En modo espejo no se escribe nada.
+- Módulos nuevos: `learning/PuenteSteam.js`, `learning/AprendizajePrueba.js` (lógica pura). Sin cambios en física ni reglas de ensamblaje.
+- Ajuste: el mensaje de una predicción acertada pero imprecisa (5–15 %) ya no muestra la «pista» de error; las pestañas de Libros se ajustan a 390 px.
+- Tests nuevos: `tests/learning/*.test.js` (260 tests, 253 pasan, 7 omitidos por assets): todo enlace a capítulo existe, todo tipo de pieza y todo criterio de `scenarios.json` tienen contenido STEAM.
+
+## v14 — Decimoctava etapa: ciclo STEAM predecir-observar-explicar
+
+- **Ciclo STEAM «predecir → observar → explicar» en las misiones:** al elegir una misión que pide descender, el estudiante estima la presión absoluta (atm) a la profundidad objetivo con P = P_atm + ρ·g·h (puede omitirlo). Al llegar a esa profundidad, la simulación **mide** la presión y se muestra una tarjeta de reflexión con la diferencia y una explicación (olvidar la atmósfera, densidad constante frente a densidad que crece con la profundidad, regla de ≈ 1 atm cada 10 m). Sin puntos ni premios: es retroalimentación. Si la misión falla antes de llegar, se compara con el cálculo de la propia física de la simulación y así se indica.
+- Nuevo `src/modules/trials/CicloSteam.js` (lógica pura; la referencia sale de `presionAbsolutaPa` de la física, no de un número fijo). Entrada con coma decimal validada; escribir en el campo no acciona el submarino.
+- **Conexión con la Ruta STEAM y la evaluación:** el intento se registra como evento `matematicas_intento` (origen «mision», sin `completado`, para no cerrar la fase M por error), entra en la bitácora (fase M, tipo `prediccion`) y la Ruta STEAM muestra una tarjeta «Evidencias del pilotaje» (predicciones, misiones, descubrimientos). En modo espejo del docente no se escribe nada.
+- Tests nuevos: `tests/trials/ciclo-steam.test.js` (251 tests, 244 pasan, 7 omitidos por assets). Matriz P0 a 1366/1024/390 px sin fallos.
+
+## v14 — Revisión de consistencia tras la etapa 17
+
+- **Revisión de consistencia (todas las etapas + proyecto original):** análisis estático de imports/exports, módulos sin uso, ids del DOM, ids de CSS y claves de almacenamiento; recorrido de las 11 pantallas en Chromium (0 errores JS, 0 desbordes horizontales a 1366 y 390 px); matriz P0 repetida a 1366, 1024 y 390 px (0 fallos).
+- **Corregido:** misiones y descubrimientos no emitían telemetría (el resto de la app sí): ahora envían `mision-completada`, `mision-fallida` y `descubrimiento` sin marcar éxito/fallo, para no alterar los contadores de evaluación.
+- **Corregido:** el progreso de exploración no tenía forma de verse ni borrarse: nueva tarjeta «Progreso de exploración» en Configuración (resumen + borrado con doble confirmación; desactivada en modo espejo).
+- **Corregido:** textos desactualizados: README (mejoras v14 y tabla de teclas, que omitía P, U/O y F), introducción de la Bitácora (no mencionaba misiones ni descubrimientos) y las secciones de validación/limitaciones del changelog (decían 132 pruebas y que las mejoras estaban «pendientes»).
+- Tests nuevos: `tests/ui/progreso-exploracion.test.js` (245 tests, 238 pasan, 7 omitidos por assets).
+
 ## v14 — Decimoséptima etapa: descubrimientos del pecio
 
 - **Descubrimientos del pecio (pilotaje manual):** 6 elementos reales del modelo (casco de la proa, mástil caído, hélice, timón, calderas, campo de restos) se descubren al acercarse a ellos con el submarino (radio 20–45 m, medido con la posición real). Cada uno trae una ficha educativa breve; los no descubiertos muestran solo una pista. Sección «Descubrimientos (n/6)» en el panel de pilotaje, aviso al descubrir y entrada `descubrimiento` en la bitácora (fase Exploración).

@@ -19,11 +19,16 @@ Nautilus es una aplicación educativa de ensamblaje y simulación de un submarin
 
 ## Mejoras de experiencia de usuario v14
 
-- Controles flotantes para volver a abrir la navegación y salir de pantalla completa sin abandonar la escena 3D.
-- Menú lateral desplegable dentro del modo inmersivo, con estado accesible (`aria-expanded` / `aria-hidden`).
-- Redimensionamiento agrupado del motor y HUD al cambiar el viewport, rotar el dispositivo, abrir paneles o alternar pantalla completa.
-- Refuerzo de estilos adaptables, foco visible y respeto a `prefers-reduced-motion`.
-- Se conserva la lógica de física, ensamblaje, STEAM, guardado y telemetría.
+- **Pantalla completa e inmersivo:** controles flotantes para abrir/cerrar el menú sin salir de la escena; el menú es un cajón con «Cerrar» en pantallas pequeñas; el motor y el HUD se redimensionan de forma agrupada.
+- **Pilotaje manual:** HUD legible y configurable, teclas personalizables, pausa (`P`), asistente de profundidad y rumbo (`U` / `O`), selector de cámara con transición breve (Seguimiento / Órbita libre / Proa) y panel de pilotaje con instrumentos.
+- **Sonar:** radar con lectura de distancia y rumbo del contacto y estados «contacto», «sin señal» y «sonar no instalado».
+- **Aprendizaje STEAM en el pilotaje:** antes de descender el estudiante predice la presión (P = P_atm + ρ·g·h), la simulación la mide y se explica la diferencia; queda como evidencia en la bitácora y en la Ruta STEAM.
+- **STEAM en todo el recorrido:** «Aprende mientras ensamblas» (concepto + lectura de tu diseño), Libro 3 de ciencia y matemáticas con enlaces directos, predicción antes de las pruebas e interpretación STEAM de los resultados.
+- **Exploración:** 4 misiones cortas con guía hacia el objetivo y 6 descubrimientos del pecio con ficha educativa; el progreso se guarda en este navegador y se puede borrar en Configuración.
+- **Ensamblaje:** guía de ensamblaje, deshacer/rehacer y silueta de colocación al arrastrar piezas.
+- **Aprendizaje:** historial de expediciones y bitácora de aprendizaje (incluye misiones y descubrimientos).
+- **Robustez:** manejo de pérdida de contexto WebGL, calidad gráfica automática y reglas anti-desborde verificadas entre 390 y 1366 px de ancho.
+- Se conserva la lógica de física, reglas de ensamblaje, STEAM, guardado y telemetría. En modo espejo del docente (solo lectura) no se escribe ningún dato.
 
 Consulta `docs/CHANGELOG_V14.md` y `docs/PLAN-MEJORAS-UX-NAUTILUS-V14.md` para el detalle y las siguientes etapas.
 
@@ -106,7 +111,11 @@ node server/migraciones.js --estado
 | Z · C | Desplazamiento lateral |
 | E · Q | Llenar lastre / vaciar lastre |
 | B · G | Soplar lastre / soltar pesos de emergencia |
-| V · R · H | Cambiar cámara / reiniciar / ayuda |
+| V | Cambiar cámara (también hay selector en el panel de pilotaje) |
+| P | Pausar / reanudar la simulación |
+| U · O | Asistente: mantener profundidad / rumbo |
+| F | Cabina: caminar por dentro / volver a pilotar |
+| R · H | Reiniciar exploración / mostrar u ocultar ayuda |
 
 Los controles pueden depender del escenario y de los componentes instalados.
 

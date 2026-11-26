@@ -1,0 +1,276 @@
+{
+ "titulo": "Libro 3 · Ciencia y matemáticas del submarino",
+ "paginas": [
+  {
+   "titulo": "Cómo aprender con el simulador",
+   "dimension": "STEAM",
+   "parrafos": [
+    "Este libro conecta lo que haces en el simulador con las ideas de ciencia, tecnología, ingeniería, arte y matemáticas que lo hacen funcionar. No hace falta leerlo de corrido: cada capítulo se abre desde el ensamblaje, las pruebas y los resultados cuando lo necesitas.",
+    "El método es siempre el mismo: primero PREDICES (¿qué crees que pasará y cuánto?), luego PRUEBAS en la simulación, y al final EXPLICAS la diferencia entre lo que esperabas y lo que ocurrió. Equivocarse al predecir es parte del aprendizaje: lo importante es entender por qué.",
+    "Los valores del simulador son simulados, no mediciones reales: sirven para razonar con las mismas leyes que usan los ingenieros navales."
+   ],
+   "tabla": {
+    "columnas": [
+     "Dimensión",
+     "Dónde la practicas",
+     "Pregunta típica"
+    ],
+    "filas": [
+     [
+      "M · Matemáticas",
+      "Compuerta de cálculo, predicciones de presión, porcentajes de error",
+      "¿Cuántas atmósferas habrá a 100 m?"
+     ],
+     [
+      "S · Ciencias",
+      "Flotabilidad, presión, sonido y luz",
+      "¿Por qué flota o se hunde mi diseño?"
+     ],
+     [
+      "E · Ingeniería",
+      "Ensamblaje, materiales y márgenes de seguridad",
+      "¿Resiste mi casco la profundidad de la misión?"
+     ],
+     [
+      "T · Tecnología",
+      "Sensores, sonar, HUD y asistente de pilotaje",
+      "¿Qué mide cada instrumento y cómo me ayuda?"
+     ],
+     [
+      "A · Arte",
+      "Diseño del submarino y comunicación de resultados",
+      "¿Se entiende mi diseño y mi informe a primera vista?"
+     ]
+    ]
+   },
+   "pasos": [
+    "Predice: escribe qué esperas y por qué.",
+    "Prueba: ejecuta la simulación y observa los datos.",
+    "Explica: compara con tu predicción y busca la causa de la diferencia.",
+    "Mejora: cambia una sola cosa del diseño y repite."
+   ],
+   "pruebalo": [
+    {
+     "texto": "Empieza armando un casco en el ensamblaje",
+     "ruta": "ensamblaje"
+    }
+   ]
+  },
+  {
+   "titulo": "Presión y profundidad",
+   "dimension": "M·S",
+   "parrafos": [
+    "El agua pesa, y cuanto más bajas, más agua tienes encima. La presión hidrostática crece con la profundidad: P = P_atm + ρ·g·h, donde P_atm ≈ 101 325 Pa (1 atm), ρ ≈ 1 025 kg/m³ (agua de mar), g ≈ 9,81 m/s² y h es la profundidad en metros.",
+    "Con esos valores, cada 10 m de agua de mar añaden aproximadamente 1 atm. A 100 m: 1 + (1 025 × 9,81 × 100) / 101 325 ≈ 10,9 atm absolutas, que coincide con la tabla del Libro 2.",
+    "Esa fórmula supone densidad constante. En el simulador (y en el mar real) el agua se comprime un poco y su densidad cambia con la profundidad y la temperatura, así que la presión medida suele ser algo mayor que la calculada con densidad constante. Por eso se compara la predicción con la medida.",
+    "Presión absoluta frente a manométrica: la absoluta incluye la atmósfera (1 atm); la manométrica solo cuenta el peso del agua (ρ·g·h)."
+   ],
+   "tabla": {
+    "columnas": [
+     "Profundidad (m)",
+     "Presión absoluta (atm)"
+    ],
+    "filas": [
+     [
+      "10",
+      "2,0"
+     ],
+     [
+      "50",
+      "6,0"
+     ],
+     [
+      "100",
+      "10,9"
+     ],
+     [
+      "200",
+      "20,9"
+     ],
+     [
+      "300",
+      "30,8"
+     ]
+    ]
+   },
+   "consejos": [
+    "Estima rápido: atm ≈ h/10 + 1.",
+    "Si tu resultado es casi h/10 sin sumar 1, olvidaste la atmósfera."
+   ],
+   "pregunta": "Predice la presión a 150 m antes de calcularla. ¿Te acercaste a 16 atm?",
+   "pruebalo": [
+    {
+     "texto": "Practica en la Compuerta de cálculo",
+     "ruta": "ruta"
+    },
+    {
+     "texto": "Predice la presión en una misión de pilotaje",
+     "ruta": "pruebas"
+    }
+   ]
+  },
+  {
+   "titulo": "Flotabilidad y principio de Arquímedes",
+   "dimension": "S·M",
+   "parrafos": [
+    "Un cuerpo sumergido recibe un empuje hacia arriba igual al peso del agua que desplaza: E = ρ·g·V. El submarino flota si su masa es menor que ρ·V, se hunde si es mayor, y queda en equilibrio (flotabilidad neutra) si son iguales.",
+    "Ejemplo: un casco que desplaza 2,0 m³ de agua de mar recibe un empuje equivalente a 2,0 × 1 025 = 2 050 kg-fuerza (unos 20 100 N). Si el submarino completo pesa 1 900 kg, le sobran 150 kg de flotabilidad.",
+    "El tanque de lastre cambia la masa: al llenarlo de agua el submarino pesa más y desciende; al vaciarlo, asciende. El llenado neutro es el porcentaje de lastre con el que masa y empuje se igualan.",
+    "Los pesos de compensación y la espuma sintáctica ajustan la flotabilidad sin gastar energía en bombas."
+   ],
+   "consejos": [
+    "Con el lastre vacío, la flotabilidad neta debería ser positiva: así el submarino sale a superficie si algo falla."
+   ],
+   "pregunta": "Si añades una pieza de 100 kg que no desplaza volumen, ¿qué pasa con la flotabilidad neta?",
+   "pruebalo": [
+    {
+     "texto": "Observa la flotabilidad neta mientras ensamblas",
+     "ruta": "ensamblaje"
+    }
+   ]
+  },
+  {
+   "titulo": "Equilibrio y estabilidad",
+   "dimension": "S·E",
+   "parrafos": [
+    "Dos puntos mandan: el centro de gravedad (CG), donde actúa el peso, y el centro de flotación (CB), donde actúa el empuje. Si el CB queda por encima del CG, al inclinarse el submarino aparece un par de fuerzas que lo endereza: es estable.",
+    "BG es la distancia vertical entre ambos. Con BG > 0 el diseño es estable; con BG ≤ 0 tiende a volcar. Colocar las piezas pesadas (baterías, pesos) abajo y las ligeras arriba baja el CG.",
+    "Mover una pieza hacia proa o popa cambia el trimado (la inclinación longitudinal): equilibrar masas a ambos lados del centro mantiene el submarino nivelado."
+   ],
+   "consejos": [
+    "Arrastra baterías y pesos hacia abajo y hacia el centro del casco."
+   ],
+   "pregunta": "¿Qué le pasa al CG si subes la batería a la torre?",
+   "pruebalo": [
+    {
+     "texto": "Mira BG y el trimado en las estadísticas del diseño",
+     "ruta": "ensamblaje"
+    }
+   ]
+  },
+  {
+   "titulo": "Resistencia del casco y margen de seguridad",
+   "dimension": "E·M",
+   "parrafos": [
+    "El casco debe soportar la presión externa sin colapsar. Si es esbelto, no falla por romperse sino por pandeo: se abolla de golpe. Por eso importa el espesor, la forma y la rigidez (módulo de elasticidad) del material, no solo su resistencia.",
+    "Dos números definen el margen: la profundidad de diseño (hasta donde se espera operar) y la de colapso (donde falla). El factor de seguridad es FS = profundidad de colapso / profundidad de diseño. Ejemplo: colapso a 600 m y diseño a 400 m dan FS = 1,5.",
+    "La pieza limitante es la que colapsa primero: el submarino es tan profundo como su pieza más débil (visores, escotillas y sellos incluidos).",
+    "Más grueso suele ser más resistente, pero también más pesado y caro: ingeniería es elegir el mejor compromiso para la misión."
+   ],
+   "consejos": [
+    "Elige la profundidad de diseño según la misión y deja siempre margen."
+   ],
+   "pregunta": "Si tu misión llega a 182 m, ¿qué factor de seguridad tiene tu diseño?",
+   "pruebalo": [
+    {
+     "texto": "Compara colapso y diseño en las estadísticas",
+     "ruta": "ensamblaje"
+    },
+    {
+     "texto": "Prueba de presión y colapso",
+     "ruta": "pruebas"
+    }
+   ]
+  },
+  {
+   "titulo": "Movimiento, arrastre y energía",
+   "dimension": "S·T·M",
+   "parrafos": [
+    "La hélice empuja agua hacia atrás y el agua empuja al submarino hacia delante (acción y reacción). El agua se opone con la fuerza de arrastre: F = ½·ρ·Cd·A·v², donde A es el área frontal y Cd depende de la forma.",
+    "El arrastre crece con el cuadrado de la velocidad: si duplicas v, el arrastre se multiplica por 4. La potencia necesaria es P = F·v, así que crece con el cubo: al duplicar v se necesitan ≈ 8 veces más potencia.",
+    "La batería guarda energía en vatios-hora (Wh). La autonomía es t = E / P. Ejemplo: 10 kWh con un consumo medio de 2 kW duran 5 h. Ir más despacio alarga la autonomía mucho más de lo que parece.",
+    "Los timones y las aletas orientan el flujo de agua para girar o cabecear; su efecto también crece con la velocidad."
+   ],
+   "consejos": [
+    "Para llegar lejos, navega a velocidad de crucero moderada."
+   ],
+   "pregunta": "Si reduces la velocidad a la mitad, ¿cuánta potencia necesitas respecto a antes?",
+   "pruebalo": [
+    {
+     "texto": "Lee la autonomía en las estadísticas",
+     "ruta": "ensamblaje"
+    },
+    {
+     "texto": "Mide el consumo en una prueba",
+     "ruta": "pruebas"
+    }
+   ]
+  },
+  {
+   "titulo": "Sonido, luz y sensores",
+   "dimension": "S·T",
+   "parrafos": [
+    "El sonido viaja en el agua a unos 1 500 m/s, mucho más rápido que en el aire. El sonar emite un pulso y mide el tiempo que tarda el eco: distancia = v·t / 2 (se divide entre 2 porque el sonido va y vuelve). Con t = 0,4 s: 1 500 × 0,4 / 2 = 300 m.",
+    "La luz, en cambio, se absorbe rápido en el agua: hacia los 200 m queda muy poca luz solar y por debajo es oscuridad. Por eso los focos y los sensores son esenciales en la exploración profunda.",
+    "Un sensor convierte una magnitud física (presión, profundidad, distancia, energía) en un número que el HUD muestra. Entender qué mide cada instrumento, y sus límites, es parte de pilotar con criterio."
+   ],
+   "consejos": [
+    "Si el sonar dice «sin señal», no significa que no haya nada: puede estar fuera de su alcance."
+   ],
+   "pregunta": "Un eco tarda 0,2 s en volver. ¿A qué distancia está el objeto?",
+   "pruebalo": [
+    {
+     "texto": "Usa el sonar y el HUD en el pilotaje manual",
+     "ruta": "pruebas"
+    }
+   ]
+  },
+  {
+   "titulo": "Datos, gráficas y error",
+   "dimension": "M·T",
+   "parrafos": [
+    "Una medida sola dice poco; una serie en el tiempo cuenta una historia. En los resultados verás gráficas de profundidad, presión y energía: observa su forma (¿sube, se estabiliza, cae de golpe?) antes de mirar los números.",
+    "Para comparar lo esperado con lo medido se usa el error porcentual: error % = |medido − esperado| / esperado × 100. Un error pequeño indica que tu modelo explica bien el fenómeno; uno grande invita a buscar qué falta en el modelo.",
+    "Un buen informe separa lo que se midió, lo que se calculó y lo que se interpreta, y siempre indica las unidades."
+   ],
+   "consejos": [
+    "Cambia una sola variable por experimento para saber qué causó el cambio."
+   ],
+   "pregunta": "Predijiste 19 atm y se midieron 20 atm. ¿Cuál es el error porcentual?",
+   "pruebalo": [
+    {
+     "texto": "Revisa tus gráficas en Resultados",
+     "ruta": "resultados"
+    }
+   ]
+  },
+  {
+   "titulo": "Ingeniería y diseño iterativo",
+   "dimension": "E·T",
+   "parrafos": [
+    "Diseñar es resolver un problema con restricciones: misión (profundidad, duración), seguridad (márgenes), peso, energía y costo. Rara vez el primer diseño es el mejor.",
+    "El ciclo de ingeniería es: definir el requisito, diseñar, construir un prototipo, probar, analizar los resultados y mejorar. El simulador te deja repetirlo sin riesgo: ensambla, prueba, mira qué falló y cambia una pieza.",
+    "Cada decisión tiene compensaciones: un material más resistente puede ser más pesado o caro; una batería mayor da autonomía pero desplaza el CG. Anota por qué elegiste cada cosa: es evidencia de tu razonamiento."
+   ],
+   "consejos": [
+    "Documenta en la bitácora cada cambio y su efecto."
+   ],
+   "pregunta": "Elige una restricción (costo, peso o profundidad) y explica qué sacrificarías primero.",
+   "pruebalo": [
+    {
+     "texto": "Itera tu diseño en el ensamblaje",
+     "ruta": "ensamblaje"
+    }
+   ]
+  },
+  {
+   "titulo": "Arte y comunicación científica",
+   "dimension": "A",
+   "parrafos": [
+    "El arte también está en la ciencia: un buen diseño se entiende de un vistazo. Colores con buen contraste, formas limpias y etiquetas claras ayudan a que otras personas comprendan tu submarino y tus resultados.",
+    "Comunicar es parte de investigar: una gráfica con título, ejes y unidades, o un informe con una conclusión clara, convierte datos en conocimiento compartido.",
+    "La forma del casco no es solo estética: una línea hidrodinámica reduce el arrastre (ciencia), cabe mejor en el taller (ingeniería) y se ve mejor (arte)."
+   ],
+   "consejos": [
+    "Antes de entregar, pregúntate: ¿alguien que no vio el proceso entendería este resultado?"
+   ],
+   "pregunta": "¿Qué cambiarías en tu diseño para que se entienda mejor sin explicarlo?",
+   "pruebalo": [
+    {
+     "texto": "Revisa tu diseño en 3D",
+     "ruta": "ensamblaje"
+    }
+   ]
+  }
+ ]
+}

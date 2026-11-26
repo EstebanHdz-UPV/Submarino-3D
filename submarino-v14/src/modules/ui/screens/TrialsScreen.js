@@ -1,7 +1,10 @@
 import { h, limpiar } from '../dom.js';
 import { icono } from '../Icons.js';
 import { consecuencias } from '../../submarine/MissingParts.js';
-import { ejecutarPrueba } from '../../trials/TrialRunner.js';
+import { ejecutarPrueba, entornoDe } from '../../trials/TrialRunner.js';
+import { conceptosDeEscenario, ctxFisica } from '../../learning/AprendizajePrueba.js';
+import { crearPrediccion, leerValorAtm } from '../../trials/CicloSteam.js';
+import { registrarConcepto } from '../../learning/PuenteSteam.js';
 import { TECLAS } from '../../controls/ControlsModule.js';
 
 const CAMPOS = [
@@ -22,7 +25,7 @@ const DESCRIPCIONES = {
 
 export function TrialsScreen(app) {
   const { t } = app;
-  let cont, esc, cond, duracionS;
+  let cont, esc, cond, duracionS, guardarPred = () => {};
 
   function elegir(id) {
     esc = app.datos.scenarios.find((e) => e.id === id) ?? app.datos.scenarios[0];
@@ -33,7 +36,8 @@ export function TrialsScreen(app) {
 
   function campo([k, nombre, unidad, min, max, paso, ic]) {
     const input = h('input', { type: 'number', min, max, step: paso, value: cond[k] ?? 0, 'aria-label': nombre,
-      onchange: (e) => { const n = Number(e.target.value); cond[k] = Math.min(max, Math.max(min, Number.isFinite(n) ? n : min)); e.target.value = cond[k]; } });
+      onchange: (e) => { const n = Number(e.target.value); cond[k] = Math.min(max, Math.max(min, Number.isFinite(n) ? n : min)); e.target.value = cond[k];
+      if (k === 'profundidadM' || k === 'temperaturaC') { if (app.prediccionPrueba) app.prediccionPrueba.valorAtm = null; pintar(); } } }); // la presión predicha ya no corresponde
     return h('label', { class: 'campo-cond' }, icono(ic, 20), h('span', { class: 'cond-nombre' }, nombre), input, h('span', { class: 'tenue' }, unidad));
   }
 
@@ -48,10 +52,33 @@ export function TrialsScreen(app) {
         h('button', { class: 'btn peligro', onclick: () => { app.detenerManual(); pintar(); } }, 'Terminar piloto manual')));
   }
 
+  /** Paso 04 (opcional): repasar el concepto y predecir antes de ejecutar; los resultados lo comparan. */
+  function tarjetaPrediccion() {
+    const conceptos = conceptosDeEscenario(esc.id);
+    const almacen = (() => { try { return localStorage; } catch { return null; } })();
+    const abrir = (c) => { if (!app.soloLectura) registrarConcepto(almacen, c.id); app.abrirLibro(c.libro.id, c.libro.pagina); };
+    const h0 = Number(cond.profundidadM) || 0;
+    const pred = h0 > 0 ? crearPrediccion({ objetivos: [{ tipo: 'profundidad-min', m: h0 }] }, ctxFisica(app.worldEfectivo(), entornoDe({ ...cond }, app.settings))) : null;
+    const prev = app.prediccionPrueba?.esc === esc.id ? app.prediccionPrueba : null;
+    const guardar = () => {
+      const sel = cont.querySelector('input[name="pred-aprueba"]:checked'), v = pred ? leerValorAtm(cont.querySelector('#pred-presion')?.value) : null;
+      app.prediccionPrueba = (sel || v !== null) ? { esc: esc.id, aprueba: sel?.value ?? null, valorAtm: v, h: h0, simulaAtm: pred?.simulaAtm ?? null } : null;
+    };
+    guardarPred = guardar;
+    return h('div', { class: 'tarjeta lab-config', id: 'steam-prediccion' },
+      h('div', { class: 'lab-seccion-titulo' }, h('span', { class: 'lab-numero' }, '04'), h('div', {}, h('h3', {}, 'Predice antes de probar (opcional)'), h('p', { class: 'tenue pequeno' }, 'Equivocarte también enseña: al terminar compararemos tu idea con lo que midió la simulación.'))),
+      conceptos.length ? h('div', { class: 'acciones' }, h('span', { class: 'tenue pequeno' }, 'Repasa:'), conceptos.map((c) => h('button', { type: 'button', class: 'btn secundario', title: c.formula, onclick: () => abrir(c) }, `📖 ${c.titulo}`))) : null,
+      h('fieldset', { class: 'steam-pred-aprueba' }, h('legend', { class: 'tenue pequeno' }, '¿Crees que tu diseño aprobará esta prueba?'),
+        ['si:Sí', 'no:No'].map((x) => { const [v, t] = x.split(':'); return h('label', { class: 'opcion-inline' }, h('input', { type: 'radio', name: 'pred-aprueba', value: v, checked: prev?.aprueba === v, onchange: guardar }), ` ${t}`); })),
+      pred ? h('label', { class: 'campo-cond' }, h('span', { class: 'cond-nombre' }, `Presión absoluta a ${Math.round(h0)} m`), h('input', { id: 'pred-presion', type: 'text', inputmode: 'decimal', 'aria-label': `Presión absoluta estimada a ${Math.round(h0)} metros, en atmósferas`, value: prev?.valorAtm ?? '', placeholder: 'ej. 11,5', onchange: guardar }), h('span', { class: 'tenue' }, 'atm')) : null,
+      pred ? h('p', { class: 'tenue pequeno' }, pred.formula) : null);
+  }
+
   async function iniciar(barra, boton) {
     const st = app.stats();
     if (st.efectos.sinCasco) { app.aviso(t('pru.sincasco', 'Sin casco no se puede probar.'), 'error'); return; }
     if (esc.tipo === 'manual') { app.iniciarManual({ ...cond }); pintar(); return; }
+    guardarPred(); if (app.prediccionPrueba && app.prediccionPrueba.esc !== esc.id) app.prediccionPrueba = null;
     const escenario = { ...esc, duracionS: Math.max(30, Math.min(7200, Number(duracionS) || 300)) };
     boton.disabled = true;
     const progreso = barra.parentElement;
@@ -60,7 +87,7 @@ export function TrialsScreen(app) {
       const r = await ejecutarPrueba({ assembly: app.assembly, world: app.worldEfectivo(), escenario, cond: { ...cond }, ajustes: app.settings,
         onProgress: (p) => { barra.style.width = `${Math.round(p * 100)}%`; } });
       if (!r.ok) { app.aviso(r.error, 'error'); return; }
-      app.resultado = r;
+      app.resultado = r; r.prediccion = app.prediccionPrueba?.esc === esc.id ? { ...app.prediccionPrueba } : null; app.prediccionPrueba = null;
       app.telemetry.event('prueba-finalizada', { escenario: esc.id, aprobado: r.dictamen.aprobado, profundidadMaxM: r.resumen.profundidadMaxM });
       app.registrarBitacora?.('prueba-finalizada', { escenario: esc.nombre || esc.id, aprobado: r.dictamen.aprobado, profundidadMaxM: r.resumen.profundidadMaxM });
       app.go('estres');
@@ -102,6 +129,7 @@ export function TrialsScreen(app) {
           h('div', {}, h('span', {}, 'Profundidad de diseño'), h('strong', {}, `${Math.round(st.profundidadDisenoM ?? 0).toLocaleString('es-MX')} m`)),
           h('div', {}, h('span', {}, 'Estado'), h('strong', { class: st.efectos.sinCasco ? 'texto-error' : 'texto-ok' }, st.efectos.sinCasco ? 'Incompleto' : 'Listo para probar'))),
         esc.criterios.length ? h('details', { class: 'lab-criterios' }, h('summary', {}, 'Criterios de evaluación'), h('ul', { class: 'criterios' }, esc.criterios.map((c) => h('li', {}, c.texto)))) : null),
+      tarjetaPrediccion(),
       cons.length ? h('div', { class: 'tarjeta aviso-caja' }, h('h4', {}, icono('alerta', 18), ' Advertencias del diseño actual'), h('ul', {}, cons.map((c) => h('li', {}, c.mensaje)))) : null,
       st.advertencias.length ? h('ul', { class: 'advertencias' }, st.advertencias.map((a) => h('li', {}, a))) : null,
       h('div', { class: 'lab-ejecutar' }, boton, h('span', { class: 'tenue pequeno' }, 'La ejecución puede tardar más con duraciones elevadas.')),

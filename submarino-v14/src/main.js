@@ -8,6 +8,8 @@ import { EventBus } from './core/EventBus.js';
 import { iniciarAutoguardado, cargar, guardar, enviarBeaconSnapshot, obtenerAlumnoId, esModoSoloLectura } from './core/guardado.js';
 import { SceneModule } from './modules/scene/SceneModule.js';
 import { ModelLoader } from './modules/scene/ModelLoader.js';
+import { crearPrediccion, evaluarPrediccion, leerValorAtm, resumenIntento } from './modules/trials/CicloSteam.js';
+import { presionAbsolutaPa, densidadAgua } from './modules/physics/Pressure.js';
 import { DESCUBRIMIENTOS, detectarNuevos, cargarDescubrimientos, registrarDescubrimiento } from './modules/trials/Descubrimientos.js';
 import { crearMisiones, ProgresoMision, guiaHaciaPunto, textoSeguimiento, cargarMisiones, registrarMisionCompletada } from './modules/trials/Misiones.js';
 import { CameraModule, MODOS_CAMARA } from './modules/scene/CameraModule.js';
@@ -590,7 +592,18 @@ async function boot() {
   const listaMisiones = document.createElement('div'); listaMisiones.className = 'lista-misiones';
   const detalleMision = document.createElement('p'); detalleMision.id = 'mision-detalle';
   const btnAbandonarMision = mkBoton('mision-abandonar', 'Abandonar misión', 'Deja la misión en curso sin penalización'); btnAbandonarMision.hidden = true;
-  grupoMisiones.append(leyendaMisiones, listaMisiones, detalleMision, btnAbandonarMision);
+  // Ciclo STEAM: predecir → observar → explicar (formulario de predicción y tarjeta de reflexión)
+  const formPred = document.createElement('div'); formPred.id = 'mision-prediccion'; formPred.hidden = true;
+  const pEnun = document.createElement('p'); pEnun.id = 'prediccion-enunciado'; const pForm = document.createElement('small'); pForm.id = 'prediccion-formula';
+  const etiquetaPred = document.createElement('label'); etiquetaPred.htmlFor = 'prediccion-valor'; etiquetaPred.textContent = 'Tu estimación (atm)';
+  const inputPred = document.createElement('input'); inputPred.id = 'prediccion-valor'; inputPred.type = 'text'; inputPred.inputMode = 'decimal'; inputPred.autocomplete = 'off'; inputPred.placeholder = 'p. ej. 19,5';
+  const errPred = document.createElement('small'); errPred.id = 'prediccion-error'; errPred.setAttribute('role', 'alert');
+  const btnPredOk = mkBoton('prediccion-aceptar', 'Predecir y aceptar misión', 'Guarda tu estimación y empieza la misión');
+  const btnPredOmitir = mkBoton('prediccion-omitir', 'Aceptar sin predecir', 'Empieza la misión sin estimar la presión');
+  const btnPredCancelar = mkBoton('prediccion-cancelar', 'Cancelar', 'Vuelve a la lista de misiones');
+  formPred.append(pEnun, pForm, etiquetaPred, inputPred, errPred, btnPredOk, btnPredOmitir, btnPredCancelar);
+  const reflexion = document.createElement('div'); reflexion.id = 'mision-reflexion'; reflexion.hidden = true; reflexion.setAttribute('role', 'status');
+  grupoMisiones.append(leyendaMisiones, listaMisiones, detalleMision, formPred, btnAbandonarMision, reflexion);
   panelAjustesPiloto.append(grupoMisiones);
   // `app` se declara más abajo: nada de esto se ejecuta durante la construcción, solo por eventos.
   const contextoMisiones = () => ({ profTitanicM: Math.max(0, -sitioTitanic.fondoY), profDisenoM: app.manual?.stats?.profundidadDisenoM ?? 0 });
@@ -604,7 +617,7 @@ async function boot() {
       b.textContent = `${hechas[def.id] ? '✔ ' : ''}${def.titulo}`; b.disabled = !ok || !def.disponible;
       b.setAttribute('aria-pressed', String(misionProg?.mision.id === def.id && misionProg.estado === 'activa'));
       b.title = def.disponible ? def.resumen : `Requiere: ${def.requisito}`;
-      b.addEventListener('click', () => iniciarMision(def.id));
+      b.addEventListener('click', () => elegirMision(def));
       b.addEventListener('focus', () => { detalleMision.textContent = `${def.resumen} Aprendes: ${def.competencia}`; });
       b.addEventListener('mouseenter', () => { detalleMision.textContent = `${def.resumen} Aprendes: ${def.competencia}`; });
       fila.append(b);
@@ -617,15 +630,45 @@ async function boot() {
     btnAbandonarMision.hidden = !(misionProg && misionProg.estado === 'activa');
   };
   const abandonarMision = (aviso = false) => {
+    cerrarFormPred();
     const habia = misionProg && misionProg.estado === 'activa'; misionProg = null; estadoMision.hidden = true; estadoMision.textContent = '';
     if (habia && aviso) app.aviso('Misión abandonada');
     pintarMisiones();
   };
-  const iniciarMision = (id) => {
+  const ctxSteam = () => { const w = app.manual.world, env = app.manual.env; return { presionAbsAtm: (h) => presionAbsolutaPa(w, env, h) / 101325, rhoSuperficie: densidadAgua(w, env, 0), g: w.gravedad, patmAtm: w.presionAtmosfericaPa / 101325 }; };
+  let defPendiente = null;
+  const cerrarFormPred = () => { defPendiente = null; formPred.hidden = true; errPred.textContent = ''; inputPred.value = ''; };
+  /** Si la misión pide bajar a una profundidad, primero se pide predecir la presión; si no, empieza directamente. */
+  const elegirMision = (def) => {
+    if (!app.manual || app.intro || !def?.disponible) return;
+    let pred = null; try { pred = crearPrediccion(def, ctxSteam()); } catch { pred = null; }
+    if (!pred) { iniciarMision(def.id); return; }
+    defPendiente = def; pEnun.textContent = pred.enunciado; pForm.textContent = pred.formula; errPred.textContent = ''; inputPred.value = ''; reflexion.hidden = true; formPred.hidden = false; inputPred.focus();
+  };
+  const iniciarMision = (id, valorAtm = null) => {
     const m = app.manual; if (!m || app.intro) return;
     const def = crearMisiones(contextoMisiones()).find((x) => x.id === id); if (!def?.disponible) return;
     misionProg = new ProgresoMision(def, m.phys.snapshot().t);
+    if (valorAtm !== null) { try { const pred = crearPrediccion(def, ctxSteam()); if (pred) misionProg.prediccion = { pred, valorAtm, evaluada: false }; } catch { /* sin predicción */ } }
+    cerrarFormPred(); reflexion.hidden = true;
     app.aviso(`Misión aceptada: ${def.titulo}`); pintarMisiones();
+  };
+  btnPredOk.addEventListener('click', () => {
+    const v = leerValorAtm(inputPred.value); if (v === null) { errPred.textContent = 'Escribe un número mayor que 0 (puedes usar coma decimal).'; inputPred.focus(); return; }
+    if (defPendiente) iniciarMision(defPendiente.id, v);
+  });
+  inputPred.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') btnPredOk.click(); }); // no pilotar al escribir
+  btnPredOmitir.addEventListener('click', () => { if (defPendiente) iniciarMision(defPendiente.id); });
+  btnPredCancelar.addEventListener('click', cerrarFormPred);
+  /** Al llegar a la profundidad objetivo se compara la estimación con lo que mide la simulación y se explica la diferencia. */
+  const evaluarCicloSteam = (p, sn, sinLlegar = false) => {
+    const pr = p.prediccion; if (!pr || pr.evaluada || !(sinLlegar || sn.depthM >= pr.pred.h)) return;
+    pr.evaluada = true; const ev = evaluarPrediccion(pr.pred, pr.valorAtm, sinLlegar ? null : sn.pressureAtm); if (!ev) return;
+    reflexion.replaceChildren(); const t = document.createElement('strong'); t.textContent = ev.exito ? '📏 Predicción: ¡buen cálculo!' : '📏 Predicción: revisemos la diferencia'; reflexion.append(t);
+    for (const l of ev.lineas) { const q = document.createElement('p'); q.textContent = l; reflexion.append(q); } reflexion.hidden = false;
+    const r = resumenIntento(pr.pred, ev);
+    app.registrarBitacora?.('prediccion-mision', r); // los contadores de aciertos/fallos de matemáticas salen del evento estandarizado (si no es modo espejo)
+    if (!app.soloLectura) bus.emit('matematicas_intento', { proyecto_id, ...r });
   };
   btnAbandonarMision.addEventListener('click', () => abandonarMision(true));
   /** Se llama en cada fotograma del pilotaje: evalúa los objetivos, actualiza el seguimiento y cierra la misión. */
@@ -633,6 +676,7 @@ async function boot() {
     const p = misionProg; if (!p) return;
     if (p.estado === 'activa') {
       const sn = m.phys.snapshot(), pos = view.root.position, popa = titanic.popaMundo;
+      evaluarCicloSteam(p, sn);
       p.actualizar({ t: sn.t, depthM: sn.depthM, soc: sn.soc, powered: sn.powered, colapsado: sn.colapsado, profDisenoM: m.stats.profundidadDisenoM,
         dist: { titanic: titanic.distancia(pos), popa: Math.hypot(pos.x - popa.x, pos.z - popa.z) } });
     }
@@ -652,7 +696,8 @@ async function boot() {
       if (p.estado === 'completada') {
         if (!app.soloLectura) registrarMisionCompletada(almacenMisiones, p.mision.id);
         app.aviso(`🎯 Misión cumplida: ${p.mision.titulo}`); app.registrarBitacora?.('mision-completada', datos);
-      } else { app.aviso(`Misión fallida: ${p.motivoFallo}. Puedes intentarlo de nuevo.`); app.registrarBitacora?.('mision-fallida', datos); }
+        telemetry.event('mision-completada', { proyecto_id, ...datos }); // sin exito/acierto: no altera los contadores de evaluación
+      } else { evaluarCicloSteam(p, m.phys.snapshot(), true); app.aviso(`Misión fallida: ${p.motivoFallo}. Puedes intentarlo de nuevo.`); app.registrarBitacora?.('mision-fallida', datos); telemetry.event('mision-fallida', { proyecto_id, ...datos }); }
       pintarMisiones();
       setTimeout(() => { if (misionProg === p) { misionProg = null; estadoMision.hidden = true; estadoMision.textContent = ''; pintarMisiones(); } }, 9000);
     }
@@ -684,7 +729,8 @@ async function boot() {
       const d = DESCUBRIMIENTOS.find((x) => x.id === id);
       descSesion.add(id); if (!app.soloLectura) registrarDescubrimiento(almacenDesc, id);
       app.aviso(`🔎 Descubrimiento: ${d.nombre}`); fichaDesc.textContent = `${d.nombre}. ${d.ficha}`;
-      app.registrarBitacora?.('descubrimiento', { id, nombre: d.nombre, profundidadM: m.phys.snapshot().depthM });
+      const datosD = { id, nombre: d.nombre, profundidadM: m.phys.snapshot().depthM };
+      app.registrarBitacora?.('descubrimiento', datosD); telemetry.event('descubrimiento', { proyecto_id, ...datosD });
     }
     if (nuevos.length) pintarDescubrimientos();
   };
@@ -814,6 +860,8 @@ async function boot() {
     worldEfectivo: () => ({ ...datos.physics, gravedad: settings.gravedad, modoSimplificado: settings.modoSimplificado }),
     stats() { return assembly.stats(app.worldEfectivo(), entornoDe({ temperaturaC: 15 }, settings)); },
     go: (id) => app.router.ir(id),
+    /** Enlace directo a un capítulo de un libro ('piezas' | 'materiales' | 'ciencia') desde otras pantallas. */
+    abrirLibro(libro, pagina) { app.libroDestino = { libro, pagina }; app.router.ir('libros'); },
     aviso(msg, tipo = 'info') { const n = h('div', { class: `toast ${tipo}` }, msg); el.toasts.append(n); setTimeout(() => n.remove(), 3800); },
     async refrescarVista() { implosion.reset(); await view.actualizar(assembly, app.stats()); for (const n of view.nodos.values()) n.meshes.forEach((m) => visuals.agregarSombra(m)); },
     guardarAjustes(b) {

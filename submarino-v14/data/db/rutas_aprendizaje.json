@@ -28,7 +28,7 @@
       "evento_validacion": "matematicas_intento",
       "criterio": "Calcula P = ρ·g·h con error ≤ 1 % y elige lastre.",
       "creado_en": "2026-11-11T05:34:34.020Z",
-      "actualizado_en": "2026-11-22T18:07:30.865Z"
+      "actualizado_en": "2026-11-26T02:33:23.861Z"
     },
     {
       "id": "submarino-exploracion-3d:S",
@@ -42,7 +42,7 @@
       "evento_validacion": "ciencia_intento",
       "criterio": "Calibra empuje y peso hasta |B − W| ≤ 5 % (flotabilidad neutra).",
       "creado_en": "2026-11-11T05:34:34.021Z",
-      "actualizado_en": "2026-11-22T18:07:30.868Z"
+      "actualizado_en": "2026-11-26T02:33:23.864Z"
     },
     {
       "id": "submarino-exploracion-3d:E",
@@ -56,7 +56,7 @@
       "evento_validacion": "objeto_colocado",
       "criterio": "Coloca al menos 5 componentes compatibles en el ensamblaje 3D.",
       "creado_en": "2026-11-11T05:34:34.021Z",
-      "actualizado_en": "2026-11-22T18:07:30.869Z"
+      "actualizado_en": "2026-11-26T02:33:23.865Z"
     },
     {
       "id": "submarino-exploracion-3d:T",
@@ -70,7 +70,7 @@
       "evento_validacion": "programa_ejecutado",
       "criterio": "Ordena leer → comparar → ajustar lastre y ejecuta el programa.",
       "creado_en": "2026-11-11T05:34:34.023Z",
-      "actualizado_en": "2026-11-22T18:07:30.870Z"
+      "actualizado_en": "2026-11-26T02:33:23.867Z"
     },
     {
       "id": "submarino-exploracion-3d:A",
@@ -84,7 +84,7 @@
       "evento_validacion": "biomimetica_completada",
       "criterio": "Elige inspiración biomimética e iluminación y entrega una reflexión (≥ 20 caracteres).",
       "creado_en": "2026-11-11T05:34:34.023Z",
-      "actualizado_en": "2026-11-22T18:07:30.871Z"
+      "actualizado_en": "2026-11-26T02:33:23.868Z"
     }
   ]
 }

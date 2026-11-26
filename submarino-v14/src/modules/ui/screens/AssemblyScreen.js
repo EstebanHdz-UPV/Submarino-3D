@@ -12,6 +12,7 @@ import { evaluarColocacion } from '../../submarine/PlacementPreview.js';
 import { semiextensiones, relAMetros, metrosARel, resolverPosicion, obstaculos, zonaDeSlot, posicionesVisuales } from '../../submarine/Placement.js';
 import { FantasmaColocacion } from '../PlacementGhost.js';
 import { FIJAS, usaTitan } from '../../scene/Titan.js';
+import { CONCEPTOS, conceptosDeTipo, enlaceLibro1, lecturaDelDiseno, cargarConceptos, registrarConcepto } from '../../learning/PuenteSteam.js';
 
 const TIPO_LABEL = {
   casco: 'Cascos', propulsion: 'Propulsión', lastre: 'Tanques de lastre', cabina: 'Cabinas y domos',
@@ -270,6 +271,30 @@ export function AssemblyScreen(app) {
       f.nota ? h('p', { class: 'tenue pequeno' }, f.nota) : null);
   }
 
+  /** «Aprende mientras ensamblas»: el concepto de la pieza elegida + qué significan los números de TU diseño. */
+  function aprendeEnsamblando() {
+    const slot = app.assembly.slot(slotSel), st = app.stats();
+    const almacen = (() => { try { return localStorage; } catch { return null; } })();
+    const vistos = cargarConceptos(almacen).vistos, total = Object.keys(CONCEPTOS).length;
+    const conceptos = slot ? conceptosDeTipo(slot.tipo) : [], lectura = lecturaDelDiseno(st), libro1 = slot ? enlaceLibro1(slot.tipo) : null;
+    const abrir = (id, libro, pagina) => { if (!app.soloLectura) registrarConcepto(almacen, id); app.abrirLibro(libro, pagina); };
+    const marcar = (id) => { if (!app.soloLectura) registrarConcepto(almacen, id); pintar(); };
+    const tarjeta = (c) => h('div', { class: 'steam-concepto', 'data-concepto': c.id },
+      h('p', {}, h('strong', {}, `${c.dim} · ${c.titulo}`), vistos[c.id] ? ' ✓' : ''),
+      h('p', { class: 'steam-formula' }, c.formula),
+      h('p', { class: 'tenue pequeno' }, `Piensa: ${c.pregunta}`),
+      h('div', { class: 'acciones' },
+        h('button', { class: 'btn secundario', onclick: () => abrir(c.id, c.libro.id, c.libro.pagina) }, '📖 Libro 3'),
+        libro1 ? h('button', { class: 'btn secundario', onclick: () => abrir(c.id, libro1.id, libro1.pagina) }, '📖 Libro 1') : null,
+        h('button', { class: 'btn secundario', disabled: !!app.soloLectura || !!vistos[c.id], onclick: () => marcar(c.id) }, vistos[c.id] ? 'Explorado' : 'Lo entendí')));
+    return h('details', { class: 'tarjeta steam-ensamblaje', id: 'steam-ensamblaje', open: true },
+      h('summary', {}, `Aprende mientras ensamblas (${Object.keys(vistos).length}/${total} conceptos)`),
+      slot ? h('p', { class: 'tenue pequeno' }, `Pieza seleccionada: ${TIPO_LABEL[slot.tipo] || slot.nombre}.`) : null,
+      ...conceptos.map(tarjeta),
+      lectura.length ? h('div', { class: 'steam-lectura' }, h('p', {}, h('strong', {}, 'Qué dicen los números de tu diseño')),
+        h('ul', {}, lectura.map((l) => h('li', { class: l.estado === 'revisar' ? 'texto-aviso' : '', 'data-concepto-lectura': l.concepto }, `${l.estado === 'revisar' ? '⚠ ' : l.estado === 'ok' ? '✓ ' : 'ℹ '}${l.texto}`)))) : h('p', { class: 'tenue pequeno' }, 'Coloca un casco para ver qué significan las cifras de tu diseño.'));
+  }
+
   function estadisticas() {
     const st = app.stats();
     const fila = (k, v, mal) => h('div', { class: 'fila-stat' + (mal ? ' mal' : '') }, h('span', {}, k), h('strong', {}, v));
@@ -480,7 +505,7 @@ export function AssemblyScreen(app) {
           h('strong', {}, `Modo espejo docente (solo lectura) · Alumno: ${app.alumnoId}`),
           h('p', { class: 'tenue pequeno' }, 'Puedes inspeccionar cada punto de montaje, rotar la cámara 3D y ejecutar diagnósticos o pruebas, pero la edición y el guardado están bloqueados.'))
         : h('p', { class: 'tenue' }, 'Selecciona una categoría del menú original. Cada miniatura representa la pieza real que puedes arrastrar al submarino. * = obligatoria.'),
-      progreso(), listaSlots(), detalle(), fichaDelSlot(), estadisticas(), panelDiagnostico(),
+      progreso(), listaSlots(), detalle(), fichaDelSlot(), aprendeEnsamblando(), estadisticas(), panelDiagnostico(),
       cons.length ? h('div', { class: 'tarjeta aviso-caja' }, h('h4', {}, icono('alerta', 18), ' ', t('ens.faltan', 'Faltan piezas (se puede probar igual)')), h('ul', {}, cons.map((c) => h('li', {}, c.mensaje)))) : null,
       h('div', { class: 'acciones acciones-historial', role: 'group', 'aria-label': 'Deshacer y rehacer' },
         h('button', { id: 'ens-deshacer', class: 'btn secundario', disabled: !!app.soloLectura || !historial.puedeDeshacer, title: 'Deshacer el último cambio (Ctrl+Z)', onclick: () => aplicarHistorial('deshacer') }, '↶ Deshacer'),

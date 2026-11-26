@@ -106,9 +106,22 @@
     "modoSimplificado": false
   },
   "estado": {
-    "escenarioId": "inmersion",
-    "cond": {}
+    "escenarioId": "libre",
+    "cond": {
+      "inmersion": {
+        "profundidadM": 20,
+        "velocidadNudos": 0,
+        "temperaturaC": 15,
+        "corrienteMs": 0
+      },
+      "libre": {
+        "profundidadM": 30,
+        "velocidadNudos": 3,
+        "temperaturaC": 12,
+        "corrienteMs": 0
+      }
+    }
   },
   "origen": "sendBeacon",
-  "ts": "2026-11-22T18:16:08.497Z"
+  "ts": "2026-11-26T02:37:13.691Z"
 }

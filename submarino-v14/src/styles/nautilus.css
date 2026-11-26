@@ -1058,3 +1058,31 @@ button:disabled { cursor: not-allowed; }
   #stage #estado-mision { top:52px; left:370px; width:min(280px, calc(100% - 370px - 190px)); }
   #stage #btn-focos { right:180px; }
 }
+
+/* Etapa 18: ciclo STEAM (predecir → observar → explicar) en las misiones */
+#mision-prediccion { display:grid; gap:6px; margin:8px 0; padding:10px; border:1px solid rgba(120,200,255,.35); border-radius:10px; background:rgba(8,30,50,.55); }
+#mision-prediccion[hidden], #mision-reflexion[hidden] { display:none; }
+#mision-prediccion p { margin:0; font-weight:600; }
+#mision-prediccion small { opacity:.85; }
+#mision-prediccion input { min-height:40px; font-size:1rem; padding:6px 10px; border-radius:8px; border:1px solid rgba(160,210,255,.5); background:#0b2236; color:inherit; max-width:100%; box-sizing:border-box; }
+#mision-prediccion #prediccion-error { color:#ffb199; min-height:1em; }
+#mision-prediccion button { min-height:40px; }
+#mision-reflexion { margin:8px 0; padding:10px; border-left:4px solid #6cf0a8; border-radius:8px; background:rgba(8,40,30,.55); }
+#mision-reflexion p { margin:6px 0 0; font-weight:400; line-height:1.4; }
+
+/* Etapa 19: STEAM integrado en ensamblaje y libros */
+.steam-ensamblaje .steam-concepto { border-top:1px solid rgba(255,255,255,.12); padding:6px 0; }
+.steam-ensamblaje .steam-concepto:first-of-type { border-top:0; }
+.steam-ensamblaje .steam-formula { font-family:ui-monospace,Consolas,monospace; background:rgba(0,0,0,.25); padding:4px 8px; border-radius:6px; overflow-wrap:anywhere; }
+.steam-ensamblaje .steam-lectura ul { padding-left:18px; margin:4px 0; }
+.steam-ensamblaje .steam-lectura li { margin:4px 0; overflow-wrap:anywhere; }
+.libro-pruebalo { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0; }
+.libro-pregunta { margin:10px 0; }
+.steam-resultados .steam-criterios { list-style:none; padding:0; margin:8px 0; display:grid; gap:8px; }
+.steam-resultados .steam-criterios li { border-left:3px solid rgba(255,255,255,.25); padding:4px 10px; overflow-wrap:anywhere; }
+.steam-resultados .steam-criterios li.ok { border-left-color:#3ddc84; }
+.steam-resultados .steam-criterios li.no { border-left-color:#ffb454; }
+.steam-pred-aprueba { border:0; padding:0; margin:8px 0; }
+.opcion-inline { margin-right:14px; }
+.tabs { flex-wrap:wrap; }
+.tabs .tab { max-width:100%; white-space:normal; text-align:left; }

@@ -58,6 +58,7 @@
     "i18n": "data/i18n/es.json",
     "bookParts": "data/books/libro-piezas.json",
     "bookMaterials": "data/books/libro-materiales.json",
+    "bookScience": "data/books/libro-ciencia.json",
     "exampleDesign": "data/designs/ejemplo.json",
     "objectives": "data/objectives.json",
     "rubrics": "data/rubrics.json",

@@ -1,53 +1,10 @@
 {
   "proyecto_id": "submarino-exploracion-3d",
-  "desbloqueada": "S",
-  "completadas": [
-    "M"
-  ],
-  "datos": {
-    "M": {
-      "proyecto_id": "submarino-exploracion-3d",
-      "rho": 1025,
-      "g": 9.81,
-      "h": 30,
-      "presionPa": 301657.5,
-      "lastre": "Neutro",
-      "completadaEn": "2026-11-22T18:12:00.974Z"
-    }
-  },
+  "desbloqueada": "M",
+  "completadas": [],
+  "datos": {},
   "eventos": {
     "objetos_colocados": 0,
-    "slots_colocados": [],
-    "matematicas_intentos": 2,
-    "ciencia_intentos": 1
-  },
-  "ultimo_matematicas": {
-    "proyecto_id": "submarino-exploracion-3d",
-    "evento": "matematicas_intento",
-    "fase": "M",
-    "rho": 1025,
-    "g": 9.81,
-    "h": 30,
-    "presionPa": 301657.5,
-    "lastre": "Neutro",
-    "valido": true,
-    "exito": true,
-    "completado": true,
-    "fecha": "2026-11-22T18:12:00.975Z"
-  },
-  "ultimo_ciencia": {
-    "proyecto_id": "submarino-exploracion-3d",
-    "evento": "ciencia_intento",
-    "fase": "S",
-    "rho": 1025,
-    "volumenM3": 2.4,
-    "masaKg": 2200,
-    "g": 9.81,
-    "empujeN": 24132.6,
-    "pesoN": 21582,
-    "diferenciaN": 2550.5999999999985,
-    "valido": true,
-    "exito": false,
-    "fecha": "2026-11-22T18:12:04.177Z"
+    "slots_colocados": []
   }
 }

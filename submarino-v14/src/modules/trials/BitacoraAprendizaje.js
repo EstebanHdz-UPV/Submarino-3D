@@ -49,6 +49,10 @@ export function entradaDesdeEvento(evento, d = {}, ahoraMs = Date.now()) {
       if (!d.titulo) return null;
       return { ...base, tipo: 'mision', fase: 'X', titulo: `Misión: ${String(d.titulo).slice(0, 80)}`,
         resultado: unir('cumplida', fmt(d.duracionS, 's de simulación', 0), fmt(d.profundidadMaxM, 'm de profundidad máxima', 1)), exito: true };
+    case 'prediccion-mision':
+      if (!Number.isFinite(d.h) || !Number.isFinite(d.valorAtm)) return null;
+      return { ...base, tipo: 'prediccion', fase: 'M', titulo: `Predicción de presión a ${Math.round(d.h)} m`,
+        resultado: unir(`tu estimación ${fmt(d.valorAtm, 'atm', 1)}`, `${d.medida ? 'medida' : 'cálculo'} de la simulación ${fmt(d.referenciaAtm, 'atm', 1)}`, fmt(d.errorPct, '% de diferencia', 1)), exito: !!d.exito };
     case 'descubrimiento':
       if (!d.nombre) return null;
       return { ...base, tipo: 'descubrimiento', fase: 'X', titulo: `Descubrimiento: ${String(d.nombre).slice(0, 60)}`,

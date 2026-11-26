@@ -23,7 +23,7 @@ export function BitacoraScreen(app) {
     // append nativo no aplana arreglos ni ignora null: se aplana y filtra antes
     limpiar(cont).append(...[
       h('h2', {}, 'Bitácora de aprendizaje'),
-      h('p', { class: 'tenue' }, 'Aquí quedan tus actividades completadas, experimentos, cuestionarios, pruebas y expediciones. Las cifras vienen de la simulación; no son mediciones reales.'),
+      h('p', { class: 'tenue' }, 'Aquí quedan tus actividades completadas, experimentos, cuestionarios, pruebas, expediciones, misiones y descubrimientos. Las cifras vienen de la simulación; no son mediciones reales.'),
       app.soloLectura ? null : h('div', { class: 'tarjeta' }, h('h4', {}, 'Añadir una nota'), area,
         h('button', { type: 'button', class: 'btn primario', id: 'bit-agregar', onclick: () => {
           if (!app.agregarNotaBitacora(area.value)) { app.aviso('Escribe una nota antes de guardarla.', 'error'); return; }

@@ -3,6 +3,10 @@ import { icono } from '../Icons.js';
 import { graficar } from '../Charts.js';
 import { estadisticasExpediciones, describirEventos } from '../../trials/ExpedicionLog.js';
 import { consecuencias } from '../../submarine/MissingParts.js';
+import { interpretarResultado, evaluarPrediccionAprobado, ctxFisica } from '../../learning/AprendizajePrueba.js';
+import { crearPrediccion, evaluarPrediccion, resumenIntento } from '../../trials/CicloSteam.js';
+import { registrarConcepto } from '../../learning/PuenteSteam.js';
+import { entornoDe } from '../../trials/TrialRunner.js';
 
 /** Historial de expediciones del pilotaje manual (cifras de simulación, sin datos personales). */
 function tarjetaExpediciones(app) {
@@ -34,6 +38,39 @@ function tarjetaExpediciones(app) {
   return caja;
 }
 
+/** «Qué dice este resultado»: compara tu predicción y explica cada criterio con su concepto y una idea de mejora. */
+function tarjetaAprendizaje(app, r) {
+  const almacen = (() => { try { return localStorage; } catch { return null; } })();
+  const abrir = (c) => { if (!app.soloLectura) registrarConcepto(almacen, c.id); app.abrirLibro(c.libro.id, c.libro.pagina); };
+  const items = interpretarResultado(r), s = r.resumen, pr = r.prediccion;
+  const bloques = [];
+  if (pr) {
+    const q = evaluarPrediccionAprobado(pr.aprueba, r.dictamen.aprobado);
+    if (q) bloques.push(h('p', { class: q.acierto ? 'texto-ok' : 'texto-aviso', id: 'steam-pred-aprobado' }, `Tu predicción: ${q.texto}`));
+    if (pr.valorAtm && pr.h > 0) {
+      const pred = crearPrediccion({ objetivos: [{ tipo: 'profundidad-min', m: pr.h }] }, ctxFisica(app.worldEfectivo(), r.env ?? entornoDe(r.cond ?? {}, app.settings)));
+      const llego = pred && s.profundidadMaxM >= pr.h * 0.97; // solo hay «medida» si llegó a esa profundidad
+      const ev = pred ? evaluarPrediccion(pred, pr.valorAtm, llego ? s.presionMaxAtm : null) : null;
+      if (ev) {
+        bloques.push(h('div', { id: 'steam-pred-presion' }, ev.lineas.map((l) => h('p', { class: 'pequeno' }, l))));
+        if (!r._steamRegistrado && !app.soloLectura) {
+          r._steamRegistrado = true; const datos = resumenIntento(pred, ev);
+          app.registrarBitacora?.('prediccion-mision', { ...datos, origen: 'prueba' });
+          app.bus?.emit?.('matematicas_intento', { proyecto_id: app.proyecto_id, ...datos, origen: 'prueba' });
+        }
+      }
+    }
+  }
+  return h('div', { class: 'tarjeta steam-resultados', id: 'steam-resultados' }, h('h4', {}, 'Qué dice este resultado (STEAM)'),
+    ...bloques,
+    items.length ? h('ul', { class: 'steam-criterios' }, items.map((it) => h('li', { 'data-criterio': it.criterio, class: it.ok ? 'ok' : 'no' },
+      h('p', {}, h('strong', {}, `${it.ok ? '✓' : '✗'} ${it.concepto.dim} · ${it.concepto.titulo}`)),
+      h('p', { class: 'pequeno' }, it.texto),
+      it.mejora ? h('p', { class: 'pequeno texto-aviso' }, `Para mejorar: ${it.mejora}`) : null,
+      h('button', { type: 'button', class: 'btn secundario', onclick: () => abrir(it.concepto) }, '📖 Entender el concepto')))) : h('p', { class: 'tenue pequeno' }, 'Esta prueba no tiene criterios que interpretar.'),
+    h('p', { class: 'tenue pequeno' }, 'Cambia UNA cosa a la vez en el ensamblaje y repite: así sabrás qué causó la mejora.'));
+}
+
 export function ResultsScreen(app) {
   const { t } = app;
   return {
@@ -57,6 +94,7 @@ export function ResultsScreen(app) {
           h('div', {}, h('small', { class: 'tenue' }, t('res.estado', 'Estado general')), h('h3', {}, d.aprobado ? t('res.aprobado', 'Aprobado') : t('res.noaprobado', 'No aprobado')),
             h('p', {}, d.aprobado ? t('res.cumple', 'El submarino cumple con los requisitos de la prueba.') : t('res.nocumple', 'El submarino no cumple todos los criterios.')))),
         h('div', { class: 'tarjeta' }, h('h4', {}, t('res.criterios', 'Criterios')), h('ul', { class: 'checks' }, d.checks.map((c) => h('li', { class: c.ok ? 'ok' : 'no' }, h('span', { class: 'marca' }, c.ok ? '✓' : '✗'), h('div', {}, h('strong', {}, c.texto), h('div', { class: 'tenue pequeno' }, c.detalle)))))),
+        tarjetaAprendizaje(app, r),
         (!d.aprobado && (consecuencias(r.stats).length || r.stats.advertencias.length)) ? h('div', { class: 'tarjeta aviso-caja' }, h('h4', {}, icono('alerta', 18), ' ', t('res.causas', 'Causas probables')),
           h('ul', {}, [...consecuencias(r.stats).map((c) => c.mensaje), ...r.stats.advertencias].map((m) => h('li', {}, m)))) : null,
         h('div', { class: 'tiles' },
