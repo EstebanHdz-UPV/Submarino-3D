@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión (demostración) · NAUTILUS</title>
+  <link rel="icon" href="assets/icons/submarino.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <style>
+    body { margin: 0; background: var(--bg); color: var(--texto); font-family: var(--fuente); }
+    main { max-width: 560px; margin: 0 auto; padding: 48px 24px; }
+    .tenue { color: var(--tenue); }
+    .cuentas { display: grid; gap: 10px; margin-top: 20px; }
+    button { text-align: left; background: var(--panel); color: var(--texto); border: 1px solid var(--borde); border-radius: var(--radio); padding: 12px 14px; font: inherit; cursor: pointer; }
+    button:hover, button:focus-visible { border-color: var(--acento-2); outline: none; }
+    .rol { font-size: 12px; font-weight: 700; color: var(--acento-2); letter-spacing: .08em; text-transform: uppercase; }
+    .aviso { margin-top: 20px; padding: 12px 14px; border: 1px solid var(--aviso); border-radius: var(--radio); color: var(--aviso); }
+  </style>
+</head>
+<body class="nautilus-app">
+  <main>
+    <h1>Iniciar sesión</h1>
+    <p class="tenue">Servidor local de <strong>demostración</strong>. En STEAM se usa el inicio de sesión de la plataforma y esta página no existe.</p>
+    <p id="actual" class="tenue" role="status"></p>
+    <div id="cuentas" class="cuentas" aria-live="polite"></div>
+    <p class="aviso">Las cuentas de demostración están en <code>data/db/usuarios.json</code>. El servidor decide los permisos: un docente solo puede consultar (nunca modificar) a los alumnos de sus grupos.</p>
+  </main>
+  <script type="module" src="src/sesion.js"></script>
+</body>
+</html>

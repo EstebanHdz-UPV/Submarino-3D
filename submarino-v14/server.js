@@ -1,11 +1,13 @@
-// Servidor local. ÚNICO uso de Node en el proyecto: servir archivos y guardar telemetría/diseños.
+// Servidor local de DEMOSTRACIÓN (SUB-04.08). ÚNICO uso de Node en el proyecto: servir archivos y la API de server/api.js.
+// En STEAM no se ejecuta: el cliente usa PuertoSteam con la implementación de la plataforma.
 // Solo módulos nativos. Escucha únicamente en 127.0.0.1.
 import http from 'node:http';
 import { createReadStream } from 'node:fs';
-import { readFile, appendFile, writeFile, mkdir, stat } from 'node:fs/promises';
+import { stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ejecutarMigraciones, sincronizarProyecto } from './server/migraciones.js';
+import { crearApi } from './server/api.js';
 
 const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)));
 const PORT = Number(process.env.PORT) || 3000;
@@ -33,14 +35,14 @@ async function readBody(req) {
 }
 
 const PROYECTO_ID_DEFECTO = 'submarino-exploracion-3d';
-let colaAvance = Promise.resolve();
+// Servidor de DEMOSTRACIÓN: sin cookie de sesión, el servidor asigna esta cuenta (NAUTILUS_USUARIO_DEMO="" exige iniciar sesión en sesion.html).
+const api = crearApi({ raiz: ROOT, usuarioDemo: process.env.NAUTILUS_USUARIO_DEMO ?? 'alumno-demo' });
 const safeName = (s) => String(s ?? 'sin-nombre').toLowerCase().replace(/[^a-z0-9-_]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'sin-nombre';
 const send = (res, code, body, headers = {}) => {
   res.writeHead(code, { 'Content-Security-Policy': CSP, 'X-Content-Type-Options': 'nosniff', ...headers });
   res.end(body);
 };
 
-const SESSION = new Date().toISOString().replace(/[:.]/g, '-');
 
 // Registro en el Core/catálogo (E1): aplica migraciones pendientes y mantiene la tarjeta al día con el manifest.
 const catalogo = (async () => {
@@ -76,177 +78,9 @@ http.createServer(async (req, res) => {
       return json(res, 200, { proyecto_id, rutas });
     }
 
-    // --- API (únicas rutas que escriben, y solo dentro de data/) ---
-    if (url.pathname === '/api/guardado' && req.method === 'GET') {
-      const proyecto_id = safeName(url.searchParams.get('proyecto_id') || PROYECTO_ID_DEFECTO);
-      const alumnoRaw = url.searchParams.get('alumno');
-      const alumno_id = alumnoRaw ? safeName(alumnoRaw) : null;
-      const candidatos = alumno_id
-        ? [
-            join(ROOT, 'data/guardado', `${proyecto_id}--${alumno_id}.json`),
-            join(ROOT, 'data/designs', `alumno-${alumno_id}.json`),
-            join(ROOT, 'data/designs', `diseno-${alumno_id}.json`),
-            join(ROOT, 'data/guardado', `${proyecto_id}.json`),
-            join(ROOT, 'data/designs', 'diseno-autoguardado.json'),
-            join(ROOT, 'data/designs', 'ejemplo.json')
-          ]
-        : [
-            join(ROOT, 'data/guardado', `${proyecto_id}.json`),
-            join(ROOT, 'data/designs', 'diseno-autoguardado.json')
-          ];
-      for (const ruta of candidatos) {
-        try {
-          const parsed = JSON.parse(await readFile(ruta, 'utf8'));
-          const base = parsed?.snapshot ?? parsed?.data ?? parsed;
-          if (base && typeof base === 'object') {
-            const snapshot = {
-              version: 1,
-              ...base,
-              proyecto_id,
-              ...(alumno_id ? { alumno_id } : {})
-            };
-            return send(res, 200, JSON.stringify({
-              ok: true,
-              proyecto_id,
-              alumno_id,
-              soloLectura: Boolean(alumno_id),
-              snapshot
-            }), { 'Content-Type': MIME['.json'] });
-          }
-        } catch { /* probar siguiente ruta candidata */ }
-      }
-      return send(res, 200, JSON.stringify({
-        ok: false,
-        proyecto_id,
-        alumno_id,
-        soloLectura: Boolean(alumno_id),
-        snapshot: null
-      }), { 'Content-Type': MIME['.json'] });
-    }
-    if (url.pathname === '/api/guardado' && req.method === 'POST') {
-      const payload = JSON.parse(await readBody(req));
-      if (payload?.soloLectura === true || payload?.modo === 'solo_lectura') {
-        return send(res, 403, JSON.stringify({ ok: false, error: 'Modo solo lectura del profesor activo' }), { 'Content-Type': MIME['.json'] });
-      }
-      const proyecto_id = safeName(payload?.proyecto_id || payload?.snapshot?.proyecto_id || payload?.data?.proyecto_id || PROYECTO_ID_DEFECTO);
-      const alumnoRaw = payload?.alumno_id || payload?.snapshot?.alumno_id || url.searchParams.get('alumno');
-      const alumno_id = alumnoRaw ? safeName(alumnoRaw) : null;
-      const base = payload?.snapshot ?? payload?.data ?? payload;
-      const snapshot = {
-        version: 1,
-        ...(base && typeof base === 'object' ? base : {}),
-        proyecto_id,
-        ...(alumno_id ? { alumno_id } : {}),
-        ts: new Date().toISOString()
-      };
-      await mkdir(join(ROOT, 'data/guardado'), { recursive: true });
-      await mkdir(join(ROOT, 'data/designs'), { recursive: true });
-      const mainFile = join(ROOT, 'data/guardado', `${proyecto_id}.json`);
-      await writeFile(mainFile, JSON.stringify(snapshot, null, 2));
-      await writeFile(join(ROOT, 'data/designs', 'diseno-autoguardado.json'), JSON.stringify(snapshot, null, 2));
-      if (alumno_id) {
-        await writeFile(join(ROOT, 'data/guardado', `${proyecto_id}--${alumno_id}.json`), JSON.stringify(snapshot, null, 2));
-        await writeFile(join(ROOT, 'data/designs', `alumno-${alumno_id}.json`), JSON.stringify(snapshot, null, 2));
-      }
-      return send(res, 200, JSON.stringify({
-        ok: true,
-        proyecto_id,
-        alumno_id,
-        file: `data/guardado/${proyecto_id}.json`
-      }), { 'Content-Type': MIME['.json'] });
-    }
-    if (url.pathname === '/api/avance-rutas' && req.method === 'GET') {
-      const alumnoRaw = url.searchParams.get('alumno');
-      const archivo = alumnoRaw ? `data/avance_rutas_${safeName(alumnoRaw)}.json` : 'data/avance_rutas.json';
-      let state;
-      try { state = JSON.parse(await readFile(join(ROOT, archivo), 'utf8')); }
-      catch {
-        try { state = JSON.parse(await readFile(join(ROOT, 'data/avance_rutas.json'), 'utf8')); }
-        catch { state = { proyecto_id: PROYECTO_ID_DEFECTO, desbloqueada: 'M', completadas: [], datos: {}, eventos: { objetos_colocados: 0 } }; }
-      }
-      state.proyecto_id = state.proyecto_id || PROYECTO_ID_DEFECTO;
-      return send(res, 200, JSON.stringify(state), { 'Content-Type': MIME['.json'] });
-    }
-    if (url.pathname === '/api/avance-rutas' && req.method === 'POST') {
-      const payload = JSON.parse(await readBody(req));
-      if (payload?.soloLectura === true) {
-        return send(res, 403, JSON.stringify({ ok: false, error: 'Modo solo lectura del profesor activo' }), { 'Content-Type': MIME['.json'] });
-      }
-      const proyecto_id = safeName(payload?.proyecto_id || PROYECTO_ID_DEFECTO);
-      const file = join(ROOT, 'data/avance_rutas.json');
-      const state = await (colaAvance = colaAvance.catch(() => {}).then(async () => {
-        let st = { proyecto_id, desbloqueada: 'M', completadas: [], datos: {}, eventos: { objetos_colocados: 0 } };
-        try { st = { ...st, ...JSON.parse(await readFile(file, 'utf8')), proyecto_id }; } catch { /* primer avance */ }
-        if (payload.evento === 'object_colocado' || payload.evento === 'objeto_colocado') {
-          const slotId = String(payload.slotId || '').slice(0, 100);
-          const slots = Array.isArray(st.eventos?.slots_colocados) ? st.eventos.slots_colocados : [];
-          if (slotId && !slots.includes(slotId)) slots.push(slotId);
-          st.eventos = { ...(st.eventos || {}), slots_colocados: slots, objetos_colocados: slots.length };
-          st.ultimo_objeto = { proyecto_id, slotId, partId: String(payload.partId || '').slice(0, 100), fecha: new Date().toISOString() };
-        } else if (payload.evento === 'matematicas_intento') {
-          st.eventos = st.eventos || {};
-          st.eventos.matematicas_intentos = (st.eventos.matematicas_intentos || 0) + 1;
-          st.ultimo_matematicas = { proyecto_id, ...payload, fecha: new Date().toISOString() };
-        } else if (payload.evento === 'ciencia_intento') {
-          st.eventos = st.eventos || {};
-          st.eventos.ciencia_intentos = (st.eventos.ciencia_intentos || 0) + 1;
-          st.ultimo_ciencia = { proyecto_id, ...payload, fecha: new Date().toISOString() };
-        } else if (payload.evento === 'programa_ejecutado') {
-          st.eventos = st.eventos || {};
-          st.eventos.programas_ejecutados = (st.eventos.programas_ejecutados || 0) + 1;
-          st.ultimo_programa = { proyecto_id, ...payload, fecha: new Date().toISOString() };
-        } else if (typeof payload.evento === 'string' && payload.evento) {
-          // Otro evento (p. ej. biomimetica_completada): se cuenta, pero nunca reemplaza el avance guardado.
-          const clave = safeName(payload.evento).replace(/-/g, '_');
-          st.eventos = st.eventos || {};
-          st.eventos[clave] = (st.eventos[clave] || 0) + 1;
-        } else {
-          const fases = ['M', 'S', 'E', 'T', 'A'];
-          const completadas = Array.isArray(payload.completadas) ? payload.completadas.filter((x) => fases.includes(x)) : [];
-          st = { ...st, proyecto_id, desbloqueada: fases.includes(payload.desbloqueada) ? payload.desbloqueada : 'M', completadas, datos: payload.datos && typeof payload.datos === 'object' ? payload.datos : {}, eventos: st.eventos };
-        }
-        await mkdir(join(ROOT, 'data'), { recursive: true });
-        await writeFile(file, JSON.stringify(st, null, 2));
-        return st;
-      }));
-      return send(res, 200, JSON.stringify(state), { 'Content-Type': MIME['.json'] });
-    }
-    if (req.method === 'POST' && url.pathname === '/api/telemetry') {
-      const body = (await readBody(req)).trim();
-      if (!body) return send(res, 400, 'Telemetría vacía');
-      const lines = body.split(/\r?\n/);
-      if (lines.length > 500) return send(res, 413, 'Demasiadas muestras en un lote');
-      try {
-        for (const line of lines) {
-          const sample = JSON.parse(line);
-          if (!sample || typeof sample !== 'object' || Array.isArray(sample) || typeof sample.ts !== 'string' || !Number.isFinite(Date.parse(sample.ts))) {
-            return send(res, 400, 'Muestra de telemetría inválida');
-          }
-        }
-      } catch { return send(res, 400, 'JSONL de telemetría inválido'); }
-      await mkdir(join(ROOT, 'data/telemetry'), { recursive: true });
-      await appendFile(join(ROOT, 'data/telemetry', `session-${SESSION}.jsonl`), lines.join('\n') + '\n');
-      return send(res, 204, '');
-    }
-    if (req.method === 'POST' && url.pathname === '/api/designs') {
-      const payload = JSON.parse(await readBody(req)); // { proyecto_id, kind, name, data }
-      if (payload?.soloLectura === true) {
-        return send(res, 403, JSON.stringify({ ok: false, error: 'Modo solo lectura del profesor activo' }), { 'Content-Type': MIME['.json'] });
-      }
-      const proyecto_id = safeName(payload.proyecto_id || payload.data?.proyecto_id || PROYECTO_ID_DEFECTO);
-      const kind = payload.kind === 'reporte' ? 'reporte' : 'diseno';
-      const file = `${kind}-${safeName(payload.name)}.json`;
-      const dataConProyecto = payload.data && typeof payload.data === 'object'
-        ? { proyecto_id, ...payload.data }
-        : { proyecto_id, valor: payload.data ?? null };
-      await mkdir(join(ROOT, 'data/designs'), { recursive: true });
-      await writeFile(join(ROOT, 'data/designs', file), JSON.stringify(dataConProyecto, null, 2));
-      if (kind === 'diseno') {
-        await mkdir(join(ROOT, 'data/guardado'), { recursive: true });
-        await writeFile(join(ROOT, 'data/guardado', `${proyecto_id}.json`), JSON.stringify(dataConProyecto, null, 2));
-      }
-      return send(res, 200, JSON.stringify({ ok: true, proyecto_id, file: `data/designs/${file}` }), { 'Content-Type': MIME['.json'] });
-    }
+    // --- API con identidad de sesión (server/api.js): guardado, avance, telemetría, diseños y entregas ---
+    if (await api.atender(req, res, url, () => readBody(req), (code, obj, headers = {}) => send(res, code, JSON.stringify(obj), { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store', ...headers }))) return;
+
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Método no permitido');
 
     // --- Archivos estáticos con protección contra path traversal ---

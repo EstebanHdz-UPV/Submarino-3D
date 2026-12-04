@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="src/styles/nautilus.css">
   <link rel="stylesheet" href="src/styles/steam.css">
 </head>
-<body>
+<body class="nautilus-app">
   <div id="app" data-ruta="inicio">
     <!-- Barra lateral NAUTILUS (el menú lo genera src/main.js) -->
     <aside id="sidebar" class="nx-sidebar">
@@ -67,8 +67,8 @@
   </div>
 
   <!-- Babylon.js (local, sin internet) -->
-  <script src="vendor/babylon/babylon.js"></script>
-  <script src="vendor/babylon/babylon.glTFFileLoader.min.js"></script>
+  <!-- Babylon: usa la copia de la plataforma si existe; si no, la local (SUB-04.01, 04.03) -->
+  <script src="src/cargarBabylon.js"></script>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>

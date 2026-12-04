@@ -1,6 +1,6 @@
 {
   "name": "Nautilus",
-  "version": "14.0.0",
+  "version": "14.1.0",
   "descripcion": "Nautilus: simulador educativo de exploración submarina con ensamblaje, física, escenarios de prueba y visualización SVG de estrés.",
   "autores": [
     {
@@ -64,7 +64,9 @@
     "rubrics": "data/rubrics.json",
     "lessons": "data/lessons.json",
     "telemetrySchema": "data/telemetry.schema.json",
-    "kanban": "data/kanban/tarjetas.json"
+    "kanban": "data/kanban/tarjetas.json",
+    "snapshotSchema": "data/schemas/instantanea-v2.schema.json",
+    "submissionSchema": "data/schemas/entrega.schema.json"
   },
   "docs": {
     "readme": "README.md",
@@ -78,17 +80,20 @@
     "board": "docs/kanban/TABLERO.md",
     "metrics": "docs/kanban/METRICAS.md",
     "credits": "CREDITS.md",
-    "v12": "docs/README_V12.md",
-    "architecture": "docs/ARQUITECTURA_V12.md",
+    "architecture": "docs/ARQUITECTURA.md",
     "operations": "docs/INSTALACION_Y_OPERACION.md",
     "catalog": "docs/CATALOGO_Y_ENSAMBLAJE.md",
     "telemetry": "docs/TELEMETRIA_Y_GUARDADO.md",
     "assets": "docs/ASSETS.md",
-    "changelog": "docs/CHANGELOG_V12.md"
+    "changelog": "CHANGELOG.md",
+    "specs": "docs/especificaciones/README.md",
+    "traceability": "docs/especificaciones/MATRIZ_TRAZABILIDAD.md",
+    "index": "docs/INDICE.md",
+    "history": "docs/historico/"
   },
   "telemetry": {
     "enabled": true,
-    "endpoint": "/api/telemetry",
+    "endpoint": "api/telemetry",
     "intervalMs": 100,
     "batchSize": 20,
     "maxBuffer": 6000
@@ -122,7 +127,7 @@
   },
   "slug": "submarino-exploracion-3d",
   "proyecto_id": "submarino-exploracion-3d",
-  "portada": "assets/images/submarino-portada.svg",
+  "portada": "assets/images/submarino-portada.png",
   "catalogo": {
     "activo": true,
     "orden": 1,
@@ -213,5 +218,24 @@
       "A"
     ],
     "evaluacion": "Opción múltiple por módulo; cada pregunta incluye respuesta correcta y explicación."
+  },
+  "assetPackage": {
+    "version": "14.1.0",
+    "bytes": 162636353,
+    "mb": 155.1,
+    "archivos": {
+      "assets/models": 79,
+      "assets/textures": 136
+    },
+    "inventario": [
+      "assets/models/LISTA.json",
+      "assets/textures/LISTA.json"
+    ]
+  },
+  "steam": {
+    "proyectoId": "submarino-exploracion-3d",
+    "_nota": "Identificador que usa STEAM para este proyecto [CONFIRMAR-STEAM]. El id textual se conserva para datos antiguos (SUB-03.02).",
+    "entrada": "index.html#/inicio",
+    "rutaEducativa": "index.html#/ruta"
   }
 }

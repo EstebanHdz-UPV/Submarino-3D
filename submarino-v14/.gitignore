@@ -1,6 +1,21 @@
 node_modules/
 .DS_Store
 Thumbs.db
-data/telemetry/*.jsonl
-data/designs/*.json
-!data/designs/ejemplo.json
+dist/
+
+# Datos GENERADOS en ejecución: nunca se versionan ni se distribuyen (SUB-01.06, 01.07)
+data/guardado/**
+!data/guardado/.gitkeep
+data/avance/**
+!data/avance/.gitkeep
+data/entregas/**
+!data/entregas/.gitkeep
+data/revisiones/**
+!data/revisiones/.gitkeep
+data/telemetry/**
+!data/telemetry/.gitkeep
+data/designs/personal/
+data/designs/diseno-*.json
+data/designs/alumno-*.json
+data/designs/reporte-*.json
+data/avance_rutas*.json

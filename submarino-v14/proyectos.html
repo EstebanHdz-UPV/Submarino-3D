@@ -28,13 +28,18 @@
     .fases { margin: 0; padding-left: 18px; font-size: 14px; color: var(--tenue); line-height: 1.6; }
     .btn { margin-top: auto; align-self: flex-start; background: var(--acento); color: #fff; text-decoration: none; padding: 10px 16px; border-radius: var(--radio); font-weight: 700; }
     .btn:focus-visible { outline: 2px solid var(--acento-2); outline-offset: 2px; }
+    .acciones { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+    .acciones .btn { margin-top: 0; }
+    .btn.secundario { background: transparent; color: var(--acento-2); border: 1px solid var(--acento-2); }
+    #usuario a { color: var(--acento-2); }
     .aviso { margin-top: 24px; padding: 14px 16px; border: 1px solid var(--aviso); border-radius: var(--radio); color: var(--aviso); }
   </style>
 </head>
-<body>
+<body class="nautilus-app">
   <main>
     <span class="eyebrow">Core · Catálogo</span>
     <h1>Proyectos STEAM</h1>
+    <p id="usuario" class="tenue"></p>
     <p class="tenue">Proyectos registrados en la tabla <code>proyectos</code> (ver <code>server/migraciones.js</code>). Solo se muestran los activos.</p>
     <section id="catalogo" class="catalogo" aria-live="polite"><p class="tenue">Cargando catálogo…</p></section>
   </main>

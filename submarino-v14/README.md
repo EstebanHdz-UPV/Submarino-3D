@@ -44,7 +44,7 @@ No se requiere un framework frontend ni TypeScript. Babylon.js está incluido en
 ## Instalación y ejecución
 
 1. Descomprime el paquete.
-2. Abre una terminal en la carpeta `submarino-v12/`.
+2. Abre una terminal en la carpeta `submarino-v14/` (la carpeta donde descomprimiste el paquete).
 3. Comprueba Node.js:
 
    ```bash
@@ -64,6 +64,29 @@ No se requiere un framework frontend ni TypeScript. Babylon.js está incluido en
    ```
 
 5. Abre `http://localhost:3000` en el navegador.
+
+### Cuentas e identidad (servidor de demostración)
+
+El servidor local identifica a cada persona con una **sesión** (cookie). Sin sesión entra como `alumno-demo`; para cambiar de cuenta abre `http://localhost:3000/sesion.html`. Las cuentas de demostración están en `data/db/usuarios.json`:
+
+| Cuenta | Rol | Puede |
+|---|---|---|
+| `alumno-demo`, `alumna-2` | alumno (grupo A) | trabajar, guardar y entregar **su** submarino |
+| `alumno-b1` | alumno (grupo B) | ídem |
+| `docente-demo` | docente (grupo A) | consultar (solo lectura), comentar, devolver y calificar a los alumnos del grupo A |
+| `docente-b` | docente (grupo B) | ídem para el grupo B |
+
+El servidor decide los permisos: los campos `alumno_id` o `soloLectura` que envíe el navegador no autorizan nada. Para exigir inicio de sesión: `NAUTILUS_USUARIO_DEMO= npm start`. En STEAM la identidad la da la plataforma (ver `docs/especificaciones/ESP-03`).
+
+### Instalación limpia
+
+El paquete no trae trabajo de nadie: `data/guardado/`, `data/avance/`, `data/entregas/`, `data/revisiones/` y `data/telemetry/` están vacías. Para comprobarlo o para preparar una entrega limpia:
+
+```bash
+npm run auditar     # falla si hay datos personales, versiones distintas, assets alterados o estilos sin aislar
+npm run publicar    # copia lo publicable a dist/ con hashes y etiqueta (opción A de ESP-02)
+npm run etiquetar   # crea la etiqueta Git v<versión> sobre el commit de la entrega
+```
 
 El servidor está configurado para escuchar en `127.0.0.1`. Para cambiar el puerto:
 
@@ -121,25 +144,40 @@ Los controles pueden depender del escenario y de los componentes instalados.
 
 ## Diseño estándar y estado inicial
 
-- Diseño de referencia: `data/designs/ejemplo.json`.
-- Progreso inicial de alumno: `data/avance_rutas.json`.
-- Autoguardado: `data/designs/diseno-autoguardado.json`.
-- Guardado principal: `data/guardado/submarino-exploracion-3d.json`.
+| Clase | Ruta | Se distribuye |
+|---|---|---|
+| Fuente | `data/parts.json`, `materials.json`, `physics.json`, `rubrics.json`, `scenarios.json`, `books/`, `i18n/` | Sí |
+| Referencia (solo lectura) | `data/designs/ejemplo.json`, `data/designs/titan.json` | Sí; cargarlos crea una **copia** en el trabajo del alumno |
+| Generado por alumno | `data/guardado/<proyecto>--<usuario>.json` (+ `historial/` de revisiones), `data/avance/`, `data/entregas/`, `data/designs/personal/` | **No** |
+| Generado por docente | `data/revisiones/` (revisión de lecciones) | **No** |
+| Telemetría | `data/telemetry/<usuario>/<fecha>.jsonl` | **No** |
 
-El progreso inicial se entrega vacío. El diseño de referencia es independiente del progreso del alumno y no debe confundirse con un autoguardado personal. Los respaldos históricos se conservan en `docs/historico/respaldos-desarrollo/`.
+Un alumno sin trabajo guardado ve «Sin trabajo guardado» y elige empezar vacío o partir de la referencia; nunca se le muestra el trabajo de otra persona. Los respaldos históricos se conservan en `docs/historico/respaldos-desarrollo/`.
+
+## Contenido de la distribución v14
+
+| Carpeta | Obligatoria | Tamaño aprox. |
+|---|---|---|
+| `index.html`, `src/`, `data/` (fuente y referencia), `manifest.json` | Sí | 3 MB |
+| `vendor/babylon/` | Sí en modo independiente; en STEAM se usa el Babylon de la plataforma | 9 MB |
+| `assets/models/`, `assets/textures/` | Recomendada (hay sustitución procedural) | 155 MB (`manifest.assetPackage`) |
+| `server.js`, `server/`, `sesion.html`, `proyectos.html` | Solo demostración local; no se publican en STEAM | < 1 MB |
+| `tests/`, `tools/`, `docs/` | Desarrollo | 2 MB |
 
 ## Estructura del proyecto
 
 ```text
 index.html                 Entrada de la aplicación
 proyectos.html             Catálogo de proyectos
-server.js                  Servidor local y endpoints
+server.js                  Servidor local de DEMOSTRACIÓN (no se usa en STEAM)
+sesion.html                Inicio de sesión de demostración
 manifest.json              Metadatos y rutas de datos/documentación
 package.json               Scripts y requisitos Node.js
-server/                    Migraciones y persistencia del catálogo
+server/                    API con identidad de sesión (api.js) y migraciones del catálogo
 vendor/babylon/            Babylon.js local y cargador glTF
 src/
-  core/                    Configuración, eventos, guardado, evaluación y telemetría
+  core/                    Configuración, eventos, guardado, evaluación, telemetría,
+                           PuertoSteam (contrato con la plataforma) y AlmacenUsuario
   modules/
     scene/                 Escena 3D, cámara, carga y vista de ensamblaje
     physics/               Presión, empuje, arrastre, estabilidad y estrés del casco
@@ -157,9 +195,9 @@ data/
   assembly-rules.json       Reglas y puntos de montaje
   scenarios.json            Escenarios de prueba
   books/                    Libros de piezas y materiales
-  designs/                  Diseños y autoguardado
-  guardado/                 Guardado principal y respaldos activos
-  telemetry/                Registros JSONL
+  designs/                  Diseños de referencia (solo lectura)
+  schemas/                  Contratos JSON: instantánea v2 y entrega
+  guardado/ avance/ entregas/ revisiones/ telemetry/   Datos generados (vacíos en la distribución)
   db/                       Datos del catálogo y migraciones
 docs/                       Manuales, metodología y bitácora
 assets/                     Modelos, texturas, iconos e imágenes opcionales
@@ -179,12 +217,14 @@ El proyecto utiliza el ejecutor integrado `node:test`; no requiere instalar un f
 
 Las pruebas de assets pueden omitirse si el paquete opcional de modelos o texturas no está presente en la distribución. Un test omitido no significa que el recurso haya sido validado: significa que no estaba disponible para esa ejecución.
 
-## Documentación v12
+## Documentación
+
+> **Especificaciones de integración con STEAM:** consulta [docs/especificaciones/](docs/especificaciones/README.md) (200 requisitos con criterio de aceptación y matriz de trazabilidad).
 
 | Documento | Contenido |
 |---|---|
-| [Índice de documentación](docs/README_V12.md) | Mapa de manuales y orden recomendado |
-| [Arquitectura](docs/ARQUITECTURA_V12.md) | Capas, módulos y flujo de datos |
+| [Índice de documentación](docs/INDICE.md) | Mapa de manuales y orden recomendado |
+| [Arquitectura](docs/ARQUITECTURA.md) | Capas, módulos y flujo de datos |
 | [Instalación y operación](docs/INSTALACION_Y_OPERACION.md) | Preparación, ejecución y solución de problemas |
 | [Catálogo de piezas](docs/CATALOGO_Y_ENSAMBLAJE.md) | Categorías, reglas y montaje |
 | [Física](docs/FISICA.md) | Modelos, ecuaciones y supuestos |
@@ -194,7 +234,7 @@ Las pruebas de assets pueden omitirse si el paquete opcional de modelos o textur
 | [Gestión de assets](docs/ASSETS.md) | Modelos y texturas externos |
 | [Objetivos](docs/OBJETIVOS.md) · [Rúbricas](docs/RUBRICAS.md) · [Lecciones](docs/LECCIONES.md) | Material académico |
 | [Metodología](docs/METODOLOGIA.md) · [Bitácora](docs/bitacora/BITACORA.md) | Organización y registro de trabajo |
-| [Historial v12](docs/CHANGELOG_V12.md) | Cambios de esta versión |
+| [Registro de cambios](CHANGELOG.md) | Cambios por versión, incluidos los incompatibles · historial v12 en `docs/historico/v12/` |
 
 ## Reglas técnicas del proyecto
 
@@ -227,12 +267,12 @@ Consulta `CREDITS.md` para atribuciones de bibliotecas, datos y referencias fís
 
 ## Versión
 
-**Nautilus v12** — documentación consolidada para la entrega del simulador.  
+**Nautilus v14.1** (`package.json` 14.1.0) — versión oficial vigente. Las versiones anteriores se conservan en `docs/historico/`.  
 El nombre de aplicación es Nautilus; el identificador interno de proyecto y las rutas históricas pueden conservar nombres anteriores para mantener compatibilidad con datos existentes.
 
 ## Recursos visuales y paquete de assets
 
-La distribución actual incluye iconos SVG y una portada vectorial propia en `assets/`. No incluye los modelos 3D ni las texturas originales del equipo; el simulador utiliza geometría procedural de respaldo donde está implementada. Consulta `docs/ASSETS.md` para incorporar el paquete 3D completo.
+La distribución v14 incluye iconos SVG, la portada (`assets/images/submarino-portada.png`), los modelos 3D (`assets/models/`, 19 GLB y modelos escaneados) y las texturas (`assets/textures/`). Si alguno faltara, el simulador utiliza geometría procedural de respaldo donde está implementada. Consulta `docs/ASSETS.md` y la especificación ESP-01.
 
 ## Accesibilidad y controles rápidos
 

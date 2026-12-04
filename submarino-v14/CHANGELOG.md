@@ -1,6 +1,36 @@
 # Registro de cambios NAUTILUS
 
 
+## v14.1 — Integración, corrección y verificación (200 tareas de ESP-01…ESP-10)
+
+### Cambios incompatibles (SUB-01.09)
+- **API del servidor:** la identidad sale de la sesión (`nx_sesion`). `alumno_id`, `soloLectura` y `modo` enviados por el cliente ya no autorizan nada. Docente sin derecho → 403.
+- **Guardado:** un archivo por proyecto y usuario (`data/guardado/<proyecto>--<usuario>.json`) con `revision`; se eliminan `data/guardado/<proyecto>.json` y `data/designs/diseno-autoguardado.json`. `revision_base` distinta → 409. Instantánea validada (≤ 256 KB, piezas y materiales existentes).
+- **Avance:** `data/avance/<proyecto>--<usuario>.json` (antes `data/avance_rutas.json` común).
+- **Telemetría:** `data/telemetry/<usuario>/<fecha>.jsonl`, `evento_id` obligatorio para deduplicar, `esquema: telemetria/2`.
+- **localStorage:** claves `nautilus.<proyecto>.u.<usuario>.*` y `nautilus.<proyecto>.dispositivo.*`. Las claves antiguas no se migran solas: Configuración → «Importar trabajo de la versión anterior».
+- **Evaluación:** sin evidencia → `puntaje: null` («Sin evidencia»). Ingeniería ya no se mide por piezas colocadas; Artes requiere revisión docente; cámaras, distancia y actividad pasan a `descriptivo`. Rúbrica 1.1.0.
+- **CSS:** todos los selectores bajo `.nautilus-app` (el `<body>` de las páginas lleva esa clase).
+- **Rutas:** la API se llama con rutas relativas (`api/...`); Babylon se toma de la plataforma si ya existe.
+- **Documentos:** `ARQUITECTURA_V12.md` → `ARQUITECTURA.md`, `README_V12.md` → `INDICE.md`, `CHANGELOG_V12.md` → `docs/historico/v12/`.
+
+### Nuevo
+- Entrega y revisión docente (pantalla «Entrega»), consulta docente con versión actual/entregada, aviso de versión nueva.
+- Estado de guardado visible, conflicto, sesión vencida y recuperación; exportar/importar trabajo.
+- Lecciones aprendidas con versiones, revisión docente, búsqueda y reutilización en el grupo.
+- Misiones con condiciones iniciales, repetición comparable, interpretación y relación fallo–decisión; descubrimientos «comprendidos».
+- Física: unidades centralizadas, error de unidades vs conceptual, tres profundidades, comparación de materiales, CG/CB, desglose de autonomía, laboratorio con predicción.
+- Herramientas: `npm run auditar`, `publicar`, `etiquetar`, `assets:verificar`, `test:completa`; CI en `.github/workflows/pruebas.yml`.
+- Distribución limpia: se retiraron el diseño personal y 23 sesiones de telemetría.
+
+## v14 — Especificaciones de integración con STEAM (documentación)
+
+- Nueva carpeta `docs/especificaciones/`: 10 documentos (ESP-01 a ESP-10) con 200 requisitos `SUB-AA.NN` (12 C, 54 I, 69 P, 65 V), criterio de aceptación de cada uno y `MATRIZ_TRAZABILIDAD.md`.
+- Borradores de contrato: `data/schemas/instantanea-v2.schema.json` y `data/schemas/entrega.schema.json` (aún no los usa el código).
+- README: la instalación apunta a `submarino-v14/`; el bloque de versión declara v14; se enlazan las especificaciones; se corrige la afirmación de que el paquete no incluye modelos ni texturas.
+- `manifest.json`: entradas `docs.specs`, `docs.traceability`, `data.snapshotSchema`, `data.submissionSchema`.
+- Sin cambios en el código: `npm test` → 260 pruebas, 260 pasan, 0 omitidas.
+
 ## v14 — Decimonovena etapa: STEAM en ensamblaje, libros, pruebas y resultados
 
 - **STEAM integrado en todo el recorrido (ensamblaje → libros → pruebas → resultados):**

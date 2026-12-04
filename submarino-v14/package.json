@@ -1,6 +1,6 @@
 {
   "name": "nautilus-submarine-simulator",
-  "version": "14.0.0",
+  "version": "14.1.0",
   "private": true,
   "type": "module",
   "description": "Nautilus: simulador educativo de exploración submarina (Babylon.js 9+, JavaScript ES modules)",
@@ -10,6 +10,13 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test tests/**/*.test.js",
-    "migrar": "node server/migraciones.js"
+    "migrar": "node server/migraciones.js",
+    "test:completa": "NAUTILUS_DISTRIBUCION_COMPLETA=1 node --test tests/**/*.test.js",
+    "assets:inventario": "node tools/inventario-assets.mjs",
+    "assets:verificar": "node tools/inventario-assets.mjs --verificar",
+    "estilos:comprobar": "node tools/aislar-estilos.mjs --comprobar",
+    "auditar": "node tools/auditar-distribucion.mjs",
+    "publicar": "node tools/publicar.mjs",
+    "etiquetar": "node tools/etiquetar-entrega.mjs"
   }
 }
